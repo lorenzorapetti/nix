@@ -64,14 +64,13 @@
           trusted-users = ["root" "@wheel"];
           extra-substituters = [
             "https://vicinae.cachix.org"
-            # nix-cachyos-kernel's Hydra cache (moved from nix-cache.tokidoki.dev
-            # after upstream's servers were rebuilt, see xddxdd/nix-cachyos-kernel#110)
             "https://cache.lantian.pub/lantian"
             "https://nix-community.cachix.org"
             "https://cache.home.lorenzolab.com/main"
             "https://syzygy.cachix.org"
             "https://cache.numtide.com"
             "https://herdr-nix.cachix.org"
+            "https://noctalia.cachix.org"
           ];
           extra-trusted-public-keys = [
             "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
@@ -81,6 +80,7 @@
             "syzygy.cachix.org-1:Qeub+ffjjtefJPLKq81fQznQ6eTVzXQ0U/plMiEPp4Q="
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
             "herdr-nix.cachix.org-1:UpdsQYx39PK0PToKQaa2EFq19Lsjs1M9Ho+X7VNt9gs="
+            "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
 
           warn-dirty = false;

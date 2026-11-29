@@ -6,6 +6,7 @@
   den.aspects.desktop.noctalia = {
     includes = with den.aspects; [
       desktop.noctalia-greeter
+      desktop.noctalia-files
     ];
 
     homeManager = {

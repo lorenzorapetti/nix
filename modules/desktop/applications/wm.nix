@@ -7,7 +7,6 @@
 
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
-        nautilus
         file-roller
       ];
     };

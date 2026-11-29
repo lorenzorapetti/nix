@@ -87,7 +87,7 @@
                 _1password = "${lib.getExe pkgs._1password-gui}",
                 terminal = "${lib.getExe osConfig.defaultTerminal.package}",
                 browser = "${lib.getExe pkgs.helium}",
-                file_manager = "${lib.getExe pkgs.nautilus}",
+                file_manager = "${lib.getExe config.programs.luciole.package}",
                 yazi = "${lib.getExe pkgs.yazi}",
                 bluetui = "${lib.getExe pkgs.bluetui}",
                 wiremix = "${lib.getExe pkgs.wiremix}",

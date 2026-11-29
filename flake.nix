@@ -45,12 +45,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    libfprint-cs9711 = {
-      url = "github:lorenzorapetti/libfprint-cs9711";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     catppuccin.url = "github:catppuccin/nix";
+
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";

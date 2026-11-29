@@ -56,9 +56,23 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "file-picker",
+	match = {
+		class = "dev.noctalia.luciole-chooser",
+	},
+	float = true,
+	size = {
+		"monitor_w*0.6",
+		"monitor_h*0.6",
+	},
+	center = true,
+})
+
+hl.window_rule({
 	name = "special-apps",
 	match = {
-		class = "(org.gnome.Nautilus|com.onepassword.OnePassword)",
+		-- Anchored so the Luciole file picker (dev.noctalia.luciole-chooser) isn't matched.
+		class = "^(org.gnome.Nautilus|dev.noctalia.luciole|com.onepassword.OnePassword)$",
 	},
 	workspace = "special:magic",
 })

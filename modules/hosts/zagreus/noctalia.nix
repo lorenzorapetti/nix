@@ -1,9 +1,6 @@
 {
   den.aspects.zagreus.homeManager.programs.noctalia.settings = {
-    lockscreen = {
-      fingerprint = true;
-      allow_empty_password = true;
-    };
+    lockscreen.allow_empty_password = true;
 
     lockscreen_widgets = {
       enabled = true;

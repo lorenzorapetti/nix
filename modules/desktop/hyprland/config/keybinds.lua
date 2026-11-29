@@ -86,14 +86,14 @@ end
 --------------------- Programs ---------------------
 bindm("RETURN", run_app(programs.terminal), "Open Terminal")
 bindm("B", exec(vicinae_app("helium")), "Open Browser")
-bindm("E", exec(quick_terminal(programs.yazi)), "Open Terminal File Manager")
+bindm("E", exec(vicinae_app("dev.noctalia.luciole")), "Open File Manager")
 bindm("D", exec(quick_terminal(programs.bluetui)), "Open Bluetooth Settings")
 bindm("V", exec(quick_terminal(programs.wiremix)), "Open Volume Control")
 bindm("T", hl.dsp.workspace.toggle_special("tasks"), "Open Tasks")
 bindm("GRAVE", noctalia("window-switcher"), "Switch Windows")
-bindm("SHIFT + E", exec(vicinae_app("org.gnome.Nautilus")), "Open File Manager")
+bindm("SHIFT + E", exec(quick_terminal(programs.yazi)), "Open Terminal File Manager")
 bindm("CTRL + E", exec("vicinae vicinae://launch/core/search-emojis"), "Open Emoji Search")
-bindh("E", exec(vicinae_app("org.gnome.Nautilus")), "Open File Manager")
+bindh("E", exec(vicinae_app("dev.noctalia.luciole")), "Open File Manager")
 
 --------------------- Launchers ---------------------
 bindm("SPACE", exec("vicinae toggle"), "Toggle Launcher")

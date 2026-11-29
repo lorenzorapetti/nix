@@ -101,7 +101,10 @@
             builtin = "Catppuccin";
 
             templates = {
-              enable_builtin_templates = false;
+              # Only the listed built-in templates run; Luciole reads the
+              # generated ~/.config/luciole/colors.toml.
+              enable_builtin_templates = true;
+              builtin_ids = ["luciole"];
               enable_community_templates = false;
             };
           };
