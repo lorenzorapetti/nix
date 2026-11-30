@@ -730,6 +730,7 @@
         ],
         "nvim-nix": "nvim-nix",
         "rust-overlay": "rust-overlay",
+        "sheepdog": "sheepdog",
         "sops-nix": "sops-nix",
         "syzygy": "syzygy",
         "vicinae": "vicinae",
@@ -778,6 +779,22 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "sheepdog": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795528578,
+        "narHash": "sha256-IqnQeuyVTJb7PrTP/A08sQZiu8Sgy8z1c2O81jtJOb0=",
+        "ref": "refs/heads/main",
+        "rev": "e86bcfcf995850479b6447d72c2a1ee57671dbdc",
+        "revCount": 364,
+        "type": "git",
+        "url": "ssh://git@github.com/AlessioRocco/sheepdog"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/AlessioRocco/sheepdog"
       }
     },
     "sops-nix": {

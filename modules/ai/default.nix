@@ -11,6 +11,12 @@
       dotfiles = "${config.home.homeDirectory}/nix/dotfiles/claude-code";
       personalConfigDir = "${config.xdg.configHome}/claude-personal";
 
+      # Skills for both claudes.
+      skills = {
+        nix-search = ./skills/nix-search;
+        orchestrator = ./skills/orchestrator;
+      };
+
       # orbit, shared by both claudes: home-manager's generated MCP plugin only
       # lands in the main configDir, so claude-personal gets it via its own
       # --mcp-config.
@@ -61,14 +67,20 @@
           enableMcpIntegration = true;
           configDir = "${config.xdg.configHome}/claude";
           context = ./CLAUDE.md;
-
-          skills = {
-            nix-search = ./skills/nix-search;
-          };
+          inherit skills;
         };
       };
 
-      home.file."${personalConfigDir}/CLAUDE.md".source = ./CLAUDE.md;
+      home.file =
+        {
+          "${personalConfigDir}/CLAUDE.md".source = ./CLAUDE.md;
+        }
+        # programs.claude-code.skills only lands in the main configDir.
+        // lib.mapAttrs' (name: source: {
+          name = "${personalConfigDir}/skills/${name}";
+          value = {inherit source;};
+        })
+        skills;
 
       # Claude Code writes settings atomically via a temp file next to the
       # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
