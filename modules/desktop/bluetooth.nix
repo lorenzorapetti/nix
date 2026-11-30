@@ -4,8 +4,11 @@
       hardware.bluetooth
     ];
 
-    nixos = {
+    nixos = {inputs', ...}: {
       services.blueman.enable = true;
+
+      # Galaxy Buds Auto-switch: tray app + budsctl.
+      environment.systemPackages = [inputs'.buds-connect.packages.default];
     };
   };
 }

@@ -332,6 +332,8 @@
             tray = {
               drawer = true;
               match_adjacent_spacing = true;
+              # Items outside this list are hidden in the drawer.
+              pinned = ["com.lorenzorapetti.BudsConnect"];
             };
 
             weather.show_condition = false;

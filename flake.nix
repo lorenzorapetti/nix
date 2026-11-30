@@ -99,6 +99,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    buds-connect = {
+      url = "github:lorenzorapetti/buds-connect";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
