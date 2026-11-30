@@ -9,11 +9,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796071747,
-        "narHash": "sha256-MNudKdiz6kocyClAdI/NOe2B9L9/bK2rZXBPUh5GAz4=",
+        "lastModified": 1796076244,
+        "narHash": "sha256-D1BL5FvNiBodIpVLfe+1NF5igJwrNGvhQ5DoLXbL7HU=",
         "owner": "lorenzorapetti",
         "repo": "buds-connect",
-        "rev": "6eb8e8c2f4f7bc4c263ec97c00bff30ff1a59c46",
+        "rev": "7e17b4e11e2d3d8cf343a4c28613d4333ea4d090",
         "type": "github"
       },
       "original": {
