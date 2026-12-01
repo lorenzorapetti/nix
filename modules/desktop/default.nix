@@ -41,9 +41,10 @@
       boot.kernel.sysctl."vm.page-cluster" = 0;
 
       services.udev.extraRules = ''
-        # Keychron Mouse
-        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0ea0", MODE="0660", GROUP="wheel", TAG+="uaccess", TAG+="udev-acl"
-        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d028", MODE="0660", GROUP="wheel", TAG+="uaccess", TAG+="udev-acl"
+        # Keychron devices and receivers (e.g. Link-KM 3434:d026), for the
+        # browser configurators: hidraw for WebHID, usb for WebUSB.
+        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", MODE="0660", GROUP="wheel", TAG+="uaccess"
+        SUBSYSTEM=="usb", ATTR{idVendor}=="3434", MODE="0660", GROUP="wheel", TAG+="uaccess"
       '';
     };
 
