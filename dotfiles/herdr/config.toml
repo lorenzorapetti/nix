@@ -7,6 +7,8 @@ auto_switch = false
 [keys]
 copy_mode = "prefix+enter"
 new_tab = "prefix+t"
+next_tab = ["prefix+n", "prefix+]"]
+previous_tab = "prefix+["
 settings = "prefix+comma"
 split_vertical = "prefix+v"
 split_horizontal = "prefix+s"

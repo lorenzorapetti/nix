@@ -85,6 +85,8 @@
           "herdr-app/mods/issue-agent".source = link "herdr-app/mods/issue-agent";
           "herdr-app/mods/servers".source = link "herdr-app/mods/servers";
           "herdr-app/mods/tab-names".source = link "herdr-app/mods/tab-names";
+          # lazygit in a dialog, like herdr's prefix+g popup.
+          "herdr-app/mods/lazygit-popup".source = link "herdr-app/mods/lazygit-popup";
           # The shipped tab bar plus a Servers side-panel button.
           "herdr-app/mods/tabs-personal".source = link "herdr-app/mods/tabs-personal";
           # The shipped spaces list plus folders (github.com/jankeesvw/herdr-space-folders).
