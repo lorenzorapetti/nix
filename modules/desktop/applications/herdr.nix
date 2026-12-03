@@ -1,0 +1,62 @@
+# Herdr desktop app (herdr-app) and its terminal core (herdr-core, `hc`),
+# prebuilt by llm-agents. The herdr TUI lives in modules/shell/herdr.nix.
+{
+  den.aspects.desktop.coding.homeManager = {
+    inputs',
+    config,
+    pkgs,
+    lib,
+    ...
+  }: let
+    inherit (inputs'.llm-agents.packages) herdr-app herdr-core;
+
+    # The repo copy decides what gets linked; it only sees git-tracked files.
+    dotfiles = ../../../dotfiles/herdr-app;
+    link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/herdr-app/${path}";
+
+    # Only the files that are the person's: the rest of ~/.config/herdr-app is
+    # app state. herdr-app saves through symlinks (Settings writes
+    # settings.json), so in-app changes land in dotfiles.
+    files = lib.filter (path: builtins.pathExists (dotfiles + "/${path}")) [
+      "settings.json"
+      "keys.json"
+      "programs.json"
+      "AGENTS.local.md"
+    ];
+
+    # One link per entry, never the whole folder: these also hold the layouts,
+    # mods and themes Herdr ships and rewrites on every start, and layouts/
+    # keeps click state in layouts/.state/.
+    entries = folder:
+      lib.optionals (builtins.pathExists (dotfiles + "/${folder}")) (
+        map (name: "${folder}/${name}")
+        (lib.filter (name: !lib.hasPrefix "." name)
+          (builtins.attrNames (builtins.readDir (dotfiles + "/${folder}"))))
+      );
+  in {
+    home.packages = [
+      herdr-app
+      herdr-core
+    ];
+
+    xdg.configFile = lib.genAttrs' (files ++ lib.concatMap entries ["layouts" "mods" "themes"]) (
+      path: lib.nameValuePair "herdr-app/${path}" {source = link path;}
+    );
+
+    # The Agent Skill herdr-app ships (`herdr-app --skill`), with the frontmatter
+    # Claude Code needs. Generated from the package so it follows updates.
+    programs.claude-code.skills.herdr-app = pkgs.runCommand "herdr-app-skill" {} ''
+      mkdir $out
+      {
+        cat <<'EOF'
+      ---
+      name: herdr-app
+      description: Drive the person's Herdr desktop window with `herdr-app` (spaces, tabs, panes, layout, focus, mods). Use when asked to show, arrange or inspect what the Herdr window displays.
+      ---
+
+      EOF
+        ${lib.getExe' herdr-app "herdr-app"} --skill
+      } > $out/SKILL.md
+    '';
+  };
+}

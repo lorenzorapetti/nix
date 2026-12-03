@@ -11,12 +11,6 @@
       dotfiles = "${config.home.homeDirectory}/nix/dotfiles/claude-code";
       personalConfigDir = "${config.xdg.configHome}/claude-personal";
 
-      # Skills for both claudes.
-      skills = {
-        nix-search = ./skills/nix-search;
-        orchestrator = ./skills/orchestrator;
-      };
-
       # orbit, shared by both claudes: home-manager's generated MCP plugin only
       # lands in the main configDir, so claude-personal gets it via its own
       # --mcp-config.
@@ -67,7 +61,12 @@
           enableMcpIntegration = true;
           configDir = "${config.xdg.configHome}/claude";
           context = ./CLAUDE.md;
-          inherit skills;
+          # Skills for both claudes: mirrored into claude-personal below, so
+          # other modules can add skill directories here too.
+          skills = {
+            nix-search = ./skills/nix-search;
+            orchestrator = ./skills/orchestrator;
+          };
         };
       };
 
@@ -75,12 +74,13 @@
         {
           "${personalConfigDir}/CLAUDE.md".source = ./CLAUDE.md;
         }
-        # programs.claude-code.skills only lands in the main configDir.
+        # programs.claude-code.skills only lands in the main configDir. Every
+        # entry must be a skill directory, not inline SKILL.md text.
         // lib.mapAttrs' (name: source: {
           name = "${personalConfigDir}/skills/${name}";
           value = {inherit source;};
         })
-        skills;
+        config.programs.claude-code.skills;
 
       # Claude Code writes settings atomically via a temp file next to the
       # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
@@ -91,7 +91,6 @@
         run ln -sfn ${dotfiles}/settings-personal.json ${personalConfigDir}/settings.json
       '';
 
-      # A real executable, not just an alias: herdr-app starts it from its + menu (programs.json).
       home.packages = [
         # Token-saving proxy for Bash tool output; both claudes' settings.json
         # register its PreToolUse hook (`rtk hook claude`).
