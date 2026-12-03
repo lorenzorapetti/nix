@@ -120,11 +120,5 @@
         home-manager.follows = "home-manager";
       };
     };
-
-    # Alessio's herdr-app mods. Private repo: fetched over SSH with your key.
-    sheepdog = {
-      url = "git+ssh://git@github.com/AlessioRocco/sheepdog";
-      flake = false;
-    };
   };
 }
