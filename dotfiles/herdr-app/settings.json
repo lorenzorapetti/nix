@@ -3,6 +3,8 @@
   "sounds": {
     "enabled": true
   },
+  "theme": "catppuccin-mocha",
+  "font": "GeistMono Nerd Font Mono",
   "font_ligatures": false,
   "terminal_line_height": 1.0,
   "terminal_cell_width": 1.0,

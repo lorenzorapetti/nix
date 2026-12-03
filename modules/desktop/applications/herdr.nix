@@ -39,9 +39,49 @@
       herdr-core
     ];
 
-    xdg.configFile = lib.genAttrs' (files ++ lib.concatMap entries ["layouts" "mods" "themes"]) (
-      path: lib.nameValuePair "herdr-app/${path}" {source = link path;}
-    );
+    xdg.configFile =
+      lib.genAttrs' (files ++ lib.concatMap entries ["layouts" "mods" "themes"]) (
+        path: lib.nameValuePair "herdr-app/${path}" {source = link path;}
+      )
+      # catppuccin-nix has no herdr-app port, so translate its Ghostty theme, and
+      # take the accent from its palette. settings.json picks the theme by name.
+      // lib.optionalAttrs (config.catppuccin.enable or false) (let
+        inherit (config.catppuccin) flavor accent sources;
+        name = "catppuccin-${flavor}";
+        palette = (lib.importJSON "${sources.palette}/palette.json").${flavor}.colors;
+
+        # `key = value` lines; `palette = N=#rrggbb` repeats once per ANSI color.
+        lines = lib.splitString "\n" (builtins.readFile "${sources.ghostty}/${name}.conf");
+        settings = lib.listToAttrs (lib.concatMap (line: let
+          m = builtins.match "([a-z-]+) = (.*)" line;
+        in
+          lib.optional (m != null) (lib.nameValuePair (lib.elemAt m 0) (lib.elemAt m 1)))
+        lines);
+        ansi = lib.concatMap (line: let
+          m = builtins.match "palette = ([0-9]+)=(#[0-9a-fA-F]{6})" line;
+        in
+          lib.optional (m != null) {
+            index = lib.toInt (lib.elemAt m 0);
+            hex = lib.elemAt m 1;
+          })
+        lines;
+        hex = color:
+          if lib.hasPrefix "#" color
+          then color
+          else "#${color}";
+      in {
+        "herdr-app/themes/${name}.json".text = builtins.toJSON {
+          background = hex settings.background;
+          foreground = hex settings.foreground;
+          selection = hex settings.selection-background;
+          cursor = hex settings.cursor-color;
+          ansi = map (color: color.hex) (lib.sort (a: b: a.index < b.index) ansi);
+          colors = {
+            accent = palette.${accent}.hex;
+            accent_foreground = palette.base.hex;
+          };
+        };
+      });
 
     # The Agent Skill herdr-app ships (`herdr-app --skill`), with the frontmatter
     # Claude Code needs. Generated from the package so it follows updates.
