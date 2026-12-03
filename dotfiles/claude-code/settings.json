@@ -80,7 +80,8 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": false,
     "cloudflare@anthropic-plugin-directory": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": false,
+    "mattpocock-skills@mattpocock": true
   },
   "extraKnownMarketplaces": {
     "mattpocock": {
