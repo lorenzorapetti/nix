@@ -17,10 +17,22 @@
     };
 
     homeManager = {
+      config,
       lib,
       pkgs,
       ...
     }: {
+      # At boot, home-manager activation runs before /run/user/$UID exists, so the
+      # `gpg --import` in importGpgKeys spawns an agent with sockets in ~/.gnupg.
+      # Its scdaemon then grabs the YubiKey and starves the session's agent.
+      home.activation.killStrayGpgDaemons = lib.hm.dag.entryAfter ["importGpgKeys"] ''
+        export GNUPGHOME=${lib.escapeShellArg config.programs.gpg.homedir}
+        if [[ "$(${config.programs.gpg.package}/bin/gpgconf --list-dirs socketdir)" == "$GNUPGHOME" ]]; then
+          run ${config.programs.gpg.package}/bin/gpgconf --kill all
+        fi
+        unset GNUPGHOME
+      '';
+
       programs.gpg = {
         enable = true;
 
