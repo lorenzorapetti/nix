@@ -194,9 +194,20 @@ hl.window_rule({
 hl.window_rule({
 	name = "work-chat-apps",
 	match = {
-		class = "(slack|teams-for-linux|zoom)",
+		-- The Zoom and Google Meet web apps' classes are
+		-- "<browser>-app.zoom.us__wc_home-<profile>" and "<browser>-meet.google.com__-<profile>".
+		class = "(slack|teams-for-linux|^.+-app\\.zoom\\.us__wc_home.*$|^.+-meet\\.google\\.com__.*$)",
 	},
 	workspace = 5,
+})
+
+-- From Omarchy: hide the browser's "… is sharing your screen" bar.
+hl.window_rule({
+	name = "hide-screen-sharing-bar",
+	match = {
+		title = ".*is sharing.*",
+	},
+	workspace = "special silent",
 })
 
 hl.window_rule({

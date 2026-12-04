@@ -64,7 +64,10 @@
                 cmd: vicinae vicinae://launch/applications/slack
               - key: "z"
                 desc: Zoom
-                cmd: vicinae vicinae://launch/applications/Zoom
+                cmd: vicinae vicinae://launch/applications/zoom
+              - key: "e"
+                desc: Google Meet
+                cmd: vicinae vicinae://launch/applications/google-meet
               - key: "w"
                 desc: Microsoft Teams
                 cmd: vicinae vicinae://launch/applications/teams-for-linux
