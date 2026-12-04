@@ -71,11 +71,11 @@
     },
     "den": {
       "locked": {
-        "lastModified": 1796319507,
-        "narHash": "sha256-Mg0qWRgRkCw7O6GvxMkkUYbBUyJXO2bFKvAkAmuiLSU=",
+        "lastModified": 1796340810,
+        "narHash": "sha256-SSOuZpWLCbkrn7aW0RhyUZwX4Ee1GqlsQYf4OtXQguE=",
         "owner": "denful",
         "repo": "den",
-        "rev": "6c91d9fcb90762940133087d09e15de02b25839d",
+        "rev": "34a03556065c7b37b5547a8c28b4e52e72c6b6e1",
         "type": "github"
       },
       "original": {
@@ -379,11 +379,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796327187,
-        "narHash": "sha256-CvhGQ7vXtmQoZ5DgKhM3ZsNVvfZjEgEr48n7QGOXomI=",
+        "lastModified": 1796349746,
+        "narHash": "sha256-8qRaWb6zlTNtE8VqUDfF4P7pDaUX28mzwXPzgXFaDt4=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "a82d43befac3c0df1de163e35202272ba0720d70",
+        "rev": "0c276c85a07aad54c3bae41800bb303b201f97b0",
         "type": "github"
       },
       "original": {
