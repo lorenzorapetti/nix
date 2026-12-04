@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Switcher",
+  "overlay": { "kind": "window", "key": "switcher", "width": 0.9, "height": 0.9 }
+}

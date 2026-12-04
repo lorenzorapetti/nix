@@ -1,3 +1,14 @@
 # Written by herdr-app into each mod folder on load.
 */gpui-kit.d.ts
 */jsconfig.json
+
+# Copied in by the herdr-app sheepdog activation step (modules/desktop/applications/herdr-sheepdog.nix):
+# herdr-app refuses an import whose real path leaves the mod's folder, so the
+# switcher's modules, files-panel's toggle and the shipped tabs mod are copied,
+# not linked. Edit the originals.
+status-bar/switcher/
+space-panel/switcher/
+tab-bar/switcher/
+changes-panel/panel-toggle.js
+tab-bar/panel-toggle.js
+tab-bar/tabs-base.js
