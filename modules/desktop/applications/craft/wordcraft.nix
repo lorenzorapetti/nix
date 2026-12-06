@@ -7,17 +7,17 @@
   }: {
     packages = import ../../../_lib/appimage.nix {inherit pkgs lib system;} rec {
       pname = "wordcraft";
-      version = "0.19.1";
+      version = "0.20.1";
       appId = "ai.storyteller.wordcraft";
 
       sources = {
         x86_64-linux = {
           url = "https://github.com/storytold/wordcraft/releases/download/v${version}/wordcraft-${version}-linux-x86_64.AppImage";
-          hash = "sha256-EBdv+ouLTg0phRbGVrIBlZu4KARE8FnXuIOLamkVkN4=";
+          hash = "sha256-STdTfzVqrCuZSNuVyR4z5uZNUMTL2a338a+giNd/T8A=";
         };
         aarch64-linux = {
           url = "https://github.com/storytold/wordcraft/releases/download/v${version}/wordcraft-${version}-linux-aarch64.AppImage";
-          hash = "sha256-716JOpOU0DE2/oh8BWPnlaE4QonHXzv1AJWyoASNIIw=";
+          hash = "sha256-GVrh8DjXqoTv00WNdl5/+fJP9sfBI5GUoszyYcpZ4rI=";
         };
       };
 
