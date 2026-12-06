@@ -60,6 +60,161 @@
     "f2": "tab.rename",
     "shift-f2": "space.rename"
   },
+  "layout:personal": {
+    "ctrl-alt-r": "t3-tabs.cleanup",
+    "ctrl-alt-shift-x": "t3-tabs.close-tab",
+    "ctrl-alt-x": "t3-tabs.close-pane",
+    "ctrl-alt-c": "t3-tabs.new",
+    "ctrl-1": "t3-tabs.tab:1",
+    "ctrl-alt-shift-1": "t3-tabs.space:1",
+    "ctrl-2": "t3-tabs.tab:2",
+    "ctrl-alt-shift-2": "t3-tabs.space:2",
+    "ctrl-3": "t3-tabs.tab:3",
+    "ctrl-alt-shift-3": "t3-tabs.space:3",
+    "ctrl-4": "t3-tabs.tab:4",
+    "ctrl-alt-shift-4": "t3-tabs.space:4",
+    "ctrl-5": "t3-tabs.tab:5",
+    "ctrl-alt-shift-5": "t3-tabs.space:5",
+    "ctrl-6": "t3-tabs.tab:6",
+    "ctrl-alt-shift-6": "t3-tabs.space:6",
+    "ctrl-7": "t3-tabs.tab:7",
+    "ctrl-alt-shift-7": "t3-tabs.space:7",
+    "ctrl-8": "t3-tabs.tab:8",
+    "ctrl-alt-shift-8": "t3-tabs.space:8",
+    "ctrl-9": "t3-tabs.tab:9",
+    "ctrl-alt-shift-9": "t3-tabs.space:9",
+    "ctrl-alt-shift-]": "t3-tabs.space-next",
+    "ctrl-alt-shift-[": "t3-tabs.space-prev",
+    "ctrl-alt-1": "t3-tabs.tab:1",
+    "ctrl-alt-2": "t3-tabs.tab:2",
+    "ctrl-alt-3": "t3-tabs.tab:3",
+    "ctrl-alt-4": "t3-tabs.tab:4",
+    "ctrl-alt-5": "t3-tabs.tab:5",
+    "ctrl-alt-6": "t3-tabs.tab:6",
+    "ctrl-alt-7": "t3-tabs.tab:7",
+    "ctrl-alt-8": "t3-tabs.tab:8",
+    "ctrl-alt-9": "t3-tabs.tab:9",
+    "ctrl-tab": "t3-tabs.tab-next",
+    "ctrl-alt-]": "t3-tabs.tab-next",
+    "ctrl-shift-tab": "t3-tabs.tab-prev",
+    "ctrl-alt-[": "t3-tabs.tab-prev",
+    "alt-1": "t3-tabs.space:1",
+    "alt-2": "t3-tabs.space:2",
+    "alt-3": "t3-tabs.space:3",
+    "alt-4": "t3-tabs.space:4",
+    "alt-5": "t3-tabs.space:5",
+    "alt-6": "t3-tabs.space:6",
+    "alt-7": "t3-tabs.space:7",
+    "alt-8": "t3-tabs.space:8",
+    "alt-9": "t3-tabs.space:9",
+    "ctrl-shift-i": "t3-tabs.sidebar",
+    "ctrl-shift-y": "t3-tabs.files",
+    "ctrl-shift-m": "t3-tabs.panel",
+    "ctrl-shift-s": "t3-tabs.settle",
+    "ctrl-shift-u": "t3-tabs.undo",
+    "ctrl-shift-g": "mod.open:t3-picker",
+    "ctrl-shift-a": "mod.open:t3-new-menu",
+    "ctrl-shift-r": "t3-tabs.cleanup",
+    "ctrl-shift-h": "t3-tabs.home",
+    "ctrl-shift-,": "t3-tabs.settings",
+    "ctrl-shift-]": "t3-tabs.next",
+    "ctrl-shift-}": "t3-tabs.next",
+    "ctrl-shift-[": "t3-tabs.prev",
+    "ctrl-shift-{": "t3-tabs.prev",
+    "ctrl-shift-b": "t3-tabs.toggle-sidebar",
+    "ctrl-shift-t": "t3-tabs.new",
+    "ctrl-shift-w": "t3-tabs.close-tab",
+    "ctrl-shift-x": "t3-tabs.close-pane",
+    "ctrl-shift-pagedown": "t3-tabs.space-next",
+    "ctrl-shift-pageup": "t3-tabs.space-prev"
+  },
+  "mod:t3-picker": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-new-menu": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-menu": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-actions": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-inbox": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-agents": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-pane": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:pulls-review": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:help": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:confirm": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:prompt": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:machine-add": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:worktree": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-chrome": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
+  "mod:t3-files": {
+    "ctrl-alt-shift-x": "t3-files.close",
+    "ctrl-alt-x": "t3-files.close:menu",
+    "ctrl-shift-w": "t3-files.close",
+    "ctrl-shift-t": "t3-chrome.surface-menu"
+  },
+  "mod:review": {
+    "ctrl-alt-shift-x": "review.close",
+    "ctrl-alt-x": "review.close:menu",
+    "ctrl-shift-w": "review.close",
+    "ctrl-shift-t": "t3-chrome.surface-menu"
+  },
+  "mod:asciicn-wallpaper": {
+    "ctrl-alt-shift-x": "overlay.close",
+    "ctrl-alt-x": "overlay.close",
+    "ctrl-shift-w": "overlay.close"
+  },
   "terminal": {
     "ctrl-b h": "pane.go:left",
     "ctrl-b j": "pane.go:down",
@@ -79,6 +234,8 @@
     "ctrl-b space": "mod.open:switcher",
     "ctrl-b a": "mod.open:switcher-agents",
     "ctrl-b i": "mod.open:switcher-issues",
+    "ctrl-b p": "mod.open:switcher-pulls",
+    "ctrl-b f": "mod.open:switcher-actions",
     "ctrl-b ctrl-n": "space.new",
     "ctrl-b [": "tab.prev",
     "ctrl-b ]": "tab.next",

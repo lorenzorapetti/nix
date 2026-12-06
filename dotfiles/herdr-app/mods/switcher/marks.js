@@ -6,6 +6,10 @@
 //   badge(t, badge, size)          a space's coloured letter
 //   worktreeGlyph(t, size)         a worktree with no space, where a space has its badge
 //   programIcon(t, program, size?) a program's icon from herdr-app's table
+//   agentTally(t, count, size?)    a space's agent sessions: the agent icon and how many
+//   runningIcons(t, id, running, size?) one icon per kind of program in front
+//                                  of a space's terminals (programs.js), their
+//                                  titles on hover, as the my-spaces sidebar
 //   statusPill(t, issue, size?)    an issue's status, coloured by its category
 //   prPill(t, pr, size?)           a pull request's state, as a pill
 //   prIcons(t, pr, size?, more?)   a row's right end: PR number by state, CI,
@@ -113,6 +117,34 @@ export function programIcon(t, program, size = 14) {
   return program.tint
     ? svg(program.icon).size(size).flex_none().text_color(t.muted)
     : image(program.icon).w(size).h(size).flex_none();
+}
+
+export function runningIcons(t, id, running, size = 12) {
+  return h_flex()
+    .flex_none()
+    .gap(4)
+    .items_center()
+    .children(
+      running.map((r) =>
+        div()
+          .id(`${id}-running-${r.icon}`)
+          .flex_none()
+          .text_color(t[r.color] ?? t.ansi2)
+          .tooltip(r.titles.join("\n"))
+          .child(svg(r.icon).size(size)),
+      ),
+    );
+}
+
+export function agentTally(t, count, size = 12) {
+  return h_flex()
+    .flex_none()
+    .gap(3)
+    .items_center()
+    .text_size(12)
+    .text_color(t.dim)
+    .child(svg("icons/agent.svg").size(size))
+    .child(String(count));
 }
 
 // An outlined pill in one colour.

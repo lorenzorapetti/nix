@@ -75,7 +75,9 @@ function spaceAvatar(name) {
 const KINDS = [
   { icon: "icons/docker.svg", color: "ansi4", keys: ["docker", "podman"], title: /^\s*(docker|podman)(-compose)?\b/ },
   { icon: "mods/my-spaces/rails.svg", color: "ansi1", keys: ["rails"], title: /^\s*(bundle exec )?(bin\/)?rails\b/ },
-  { icon: "icons/nix.svg", color: "ansi6", keys: ["devenv"], title: /^\s*(devenv|dvu)\b/ },
+  { icon: "icons/nix.svg", color: "ansi6", keys: ["devenv", "nix"], title: /^\s*(devenv|dvu|nix)\b/ },
+  { icon: "icons/nvim.svg", color: "ansi2", keys: ["nvim", "vim", "vi", "v"], title: /^\s*(nvim|vim|vi|v)\b/ },
+  { icon: "icons/kubectl.svg", color: "ansi4", keys: ["kubectl", "k", "k9s"], title: /^\s*(kubectl|k|k9s)\b/ },
 ];
 const PLUG = { icon: "mods/my-spaces/plug.svg", color: "ansi2" };
 function kind(p) {

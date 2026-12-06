@@ -99,4 +99,10 @@
       } > $out/SKILL.md
     '';
   };
+
+  # Herdr's phone app logs in over SSH with its own key (generated in the app,
+  # which prints it for authorized_keys). Reached over the tailnet.
+  den.aspects.desktop.coding.user.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILceg09TVNQjRmXJ1cw8OlmZTrEMZvPgKIGJ9e9I11Vc herdr-mobile"
+  ];
 }

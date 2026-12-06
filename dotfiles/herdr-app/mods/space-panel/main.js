@@ -10,17 +10,26 @@
 // A click opens the cached page in the browser, a failure posting a toast
 // with the reason, or goes to a tab, in any space.
 //
-// `just sync` copies the switcher's modules into ./switcher/: a mod can't
-// import from another mod's folder.
+// With props { part: "button" } it is instead the button that shows and hides
+// it: the focused space's badge, its project on hover. The personal layout
+// puts the panel in its own column, `space-column`, beside T3's panel, whose
+// pages T3 picks per space.
+//
+// `just sync` copies the switcher's modules into ./switcher/ and tab-bar's
+// button.js here: a mod can't import from another mod's folder.
 
-import { v_flex } from "gpui-base";
-import { View } from "gpui-kit";
-import { focused, notify, run, theme } from "herdr";
+import { h_flex, v_flex } from "gpui-base";
+import { svg, View } from "gpui-kit";
+import { focused, home, layout, notify, props, run, theme } from "herdr";
+import { spaceButton } from "./button.js";
 import { detailsPanel } from "./switcher/details-panel.js";
 import { liveInputs } from "./switcher/live-inputs.js";
 import { openUrl } from "./switcher/open-url.js";
 import { memory } from "./switcher/refresh.js";
 import { spaceRowOf } from "./switcher/rows.js";
+import { badge } from "./switcher/marks.js";
+
+const COLUMN = "space-column";
 
 const AGES_EVERY = 30_000;
 
@@ -33,12 +42,53 @@ export default class SpacePanel extends View {
   render() {
     const t = theme();
     const id = focused()?.space ?? null;
+    if (props()?.part === "button") return this.button(t, id);
     const row = id ? spaceRowOf(liveInputs(this.mem.cache), id) : null;
     return v_flex()
       .size_full()
       .bg(t.chrome)
       .child(detailsPanel(t, row, (target, cx) => open(target, cx)));
   }
+
+  button(t, id) {
+    const inputs = liveInputs(this.mem.cache);
+    const b = id ? spaceButton(spaceRowOf(inputs, id), inputs.git[id], home()) : null;
+    const on = find(layout(), COLUMN)?.hidden === false;
+    return h_flex().size_full().items_center().justify_center().child(
+      h_flex()
+        .id("panel-space")
+        .size(24)
+        .flex_none()
+        .items_center()
+        .justify_center()
+        .rounded(6)
+        .bg(on ? t.selected : t.chrome)
+        .text_color(on ? t.foreground : t.muted)
+        .hover((s) => s.bg(t.hover))
+        .tooltip(b?.label ?? "Space")
+        .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
+        .on_click(() => toggle())
+        .child(b ? badge(t, b.badge, 14) : svg("mods/workspace-chrome/monitor.svg").size(14)),
+    );
+  }
+}
+
+// A failed toggle posts a toast instead of throwing.
+function toggle() {
+  try {
+    run("layout.toggle", { id: COLUMN });
+  } catch (e) {
+    notify({ title: "Space panel not toggled", body: String(e?.message ?? e), level: "error" });
+  }
+}
+
+function find(node, id) {
+  if (node?.id === id) return node;
+  for (const child of node?.children ?? []) {
+    const found = find(child, id);
+    if (found) return found;
+  }
+  return null;
 }
 
 // A tab is gone to, across spaces; a page opens the cached URL, without a

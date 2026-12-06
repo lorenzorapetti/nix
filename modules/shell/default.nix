@@ -18,6 +18,7 @@
           dv = "devenv";
           dvu = "devenv up";
           j = "just";
+          k = "kubectl";
           g = "git";
           gs = "git status";
           ga = "git add";

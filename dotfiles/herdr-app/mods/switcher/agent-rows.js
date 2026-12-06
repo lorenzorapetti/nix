@@ -3,6 +3,7 @@
 //   agentRows(inputs, query) -> Row[]
 //   headed(rows)             -> the list's entries, a heading before each group of rows
 //   agentCount(inputs)       -> how many agents the tab lists: parents only
+//   agentsBySpace(inputs)    -> { [spaceId]: how many of those are in it }
 //   statusAge(ms)            -> a status time's label: <1m, 12m, 3h, 2d
 //   parseStamps(text)        -> the sidebar's stamps from its storage file's text, or null
 //
@@ -76,6 +77,12 @@ export function agentRows(inputs, query = "") {
 /** How many agents the Agents tab lists, as its headings count them: the
  *  parents, not their sub-agents. */
 export const agentCount = (inputs) => parents(inputs, subagentTree(inputs)).length;
+
+export function agentsBySpace(inputs) {
+  const out = {};
+  for (const a of parents(inputs, subagentTree(inputs))) out[a.space] = (out[a.space] ?? 0) + 1;
+  return out;
+}
 
 // The agents that aren't another's sub-agent. A sub-agent with a pane is in
 // agents() too: it shows beneath its parent only.

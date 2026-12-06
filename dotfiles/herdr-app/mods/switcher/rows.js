@@ -584,6 +584,10 @@ export function spaceRow(sp, role, facts, inputs) {
     stale: Boolean(facts?.stale),
     status: sp.status ?? null,
     badge: badge(sp),
+    // The programs in front of its terminals, by kind (programs.js).
+    running: sp.running ?? [],
+    // How many agent sessions run in it, sub-agents not counted.
+    agents: sp.agents ?? 0,
     // With the badge, what tells two root spaces on one checkout apart.
     tabs: sp.tabs?.length ?? 0,
     panel: {

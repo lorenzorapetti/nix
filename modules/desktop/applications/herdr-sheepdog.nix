@@ -7,8 +7,9 @@
 #   switcher's modules and files-panel's toggle are copied into the mods that
 #   import them, and tab-bar gets the shipped tabs mod as tabs-base.js, which
 #   it extends (herdr-app writes the shipped mods on start, so a Herdr upgrade
-#   reaches tab-bar on the next switch after the app has run). The copies are
-#   git-ignored; edit the originals.
+#   reaches tab-bar on the next switch after the app has run), and space-panel
+#   gets tab-bar's button.js for its Space button. The copies are git-ignored;
+#   edit the originals.
 # - herdr-app draws no SVG whose real path leaves its home, so the mods' SVGs
 #   are copied, not linked, to ~/.config/herdr-app/sheepdog-assets/<mod>/.
 {
@@ -35,6 +36,7 @@
         for mod in changes-panel tab-bar; do
           run cp "$mods/files-panel/panel-toggle.js" "$mods/$mod/"
         done
+        run cp "$mods/tab-bar/button.js" "$mods/space-panel/"
 
         if [ -e "$herdr/mods/tabs/main.js" ]; then
           run cp "$herdr/mods/tabs/main.js" "$mods/tab-bar/tabs-base.js"

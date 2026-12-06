@@ -67,6 +67,8 @@ import {
   PR_STATE,
   prIcons,
   programIcon,
+  runningIcons,
+  agentTally,
   stackChip,
   statusIcon,
   statusPill,
@@ -1645,10 +1647,12 @@ export default class Switcher extends View {
             .when(Boolean(subtitle), (el) => el.child(sub(subtitle))),
         )
         .when(r.stale, (el) => el.child(dim("stale").line_through()))
+        .when(r.running?.length > 0, (el) => el.child(runningIcons(t, r.key, r.running)))
         // Under an issue row, the issue row already carries the status.
         .when(Boolean(r.issue?.status) && !r.issueRow, (el) => el.child(statusPill(t, r.issue)))
         .when(Boolean(r.stack), (el) => el.child(stackChip(t, r.stack)))
         .when(Boolean(r.pr), (el) => el.child(prIcons(t, r.pr, 12, morePrs(r))))
+        .when(r.agents > 0, (el) => el.child(agentTally(t, r.agents)))
         .child(dim(tag))
     );
   }
