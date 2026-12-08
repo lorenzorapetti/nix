@@ -6,27 +6,9 @@
   den.aspects.zagreus = {
     includes = with den.aspects; [
       lorenzo.host-config
-      base
-      boot.plymouth
+      workstation
       hardware.cpu-amd
       hardware.igpu-amd
-      hardware.firmware
-      hardware.btrfs
-      networking
-      theming.catppuccin
-      desktop
-      desktop.bluetooth
-      desktop.hyprland
-      desktop.gaming
-      desktop.messaging
-      desktop.work
-      desktop.bambu-studio
-      desktop.kicad
-      desktop.coding
-      development
-      development.embedded
-      podman
-      security
     ];
 
     nixos = {

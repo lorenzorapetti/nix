@@ -8,24 +8,7 @@
   den.aspects.hades = {
     includes = with den.aspects; [
       lorenzo.host-config
-      base
-      boot.plymouth
-      hardware.btrfs
-      networking
-      theming.catppuccin
-      desktop
-      desktop.bluetooth
-      desktop.hyprland
-      desktop.gaming
-      desktop.messaging
-      desktop.work
-      desktop.bambu-studio
-      desktop.kicad
-      desktop.coding
-      development
-      development.embedded
-      podman
-      security
+      workstation
     ];
 
     nixos = {
