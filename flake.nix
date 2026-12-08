@@ -47,7 +47,13 @@
 
     catppuccin.url = "github:catppuccin/nix";
 
+    # Noctalia projects track their `cachix` branch (latest commit already in
+    # noctalia.cachix.org). No `inputs.nixpkgs.follows`: overriding nixpkgs
+    # changes the derivation hashes and turns every build into a cache miss.
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
 
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
