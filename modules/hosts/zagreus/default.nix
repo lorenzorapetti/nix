@@ -9,6 +9,7 @@
       workstation
       hardware.cpu-amd
       hardware.igpu-amd
+      desktop.umbriel
     ];
 
     nixos = {
