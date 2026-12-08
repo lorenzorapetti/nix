@@ -144,11 +144,11 @@ by updating its `version` and hashes in the file listed.
 
 | App | Upstream | How it's packaged | Used by | File |
 |-----|----------|-------------------|---------|------|
-| `gridcraft` | [storytold/gridcraft](https://github.com/storytold/gridcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft/gridcraft.nix` |
-| `pdfcraft` | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft/pdfcraft.nix` |
-| `photocraft` | [storytold/photocraft](https://github.com/storytold/photocraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft/photocraft.nix` |
-| `vectorcraft` | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft/vectorcraft.nix` |
-| `wordcraft` | [storytold/wordcraft](https://github.com/storytold/wordcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft/wordcraft.nix` |
+| `gridcraft` | [storytold/gridcraft](https://github.com/storytold/gridcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft.nix` |
+| `pdfcraft` | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft.nix` |
+| `photocraft` | [storytold/photocraft](https://github.com/storytold/photocraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft.nix` |
+| `vectorcraft` | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft.nix` |
+| `wordcraft` | [storytold/wordcraft](https://github.com/storytold/wordcraft) | Release AppImage (`modules/_lib/appimage.nix`) | `desktop.base-applications` | `modules/desktop/applications/craft.nix` |
 | `esp-config` | [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal/tree/main/esp-config) | Built from crates.io (inline in the aspect, not a flake package) | `development.embedded` | `modules/development/embedded.nix` |
 
 ## Add a new host
