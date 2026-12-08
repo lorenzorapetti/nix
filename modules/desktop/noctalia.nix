@@ -1,5 +1,6 @@
 {
   den,
+  inputs,
   lib,
   ...
 }: {
@@ -16,6 +17,10 @@
     }: let
       brightnessctl = lib.getExe pkgs.brightnessctl;
     in {
+      # The flake's module replaces home-manager's programs.noctalia and
+      # defaults the package to the flake build (cached on noctalia.cachix.org).
+      imports = [inputs.noctalia.homeModules.default];
+
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
@@ -202,7 +207,8 @@
             shadow.alpha = 0.2;
 
             panel = {
-              session_placement = "centered";
+              session_placement = "floating";
+              session_position = "center";
               wallpaper_placement = "floating";
             };
 
@@ -274,13 +280,9 @@
               title_scroll = "on_hover";
             };
 
-            bar.type = "noctalia/world_clock:bar";
             battery.display_mode = "graphic";
             clock.format = "%a %e %b %H:%M";
-            cpu = {
-              show_label = false;
-              show_value = false;
-            };
+            cpu.show_value = false;
 
             media = {
               hide_when_no_media = true;
@@ -289,20 +291,13 @@
             };
 
             network.show_label = false;
-            network_rx = {
-              show_label = false;
-              show_value = false;
-            };
+            network_rx.show_value = false;
 
-            network_tx = {
-              show_label = false;
-              show_value = false;
-            };
+            network_tx.show_value = false;
 
             privacy.hide_inactive = true;
 
             ram = {
-              show_label = false;
               show_value = false;
               stat = "ram_pct";
             };

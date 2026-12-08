@@ -94,7 +94,7 @@
                 cmd: quick-terminal wiremix
               - key: "c"
                 desc: Color Picker
-                cmd: hyprpicker | wl-copy
+                cmd: noctalia msg color-pick
               - key: "s"
                 desc: Systemd Services
                 cmd: quick-terminal systemctl-tui -s user
