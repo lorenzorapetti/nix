@@ -12,7 +12,7 @@
 
     # The repo copy decides what gets linked; it only sees git-tracked files.
     dotfiles = ../../../dotfiles/herdr-app;
-    link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/herdr-app/${path}";
+    link = path: config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/herdr-app/${path}";
 
     # Only the files that are the person's: the rest of ~/.config/herdr-app is
     # app state. herdr-app saves through symlinks (Settings writes

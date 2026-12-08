@@ -42,7 +42,7 @@
 
     homeManager = {config, ...}: {
       xdg.configFile."hyprmoncfg/profiles".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/modules/hosts/zagreus/hyprmoncfg";
+        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/modules/hosts/zagreus/hyprmoncfg";
     };
   };
 }

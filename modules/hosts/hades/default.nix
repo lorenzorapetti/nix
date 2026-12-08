@@ -60,7 +60,7 @@
 
     homeManager = {config, ...}: {
       xdg.configFile."hyprmoncfg/profiles".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/modules/hosts/hades/hyprmoncfg";
+        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/modules/hosts/hades/hyprmoncfg";
     };
   };
 }

@@ -8,7 +8,7 @@
       lib,
       ...
     }: let
-      dotfiles = "${config.home.homeDirectory}/nix/dotfiles/claude-code";
+      dotfiles = "${config.repoPath}/dotfiles/claude-code";
       personalConfigDir = "${config.xdg.configHome}/claude-personal";
 
       # orbit, shared by both claudes: home-manager's generated MCP plugin only

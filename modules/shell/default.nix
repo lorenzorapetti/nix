@@ -77,7 +77,7 @@
             whitelist.prefix = [
               "/etc/nixos"
               "${config.home.homeDirectory}/code"
-              "${config.home.homeDirectory}/nix"
+              "${config.repoPath}"
             ];
           };
         };

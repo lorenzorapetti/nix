@@ -307,7 +307,7 @@
       };
 
       xdg.configFile."herdr/config.toml".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/herdr/config.toml";
+        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/herdr/config.toml";
     };
   };
 }

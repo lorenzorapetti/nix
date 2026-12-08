@@ -17,7 +17,7 @@
     lib,
     ...
   }: let
-    mods = "${config.home.homeDirectory}/nix/dotfiles/herdr-app/mods";
+    mods = "${config.repoPath}/dotfiles/herdr-app/mods";
     herdr = "${config.xdg.configHome}/herdr-app";
   in {
     home.activation.herdrSheepdog = lib.hm.dag.entryAfter ["linkGeneration"] ''

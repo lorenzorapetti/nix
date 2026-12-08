@@ -36,7 +36,7 @@ _: {
       ];
 
       xdg.configFile."ccstatusline/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/ccstatusline/settings.json";
+        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/ccstatusline/settings.json";
 
       programs.zed-editor = {
         enable = true;
