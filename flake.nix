@@ -95,11 +95,6 @@
       };
     };
 
-    gaze = {
-      url = "github:GunduLabs/gaze";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     syzygy = {
       url = "github:lorenzorapetti/syzygy";
       inputs.nixpkgs.follows = "nixpkgs";
