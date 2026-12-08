@@ -51,7 +51,6 @@
             radius = 0;
             shadow = false;
             start = [
-              "home_assistant"
               "clock"
               "weather"
               "tray"
