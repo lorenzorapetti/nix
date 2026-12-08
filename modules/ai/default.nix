@@ -9,75 +9,88 @@
       ...
     }: let
       dotfiles = "${config.repoPath}/dotfiles/claude-code";
-      personalConfigDir = "${config.xdg.configHome}/claude-personal";
 
-      # orbit, shared by both claudes: home-manager's generated MCP plugin only
-      # lands in the main configDir, so claude-personal gets it via its own
-      # --mcp-config.
-      orbitMcp = {
-        type = "http";
-        url = "https://board.lorenzolab.com/mcp";
+      # Every MCP server any claude uses; each account picks its own below.
+      mcpServers = {
+        linear = {
+          type = "http";
+          url = "https://mcp.linear.app/mcp";
+        };
+
+        orbit = {
+          type = "http";
+          url = "https://board.lorenzolab.com/mcp";
+        };
+
+        # Grafana's MCP server, run natively instead of through the grafana-mcp
+        # plugin's `docker run` (the user isn't in the docker group). The token
+        # is read from the sops secret at start, so it never lands in the store.
+        grafana = {
+          type = "stdio";
+          command = "${pkgs.writeShellScript "grafana-mcp" ''
+            GRAFANA_SERVICE_ACCOUNT_TOKEN="$(cat ${osConfig.sops.secrets.grafana_mcp_token.path})"
+            export GRAFANA_SERVICE_ACCOUNT_TOKEN
+            export GRAFANA_URL=https://grafana.lorenzolab.com
+            # Only the tools for logs, dashboards and alerts (plus search and
+            # datasource lookup, which those need) to keep the tool list small.
+            exec ${lib.getExe pkgs.mcp-grafana} -t stdio \
+              --enabled-tools search,datasource,loki,dashboard,alerting
+          ''}";
+        };
       };
 
-      # Grafana's MCP server, run natively instead of through the grafana-mcp
-      # plugin's `docker run` (the user isn't in the docker group). The token is
-      # read from the sops secret at start, so it never lands in the store.
-      grafanaMcp = pkgs.writeShellScript "grafana-mcp" ''
-        GRAFANA_SERVICE_ACCOUNT_TOKEN="$(cat ${osConfig.sops.secrets.grafana_mcp_token.path})"
-        export GRAFANA_SERVICE_ACCOUNT_TOKEN
-        export GRAFANA_URL=https://grafana.lorenzolab.com
-        # Only the tools for logs, dashboards and alerts (plus search and
-        # datasource lookup, which those need) to keep the tool list small.
-        exec ${lib.getExe pkgs.mcp-grafana} -t stdio \
-          --enabled-tools search,datasource,loki,dashboard,alerting
-      '';
-
-      # MCP servers for claude-personal.
-      personalMcpConfig = pkgs.writeText "claude-personal-mcp.json" (builtins.toJSON {
-        mcpServers = {
-          grafana = {
-            type = "stdio";
-            command = "${grafanaMcp}";
-          };
-          orbit = orbitMcp;
+      # The two Claude Code accounts. `main` is home-manager's
+      # programs.claude-code; `personal` runs the same `claude` with its own
+      # config dir through a `claude-personal` wrapper. Both get the same
+      # CLAUDE.md and skills; MCP servers and settings.json are per account.
+      #
+      # settings.json stays a hand-edited file per account in dotfiles/, linked
+      # in place: Claude Code rewrites it on /model, /effort, plugin changes
+      # etc., so it can't be generated or merged from a shared base.
+      accounts = {
+        main = {
+          configDir = "${config.xdg.configHome}/claude";
+          settings = "settings.json";
+          mcp = ["linear" "orbit"];
         };
+
+        personal = {
+          configDir = "${config.xdg.configHome}/claude-personal";
+          settings = "settings-personal.json";
+          mcp = ["grafana" "orbit"];
+        };
+      };
+
+      inherit (accounts) personal;
+
+      serversFor = account: lib.getAttrs account.mcp mcpServers;
+
+      personalMcpConfig = pkgs.writeText "claude-personal-mcp.json" (builtins.toJSON {
+        mcpServers = serversFor personal;
       });
     in {
-      programs = {
-        mcp.enable = true;
-        mcp.servers = {
-          linear = {
-            enabled = true;
-            url = "https://mcp.linear.app/mcp";
-          };
-          orbit = {
-            enabled = true;
-            inherit (orbitMcp) url;
-          };
-        };
-
-        claude-code = {
-          enable = true;
-          enableMcpIntegration = true;
-          configDir = "${config.xdg.configHome}/claude";
-          context = ./CLAUDE.md;
-          # Skills for both claudes: mirrored into claude-personal below, so
-          # other modules can add skill directories here too.
-          skills = {
-            nix-search = ./skills/nix-search;
-            orchestrator = ./skills/orchestrator;
-          };
+      programs.claude-code = {
+        enable = true;
+        inherit (accounts.main) configDir;
+        context = ./CLAUDE.md;
+        mcpServers = serversFor accounts.main;
+        # Skills for both claudes: mirrored into the personal account below,
+        # so other modules can add skill directories here too.
+        skills = {
+          nix-search = ./skills/nix-search;
+          orchestrator = ./skills/orchestrator;
         };
       };
 
+      # programs.claude-code only writes into its own configDir, so the
+      # personal account gets the same CLAUDE.md and skills linked here. Every
+      # skill must be a directory, not inline SKILL.md text.
       home.file =
         {
-          "${personalConfigDir}/CLAUDE.md".source = ./CLAUDE.md;
+          "${personal.configDir}/CLAUDE.md".source = config.programs.claude-code.context;
         }
-        # programs.claude-code.skills only lands in the main configDir. Every
-        # entry must be a skill directory, not inline SKILL.md text.
         // lib.mapAttrs' (name: source: {
-          name = "${personalConfigDir}/skills/${name}";
+          name = "${personal.configDir}/skills/${name}";
           value = {inherit source;};
         })
         config.programs.claude-code.skills;
@@ -85,20 +98,26 @@
       # Claude Code writes settings atomically via a temp file next to the
       # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
       # read-only store) breaks /effort, /model etc. Link straight to dotfiles.
-      home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] ''
-        run mkdir -p ${config.programs.claude-code.configDir} ${personalConfigDir}
-        run ln -sfn ${dotfiles}/settings.json ${config.programs.claude-code.configDir}/settings.json
-        run ln -sfn ${dotfiles}/settings-personal.json ${personalConfigDir}/settings.json
-      '';
+      home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] (
+        lib.concatMapStrings (account: ''
+          run mkdir -p ${account.configDir}
+          run ln -sfn ${dotfiles}/${account.settings} ${account.configDir}/settings.json
+        '') (lib.attrValues accounts)
+      );
+
+      # Both settings.json files run ccstatusline as their status line.
+      xdg.configFile."ccstatusline/settings.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/ccstatusline/settings.json";
 
       home.packages = [
+        inputs'.llm-agents.packages.ccstatusline
         # Token-saving proxy for Bash tool output; both claudes' settings.json
         # register its PreToolUse hook (`rtk hook claude`).
         inputs'.llm-agents.packages.rtk
         # Reviews an agent's diff like a pull request; herdr-app opens it with ctrl-b r.
         pkgs.tuicr
         (pkgs.writeShellScriptBin "claude-personal" ''
-          CLAUDE_CONFIG_DIR=${personalConfigDir} exec claude --mcp-config ${personalMcpConfig} "$@"
+          CLAUDE_CONFIG_DIR=${personal.configDir} exec claude --mcp-config ${personalMcpConfig} "$@"
         '')
       ];
       home.shellAliases.ccp = "claude-personal";

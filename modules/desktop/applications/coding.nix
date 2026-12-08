@@ -9,13 +9,11 @@ _: {
     ...
   }: {
     homeManager = {
-      inputs',
       self',
-      config,
       pkgs,
       ...
     }: {
-      home.packages = with inputs'.llm-agents.packages; [
+      home.packages = [
         # API client. nixpkgs' cargo hook makes the -sys crates link system libraries,
         # which nixpkgs' yaak doesn't provide yet.
         (pkgs.yaak.overrideAttrs (old: {
@@ -31,12 +29,8 @@ _: {
               dbus
             ]);
         }))
-        ccstatusline
         self'.packages.dbdelve
       ];
-
-      xdg.configFile."ccstatusline/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/ccstatusline/settings.json";
 
       programs.zed-editor = {
         enable = true;
