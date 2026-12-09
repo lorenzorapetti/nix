@@ -17,6 +17,7 @@
       desktop.work
       desktop.bambu-studio
       desktop.kicad
+      desktop.solidcraft
       desktop.coding
       development
       development.embedded
