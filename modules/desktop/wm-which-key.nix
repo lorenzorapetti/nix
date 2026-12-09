@@ -8,7 +8,7 @@
       programs.wm-which-key = {
         enable = true;
         # Show the Popup sooner than the 300 ms default.
-        settings.general.delay_ms = 150;
+        settings.general.delay_ms = 100;
       };
     };
   };
