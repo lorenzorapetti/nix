@@ -812,6 +812,7 @@
         "vicinae-extensions": "vicinae-extensions",
         "voxtype": "voxtype",
         "wallpapers": "wallpapers",
+        "wm-which-key": "wm-which-key",
         "zen-browser": "zen-browser"
       }
     },
@@ -869,6 +870,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "67f1944c7c99d8dbb57fa3d83043bc0a92cbcc56",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_4": {
+      "inputs": {
+        "nixpkgs": [
+          "wm-which-key",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796734815,
+        "narHash": "sha256-16u9PWMkrOfMsOO8p2urejRYNYy7N71Dotu7C5t1x08=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "00937cecb042acd8f76a06824f4af5c2fad1b043",
         "type": "github"
       },
       "original": {
@@ -1039,6 +1061,21 @@
         "type": "github"
       }
     },
+    "systems_9": {
+      "locked": {
+        "lastModified": 1689347949,
+        "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
+        "owner": "nix-systems",
+        "repo": "default-linux",
+        "rev": "31732fcf5e8fea42e59c2488ad31a0e651500f68",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default-linux",
+        "type": "github"
+      }
+    },
     "syzygy": {
       "inputs": {
         "nixpkgs": [
@@ -1202,6 +1239,31 @@
       "original": {
         "owner": "lorenzorapetti",
         "repo": "wallpapers",
+        "type": "github"
+      }
+    },
+    "wm-which-key": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_4",
+        "systems": "systems_9"
+      },
+      "locked": {
+        "lastModified": 1796814949,
+        "narHash": "sha256-42XejKK7N2SZwdYkCfGnbJnkwSCn3wCjc/sa97h0LFo=",
+        "owner": "lorenzorapetti",
+        "repo": "wm-which-key",
+        "rev": "e194fb902e13b87b3954694f93021addffb9b73b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lorenzorapetti",
+        "repo": "wm-which-key",
         "type": "github"
       }
     },

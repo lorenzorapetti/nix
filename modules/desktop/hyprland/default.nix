@@ -10,6 +10,7 @@
       desktop.base-applications
       desktop.wm-applications
       desktop.wlr-which-key
+      desktop.wm-which-key
       desktop.noctalia
     ];
 
