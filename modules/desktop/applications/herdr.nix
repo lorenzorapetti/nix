@@ -3,12 +3,32 @@
 {
   den.aspects.desktop.coding.homeManager = {
     inputs',
+    osConfig,
     config,
     pkgs,
     lib,
     ...
   }: let
     inherit (inputs'.llm-agents.packages) herdr-app herdr-core;
+
+    # herdr-app starts from Hyprland, not fish, so it never sees secrets.fish,
+    # and the switcher mod reads LINEAR_API_KEY from herdr-app's environment
+    # (for projects whose devenv/mise doesn't set one). So start it through
+    # fish, sourcing the secrets first, as herdr-linear does.
+    herdr-app-with-secrets = pkgs.symlinkJoin {
+      name = "herdr-app-with-secrets";
+      paths = [herdr-app];
+      postBuild = ''
+        rm $out/bin/herdr-app
+        cat > $out/bin/herdr-app <<'EOF'
+        #!${pkgs.runtimeShell}
+        exec ${lib.getExe config.programs.fish.package} --no-config -c \
+          'test -r $argv[1]; and source $argv[1]; exec $argv[2..]' \
+          ${osConfig.sops.secrets.secrets-fish.path} ${lib.getExe' herdr-app "herdr-app"} "$@"
+        EOF
+        chmod +x $out/bin/herdr-app
+      '';
+    };
 
     # The repo copy decides what gets linked; it only sees git-tracked files.
     dotfiles = ../../../dotfiles/herdr-app;
@@ -35,7 +55,7 @@
       );
   in {
     home.packages = [
-      herdr-app
+      herdr-app-with-secrets
       herdr-core
     ];
 
