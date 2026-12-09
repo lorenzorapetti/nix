@@ -117,7 +117,19 @@ bind("PRINT", noctalia("screenshot-region"), "Screenshot of region")
 bindm("PRINT", submenu("s"), "Screenshot Submenu")
 
 --------------------- Apps ---------------------
-bindm("A", submenu("a"), "Apps")
+bindm("A", hl.dsp.submap("apps"), "Apps Submap")
+
+define_submap("apps", function()
+	submap_bind("B", exec(vicinae_app("helium")), "Default Browser - Helium")
+	submap_bind("F", exec(vicinae_app("firefox")), "Firefox")
+	submap_bind("T", exec(vicinae_app("org.telegram")), "Telegram")
+	submap_bind("D", exec(vicinae_app("vesktop")), "Discord")
+	submap_bind("S", exec(vicinae_app("slack")), "Slack")
+	submap_bind("Z", exec(vicinae_app("zoom")), "Zoom")
+	submap_bind("E", exec(vicinae_app("google-meet")), "Google Meet")
+	submap_bind("W", exec(vicinae_app("teams-for-linux")), "Microsoft Teams")
+	submap_bind("M", exec(vicinae_app("com.lorenzorapetti.syzygy")), "Tidal")
+end)
 
 --------------------- Windows ---------------------
 bindm("Q", hl.dsp.window.close(), "Close Current Window")

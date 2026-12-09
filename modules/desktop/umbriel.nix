@@ -7,7 +7,10 @@
   # Hyprland. The flake's modules replace the nixpkgs one and default the
   # package to the flake build (cached on noctalia.cachix.org).
   den.aspects.desktop.umbriel = {
-    includes = [den.aspects.desktop.vicinae];
+    includes = with den.aspects; [
+      desktop.vicinae
+      desktop.wm-which-key
+    ];
 
     nixos = {
       imports = [inputs.umbriel.nixosModules.default];
@@ -19,8 +22,67 @@
       config,
       osConfig,
       ...
-    }: {
+    }: let
+      # The Mod+A Submap: each key launches an app through vicinae, then
+      # leaves the Submap.
+      apps = [
+        {
+          key = "B";
+          label = "Default Browser - Helium";
+          app = "helium";
+        }
+        {
+          key = "F";
+          label = "Firefox";
+          app = "firefox";
+        }
+        {
+          key = "T";
+          label = "Telegram";
+          app = "org.telegram";
+        }
+        {
+          key = "D";
+          label = "Discord";
+          app = "vesktop";
+        }
+        {
+          key = "S";
+          label = "Slack";
+          app = "slack";
+        }
+        {
+          key = "Z";
+          label = "Zoom";
+          app = "zoom";
+        }
+        {
+          key = "E";
+          label = "Google Meet";
+          app = "google-meet";
+        }
+        {
+          key = "W";
+          label = "Microsoft Teams";
+          app = "teams-for-linux";
+        }
+        {
+          key = "M";
+          label = "Tidal";
+          app = "com.lorenzorapetti.syzygy";
+        }
+      ];
+    in {
       imports = [inputs.umbriel.homeModules.default];
+
+      # Umbriel binds carry no description, so wm-which-key's Popup gets
+      # its labels from Overrides.
+      programs.wm-which-key.settings.submap.apps = lib.listToAttrs (map (a: {
+          name = a.key;
+          value.label = a.label;
+        })
+        apps);
+
       programs.umbriel = {
         enable = true;
 
@@ -58,7 +120,22 @@
             "Mod+Down" = "window-focus-down";
             "Mod+Up" = "window-focus-up";
             "Mod+Right" = "window-focus-right";
+
+            "Mod+A" = {
+              action = "submap apps";
+              repeat = false;
+            };
+            "submap[apps],Escape" = "submap reset";
+            "submap[apps],Caps_Lock" = "submap reset";
           }
+          // lib.listToAttrs (map (a: {
+              name = "submap[apps],${a.key}";
+              value = {
+                action = "spawn vicinae vicinae://launch/applications/${a.app}";
+                submap = "reset";
+              };
+            })
+            apps)
           # Mod+1..9 switch to the nth workspace of the focused monitor
           // lib.listToAttrs (map (n: {
             name = "Mod+${toString n}";

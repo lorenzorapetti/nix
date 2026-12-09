@@ -44,36 +44,6 @@
               - key: "v"
                 desc: Volume
                 cmd: noctalia msg panel-toggle control-center audio
-          - key: "a"
-            desc: Apps
-            submenu:
-              - key: "b"
-                desc: Default Browser - Helium
-                cmd: vicinae vicinae://launch/applications/helium
-              - key: "f"
-                desc: Firefox
-                cmd: vicinae vicinae://launch/applications/firefox
-              - key: "t"
-                desc: Telegram
-                cmd: vicinae vicinae://launch/applications/org.telegram
-              - key: "d"
-                desc: Discord
-                cmd: vicinae vicinae://launch/applications/vesktop
-              - key: "s"
-                desc: Slack
-                cmd: vicinae vicinae://launch/applications/slack
-              - key: "z"
-                desc: Zoom
-                cmd: vicinae vicinae://launch/applications/zoom
-              - key: "e"
-                desc: Google Meet
-                cmd: vicinae vicinae://launch/applications/google-meet
-              - key: "w"
-                desc: Microsoft Teams
-                cmd: vicinae vicinae://launch/applications/teams-for-linux
-              - key: "m"
-                desc: Tidal
-                cmd: vicinae vicinae://launch/applications/com.lorenzorapetti.syzygy
           - key: "e"
             desc: Execute
             submenu:
