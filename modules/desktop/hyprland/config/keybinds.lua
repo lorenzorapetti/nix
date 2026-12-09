@@ -69,6 +69,8 @@ local function define_submap(name, callback)
 
 		bind("ESCAPE", hl.dsp.submap("reset"), "Exit Submap")
 		bind("CAPS_LOCK", hl.dsp.submap("reset"), "Exit Submap")
+		-- Stays in the Submap, so its Popup can be captured.
+		bind("PRINT", noctalia("screenshot-region"), "Screenshot of region")
 	end)
 end
 
@@ -302,6 +304,65 @@ define_submap("layout", function ()
   bind("S", change_and_exit("scrolling"), "Set Scrolling Layout")
   bind("M", change_and_exit("master"), "Set Master Layout")
   bind("O", change_and_exit("monocle"), "Set Monocle Layout")
+end)
+
+--------------------- wm-which-key test Submaps ---------------------
+-- Temporary: exercises wm-which-key's Popup. Every action only sends a
+-- notification.
+
+local function notify(text)
+	return exec("notify-send wm-which-key " .. string.format("%q", text))
+end
+
+bindm("SHIFT + T", hl.dsp.submap("wmwk-test"), "wm-which-key Test Submap")
+
+define_submap("wmwk-test", function()
+	-- Single characters, with and without modifiers
+	bind("A", notify("A"), "Plain Letter")
+	bind("SHIFT + A", notify("Shift A"), "Shifted Letter")
+	bind("CTRL + ALT + A", notify("Ctrl Alt A"), "Two Modifiers")
+	bind("1", notify("1"), "Digit")
+
+	-- Named keys, to be shortened as keycaps
+	bind("RETURN", notify("Return"), "Return Key")
+	bind("BACKSPACE", notify("BackSpace"), "BackSpace Key")
+	bind("DELETE", notify("Delete"), "Delete Key")
+	bind("plus", notify("plus"), "Plus Key")
+	bind("minus", notify("minus"), "Minus Key")
+	bind("bracketleft", notify("bracketleft"), "Bracket Left Key")
+	bind("bracketright", notify("bracketright"), "Bracket Right Key")
+
+	-- Labels from something other than a description
+	hl.bind("D", notify("no description"))
+	hl.bind("F", function()
+		hl.dispatch(notify("Lua function"))
+	end)
+
+	-- An overlong label, to be cut with an ellipsis
+	bind(
+		"W",
+		notify("long label"),
+		"A deliberately very long label that should not fit in the Popup at its maximum width"
+	)
+
+	-- Leaves after acting, and moves into the other test Submaps
+	submap_bind("X", notify("X then exit"), "Act and Exit")
+	bind("N", hl.dsp.submap("wmwk-nested"), "Nested Submap")
+	bind("L", hl.dsp.submap("wmwk-long"), "Long Submap")
+end)
+
+define_submap("wmwk-nested", function()
+	bind("Z", notify("Z"), "Nested Action")
+	bind("B", hl.dsp.submap("wmwk-test"), "Back to Test Submap")
+end)
+
+-- More Hints than fit on screen, for the height cap
+define_submap("wmwk-long", function()
+	for i = 1, 26 do
+		local key = string.char(64 + i)
+		bind(key, notify(key), "Long List Entry " .. key)
+		bind("SHIFT + " .. key, notify("Shift " .. key), "Long List Entry Shift " .. key)
+	end
 end)
 
 --------------------- Monitors ---------------------

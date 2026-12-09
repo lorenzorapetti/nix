@@ -23,6 +23,14 @@ hl.layer_rule({
 	no_anim = true,
 })
 
+hl.layer_rule({
+	name = "wm-which-key",
+	match = {
+		namespace = "^wm-which-key$",
+	},
+	no_anim = true,
+})
+
 hl.window_rule({
 	name = "no-screenshare",
 	match = {
