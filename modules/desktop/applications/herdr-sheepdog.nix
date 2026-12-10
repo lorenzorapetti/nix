@@ -5,10 +5,11 @@
 #
 # - herdr-app refuses an import whose real path leaves the mod's folder, so the
 #   switcher's modules and files-panel's toggle are copied into the mods that
-#   import them, and tab-bar gets the shipped tabs mod as tabs-base.js, which
-#   it extends (herdr-app writes the shipped mods on start, so a Herdr upgrade
-#   reaches tab-bar on the next switch after the app has run). The copies are
-#   git-ignored; edit the originals.
+#   import them, and tab-bar gets the shipped sheet-tabs mod as tabs-base.js
+#   (with the sidebar.js it imports), which it extends (herdr-app writes the
+#   shipped mods on start, so a Herdr upgrade reaches tab-bar on the next
+#   switch after the app has run). The copies are git-ignored; edit the
+#   originals.
 # - herdr-app draws no SVG whose real path leaves its home, so the mods' SVGs
 #   are copied, not linked, to ~/.config/herdr-app/sheepdog-assets/<mod>/.
 {
@@ -36,10 +37,11 @@
           run cp "$mods/files-panel/panel-toggle.js" "$mods/$mod/"
         done
 
-        if [ -e "$herdr/mods/tabs/main.js" ]; then
-          run cp "$herdr/mods/tabs/main.js" "$mods/tab-bar/tabs-base.js"
+        if [ -e "$herdr/mods/sheet-tabs/main.js" ]; then
+          run cp "$herdr/mods/sheet-tabs/main.js" "$mods/tab-bar/tabs-base.js"
+          run cp "$herdr/mods/sheet-tabs/sidebar.js" "$mods/tab-bar/sidebar.js"
         else
-          warnEcho "$herdr/mods/tabs/main.js not found: start herdr-app once, then switch again so tab-bar can extend it"
+          warnEcho "$herdr/mods/sheet-tabs/main.js not found: start herdr-app once, then switch again so tab-bar can extend it"
         fi
 
         run rm -rf "$herdr/sheepdog-assets"
