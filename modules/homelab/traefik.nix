@@ -161,6 +161,33 @@
         serverName = "persephone.pve.lorenzolab.com";
         middlewares = ["local-only"];
       };
+
+      megaera = {
+        rule = "Host(`megaera.pve.lorenzolab.com`)";
+        url = "https://10.0.20.1:8006";
+        # Proxmox has a Let's Encrypt certificate for this name (ACME DNS
+        # challenge), while the name itself resolves to Traefik.
+        serverName = "megaera.pve.lorenzolab.com";
+        middlewares = ["local-only"];
+      };
+
+      alecto = {
+        rule = "Host(`alecto.pve.lorenzolab.com`)";
+        url = "https://10.0.20.2:8006";
+        # Proxmox has a Let's Encrypt certificate for this name (ACME DNS
+        # challenge), while the name itself resolves to Traefik.
+        serverName = "alecto.pve.lorenzolab.com";
+        middlewares = ["local-only"];
+      };
+
+      tisiphone = {
+        rule = "Host(`tisiphone.pve.lorenzolab.com`)";
+        url = "https://10.0.20.3:8006";
+        # Proxmox has a Let's Encrypt certificate for this name (ACME DNS
+        # challenge), while the name itself resolves to Traefik.
+        serverName = "tisiphone.pve.lorenzolab.com";
+        middlewares = ["local-only"];
+      };
     };
   };
 }
