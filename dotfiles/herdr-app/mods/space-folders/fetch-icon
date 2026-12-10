@@ -1,0 +1,84 @@
+#!/bin/sh
+# fetch-icon <source> <file without extension>: gets a folder's icon into Herdr's home and prints
+# the file it went to. The source is an image URL, a website (its icon: apple-touch-icon, else
+# rel=icon, else /favicon.ico) or an image file ("~" for home). An SVG stays an SVG; anything else
+# becomes a PNG of the largest picture in it (a favicon.ico holds several sizes), by ImageMagick.
+# A file that's already there is printed at once, so asking again costs nothing.
+#
+# fetch-icon --color <file>: prints the color most of a fetched icon is, as #rrggbb, for a folder
+# to take: its pixels at least half opaque, brought down to six colors, the most common one.
+set -eu
+
+if [ "${1:-}" = --color ]; then
+  magick -background none "$2" -channel A -threshold 50% +channel -colors 6 -format '%c' histogram:info:- |
+    awk '{ if (match($0, /#[0-9A-Fa-f]{8}/)) { h = substr($0, RSTART, 9)
+      if (toupper(substr(h, 8, 2)) == "FF") { sub(":", "", $1); print $1, tolower(substr(h, 1, 7)) } } }' |
+    sort -rn | head -1 | cut -d' ' -f2 | grep .
+  exit
+fi
+
+src=$1 out=$2
+
+for have in "$out.png" "$out.svg"; do
+  if [ -s "$have" ]; then echo "$have"; exit 0; fi
+done
+mkdir -p "$(dirname "$out")"
+tmp="$out.download"
+trap 'rm -f "$tmp"' EXIT
+
+get() { curl -fsSL --max-time 15 -A "Mozilla/5.0" -o "$tmp" "$1"; }
+kind() { file -b --mime-type "$tmp"; }
+
+url=
+case $src in
+  http://*|https://*) url=$src ;;
+  "~"*) cp "$HOME${src#"~"}" "$tmp" ;;
+  /*) cp "$src" "$tmp" ;;
+  *) url="https://$src" ;;
+esac
+if [ -n "$url" ]; then get "$url"; fi
+type=$(kind)
+
+# A web page: the icon it names, as an address of its own.
+if [ -n "$url" ] && [ "$type" = text/html ]; then
+  links=$(tr '\n' ' ' <"$tmp" | grep -o -i '<link[^>]*>' || true)
+  pick() {
+    printf '%s\n' "$links" | grep -i -E "rel=[\"']?($1)[\"' ]" | head -1 |
+      grep -o -i -E "href=[\"'][^\"']*" | head -1 | cut -c7- | sed 's/&amp;/\&/g'
+  }
+  href=$(pick 'apple-touch-icon(-precomposed)?')
+  [ -n "$href" ] || href=$(pick '(shortcut )?icon')
+  [ -n "$href" ] || href=/favicon.ico
+  origin=$(printf '%s' "$url" | grep -o -E '^https?://[^/]+')
+  rest=${url#"$origin"}
+  case $href in
+    http://*|https://*) ;;
+    //*) href="https:$href" ;;
+    /*) href="$origin$href" ;;
+    *) case $rest in */*) href="$origin${rest%/*}/$href" ;; *) href="$origin/$href" ;; esac ;;
+  esac
+  get "$href"
+  type=$(kind)
+fi
+
+case $type in
+  image/svg+xml) ext=svg ;;
+  text/*|application/xml) if grep -q -i '<svg' "$tmp"; then ext=svg; else echo "not an image: $type" >&2; exit 1; fi ;;
+  image/*) ext=png ;;
+  *) echo "not an image: $type" >&2; exit 1 ;;
+esac
+
+if [ "$ext" = svg ]; then
+  mv "$tmp" "$out.svg"
+elif command -v magick >/dev/null; then
+  # An .ico has no signature ImageMagick trusts, so it's told the format.
+  case $type in image/x-icon|image/vnd.microsoft.icon) in="ico:$tmp" ;; *) in=$tmp ;; esac
+  frame=$(magick identify -format '%w %p\n' "$in" 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2)
+  magick "$in[${frame:-0}]" -strip "$out.png"
+elif [ "$type" = image/png ]; then
+  mv "$tmp" "$out.png"
+else
+  echo "needs ImageMagick (magick) to turn $type into a PNG" >&2
+  exit 1
+fi
+echo "$out.$ext"
