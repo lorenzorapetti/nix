@@ -86,21 +86,6 @@
               - key: "s"
                 desc: Stop Recording
                 cmd: noctalia msg plugin noctalia/screen_recorder:service all stop
-          - key: "n"
-            desc: Notifications
-            submenu:
-              - key: "c"
-                desc: Clear Active
-                cmd: noctalia msg notification-clear-active
-              - key: "x"
-                desc: Clear History
-                cmd: noctalia msg notification-clear-history
-              - key: "h"
-                desc: Show History
-                cmd: noctalia msg panel-open control-center notifications
-              - key: "d"
-                desc: Toggle Do Not Disturb
-                cmd: noctalia msg notification-dnd-toggle
       '';
     };
   };

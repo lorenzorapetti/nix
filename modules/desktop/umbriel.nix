@@ -23,8 +23,7 @@
       osConfig,
       ...
     }: let
-      # The Mod+A Submap: each key launches an app through vicinae, then
-      # leaves the Submap.
+      # The Mod+A Submap: each key launches an app through vicinae.
       apps = [
         {
           key = "B";
@@ -72,16 +71,66 @@
           app = "com.lorenzorapetti.syzygy";
         }
       ];
+
+      # Each Submap's keys act, then leave the Submap; Escape and Caps_Lock
+      # leave it without acting.
+      submaps = {
+        apps =
+          map (a: {
+            inherit (a) key label;
+            action = "spawn vicinae vicinae://launch/applications/${a.app}";
+          })
+          apps;
+
+        notifications = [
+          {
+            key = "C";
+            label = "Clear Active";
+            action = "spawn noctalia msg notification-clear-active";
+          }
+          {
+            key = "X";
+            label = "Clear History";
+            action = "spawn noctalia msg notification-clear-history";
+          }
+          {
+            key = "H";
+            label = "Show History";
+            action = "spawn noctalia msg panel-open control-center notifications";
+          }
+          {
+            key = "D";
+            label = "Toggle Do Not Disturb";
+            action = "spawn noctalia msg notification-dnd-toggle";
+          }
+        ];
+      };
+
+      submapKeybinds = name: entries:
+        {
+          "submap[${name}],Escape" = "submap reset";
+          "submap[${name}],Caps_Lock" = "submap reset";
+        }
+        // lib.listToAttrs (map (e: {
+            name = "submap[${name}],${e.key}";
+            value = {
+              inherit (e) action;
+              submap = "reset";
+            };
+          })
+          entries);
     in {
       imports = [inputs.umbriel.homeModules.default];
 
       # Umbriel binds carry no description, so wm-which-key's Popup gets
       # its labels from Overrides.
-      programs.wm-which-key.settings.submap.apps = lib.listToAttrs (map (a: {
-          name = a.key;
-          value.label = a.label;
-        })
-        apps);
+      programs.wm-which-key.settings.submap = lib.mapAttrs (_: entries:
+        lib.listToAttrs (map (e: {
+            name = e.key;
+            value.label = e.label;
+          })
+          entries))
+      submaps;
 
       programs.umbriel = {
         enable = true;
@@ -125,17 +174,12 @@
               action = "submap apps";
               repeat = false;
             };
-            "submap[apps],Escape" = "submap reset";
-            "submap[apps],Caps_Lock" = "submap reset";
+            "Mod+N" = {
+              action = "submap notifications";
+              repeat = false;
+            };
           }
-          // lib.listToAttrs (map (a: {
-              name = "submap[apps],${a.key}";
-              value = {
-                action = "spawn vicinae vicinae://launch/applications/${a.app}";
-                submap = "reset";
-              };
-            })
-            apps)
+          // lib.concatMapAttrs submapKeybinds submaps
           # Mod+1..9 switch to the nth workspace of the focused monitor
           // lib.listToAttrs (map (n: {
             name = "Mod+${toString n}";

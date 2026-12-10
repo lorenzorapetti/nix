@@ -388,7 +388,14 @@ bindm("CTRL + PERIOD", hl.dsp.workspace.move({ monitor = "+1" }), "Move Workspac
 bindm("CTRL + COMMA", hl.dsp.workspace.move({ monitor = "-1" }), "Move Workspace to Previous Monitor")
 
 --------------------- Notifications ---------------------
-bindm("N", submenu("n"), "Notifications")
+bindm("N", hl.dsp.submap("notifications"), "Notifications Submap")
+
+define_submap("notifications", function()
+	submap_bind("C", noctalia("notification-clear-active"), "Clear Active")
+	submap_bind("X", noctalia("notification-clear-history"), "Clear History")
+	submap_bind("H", noctalia("panel-open control-center notifications"), "Show History")
+	submap_bind("D", noctalia("notification-dnd-toggle"), "Toggle Do Not Disturb")
+end)
 
 --------------------- Media ---------------------
 -- Laptop multimedia keys for volume and LCD brightness
