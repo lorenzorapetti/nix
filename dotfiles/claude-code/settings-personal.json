@@ -1,8 +1,8 @@
 {
+  "syncClaudeAiSkills": false,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
-  "syncClaudeAiSkills": false,
   "permissions": {
     "deny": [
       "Artifact",
@@ -81,7 +81,9 @@
     "mattpocock-skills@claude-plugins-official": true
   },
   "modelSettings": {
-    "claude-opus-5-5": {}
+    "claude-opus-5-5": {
+      "autoCompactWindow": 300000
+    }
   },
   "pluginConfigs": {
     "grafana-mcp@anthropic-plugin-directory": {
