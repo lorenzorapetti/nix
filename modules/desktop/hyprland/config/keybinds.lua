@@ -401,8 +401,8 @@ end)
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", noctalia("volume-up 5%"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", noctalia("volume-down 5%"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", noctalia("volume-mute"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", noctalia("mic-mute"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", noctalia("volume-mute"), { locked = true })
+hl.bind("XF86AudioMicMute", noctalia("mic-mute"), { locked = true })
 hl.bind("XF86MonBrightnessUp", noctalia("brightness-up"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", noctalia("brightness-down"), { locked = true, repeating = true })
 

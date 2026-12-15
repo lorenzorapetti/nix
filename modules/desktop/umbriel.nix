@@ -325,10 +325,12 @@
             "XF86AudioMute" = {
               action = "spawn noctalia msg volume-mute";
               allow_when_locked = true;
+              repeat = false;
             };
             "XF86AudioMicMute" = {
               action = "spawn noctalia msg mic-mute";
               allow_when_locked = true;
+              repeat = false;
             };
             "XF86MonBrightnessUp" = {
               action = "spawn noctalia msg brightness-up";
