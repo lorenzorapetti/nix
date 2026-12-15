@@ -255,6 +255,23 @@
             "Mod+Up" = "window-focus-up";
             "Mod+Right" = "window-focus-right";
 
+            "Mod+Shift+H" = "window-move-left";
+            "Mod+Shift+J" = "window-move-down";
+            "Mod+Shift+K" = "window-move-up";
+            "Mod+Shift+L" = "window-move-right";
+            "Mod+Shift+Left" = "window-move-left";
+            "Mod+Shift+Down" = "window-move-down";
+            "Mod+Shift+Up" = "window-move-up";
+            "Mod+Shift+Right" = "window-move-right";
+
+            # Monitors
+            "Mod+Period" = "output-focus-next";
+            "Mod+Comma" = "output-focus-previous";
+            "Mod+Shift+Period" = "window-move-to-output-next";
+            "Mod+Shift+Comma" = "window-move-to-output-previous";
+            "Mod+Ctrl+Period" = "workspace-move-to-output-next";
+            "Mod+Ctrl+Comma" = "workspace-move-to-output-previous";
+
             "Mod+A" = {
               action = "submap apps";
               repeat = false;
@@ -321,10 +338,13 @@
             };
           }
           // lib.concatMapAttrs submapKeybinds submaps
-          # Mod+1..9 switch to the nth workspace of the focused monitor
-          // lib.listToAttrs (map (n: {
-            name = "Mod+${toString n}";
-            value = "workspace-switch --index ${toString n}";
+          # Mod+1..9 switch to the nth workspace of the focused monitor, and
+          # Mod+Shift+1..9 move the focused window there
+          // lib.mergeAttrsList (map (i: let
+            n = toString i;
+          in {
+            "Mod+${n}" = "workspace-switch --index ${n}";
+            "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
           }) (lib.range 1 9));
       };
     };
