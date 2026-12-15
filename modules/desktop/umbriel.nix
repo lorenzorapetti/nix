@@ -153,6 +153,18 @@
         ];
       };
 
+      # Umbriel repeats every bind while its key is held. Spawn binds default
+      # to not repeating instead; a bind that should repeat sets repeat = true.
+      noSpawnRepeat = lib.mapAttrs (_: bind: let
+        b =
+          if lib.isString bind
+          then {action = bind;}
+          else bind;
+      in
+        if lib.hasPrefix "spawn " (b.action or "")
+        then {repeat = false;} // b
+        else bind);
+
       submapKeybinds = name: entries:
         {
           "submap[${name}],Escape" = "submap reset";
@@ -222,53 +234,23 @@
 
         # Writes ~/.config/umbriel/config.toml, which replaces the packaged
         # default config entirely: only what's listed here is bound.
-        settings.keybinds =
+        settings.keybinds = noSpawnRepeat (
           {
             # Same keys as Hyprland
-            "Mod+Return" = {
-              action = "spawn ${lib.getExe osConfig.defaultTerminal.package}";
-              repeat = false;
-            };
-            "Mod+Space" = {
-              action = "spawn ${lib.getExe config.programs.vicinae.package} toggle";
-              repeat = false;
-            };
+            "Mod+Return" = "spawn ${lib.getExe osConfig.defaultTerminal.package}";
+            "Mod+Space" = "spawn ${lib.getExe config.programs.vicinae.package} toggle";
             "Mod+Q" = {
               action = "window-close";
               repeat = false;
             };
-            "Mod+Escape" = {
-              action = "spawn noctalia msg session lock";
-              repeat = false;
-            };
-            "Mod+Shift+Escape" = {
-              action = "spawn noctalia msg panel-toggle session";
-              repeat = false;
-            };
-            "Mod+F" = {
-              action = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
-              repeat = false;
-            };
-            "Mod+Shift+Space" = {
-              action = "spawn ${lib.getExe pkgs._1password-gui} --quick-access";
-              repeat = false;
-            };
-            "Mod+Y" = {
-              action = "spawn vicinae vicinae://launch/clipboard/history";
-              repeat = false;
-            };
-            "Mod+I" = {
-              action = "spawn voxtype record toggle";
-              repeat = false;
-            };
-            "Alt+Tab" = {
-              action = "spawn noctalia msg window-switcher";
-              repeat = false;
-            };
-            "Print" = {
-              action = "spawn noctalia msg screenshot-region";
-              repeat = false;
-            };
+            "Mod+Escape" = "spawn noctalia msg session lock";
+            "Mod+Shift+Escape" = "spawn noctalia msg panel-toggle session";
+            "Mod+F" = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
+            "Mod+Shift+Space" = "spawn ${lib.getExe pkgs._1password-gui} --quick-access";
+            "Mod+Y" = "spawn vicinae vicinae://launch/clipboard/history";
+            "Mod+I" = "spawn voxtype record toggle";
+            "Alt+Tab" = "spawn noctalia msg window-switcher";
+            "Print" = "spawn noctalia msg screenshot-region";
 
             "Mod+H" = "window-focus-left";
             "Mod+J" = "window-focus-down";
@@ -313,54 +295,52 @@
               repeat = false;
             };
 
-            # Laptop multimedia keys for volume and LCD brightness
+            # Laptop multimedia keys for volume and LCD brightness; held steps repeat
             "XF86AudioRaiseVolume" = {
               action = "spawn noctalia msg volume-up 5%";
               allow_when_locked = true;
+              repeat = true;
             };
             "XF86AudioLowerVolume" = {
               action = "spawn noctalia msg volume-down 5%";
               allow_when_locked = true;
+              repeat = true;
             };
             "XF86AudioMute" = {
               action = "spawn noctalia msg volume-mute";
               allow_when_locked = true;
-              repeat = false;
             };
             "XF86AudioMicMute" = {
               action = "spawn noctalia msg mic-mute";
               allow_when_locked = true;
-              repeat = false;
             };
             "XF86MonBrightnessUp" = {
               action = "spawn noctalia msg brightness-up";
               allow_when_locked = true;
+              repeat = true;
             };
             "XF86MonBrightnessDown" = {
               action = "spawn noctalia msg brightness-down";
               allow_when_locked = true;
+              repeat = true;
             };
 
             # Media controls
             "XF86AudioNext" = {
               action = "spawn noctalia msg media next";
               allow_when_locked = true;
-              repeat = false;
             };
             "XF86AudioPause" = {
               action = "spawn noctalia msg media toggle";
               allow_when_locked = true;
-              repeat = false;
             };
             "XF86AudioPlay" = {
               action = "spawn noctalia msg media toggle";
               allow_when_locked = true;
-              repeat = false;
             };
             "XF86AudioPrev" = {
               action = "spawn noctalia msg media previous";
               allow_when_locked = true;
-              repeat = false;
             };
           }
           // lib.concatMapAttrs submapKeybinds submaps
@@ -371,7 +351,8 @@
           in {
             "Mod+${n}" = "workspace-switch --index ${n}";
             "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
-          }) (lib.range 1 9));
+          }) (lib.range 1 9))
+        );
       };
     };
   };
