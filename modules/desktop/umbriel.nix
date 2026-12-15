@@ -191,17 +191,34 @@
 
         settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
 
-        # Same as Hyprland's quick-terminal rule.
-        settings.window_rule = [
-          {
-            match.app_id = "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$";
-            default_floating = true;
-            default_floating_size = {
-              width = 0.9;
-              height = 0.8;
-            };
-          }
-        ];
+        settings.window_rule =
+          [
+            # Same as Hyprland's quick-terminal rule.
+            {
+              match.app_id = "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$";
+              default_floating = true;
+              default_floating_size = {
+                width = 0.9;
+                height = 0.8;
+              };
+            }
+          ]
+          # A focused floating window's border turns blue, and a pinned one's
+          # yellow: a pinned window also floats, so its rule comes last to win.
+          # Unfocused, both look like any other window.
+          ++ lib.optionals (config.catppuccin.enable or false) (let
+            inherit (config.catppuccin) flavor sources;
+            palette = (lib.importJSON "${sources.palette}/palette.json").${flavor}.colors;
+          in [
+            {
+              match.is_floating = true;
+              border_color_focused = palette.blue.hex;
+            }
+            {
+              match.is_pinned = true;
+              border_color_focused = palette.yellow.hex;
+            }
+          ]);
 
         # Writes ~/.config/umbriel/config.toml, which replaces the packaged
         # default config entirely: only what's listed here is bound.
