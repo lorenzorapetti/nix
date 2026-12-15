@@ -9,6 +9,8 @@
         enable = true;
         # Show the Popup sooner than the 300 ms default.
         settings.general.delay_ms = 100;
+        # Catppuccin Mocha lavender, the colour of Hyprland's active window border.
+        settings.theme.border_color = "#b4befe";
       };
     };
   };
