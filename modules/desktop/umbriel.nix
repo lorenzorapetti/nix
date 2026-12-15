@@ -181,8 +181,15 @@
           entries))
       submaps;
 
+      # Noctalia's built-in Umbriel template writes the current theme's colours
+      # to noctalia.toml. Noctalia can't add the include itself because
+      # config.toml is a read-only home-manager link, so it is declared below.
+      programs.noctalia.settings.theme.templates.builtin_ids = ["umbriel"];
+
       programs.umbriel = {
         enable = true;
+
+        settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
 
         # Same as Hyprland's quick-terminal rule.
         settings.window_rule = [
