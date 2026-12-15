@@ -41,10 +41,10 @@
     };
 
     photocraft = {
-      version = "0.24.1";
+      version = "0.24.6";
       hashes = {
-        x86_64-linux = "sha256-8x9cu4+Abx4p55ibAGUziJHpteu2zfvxUAH5IDXGzhU=";
-        aarch64-linux = "sha256-lhAOIKlWJUv3d6ac+gKW2E39atgyp6Zdhm2seTOOQfY=";
+        x86_64-linux = "sha256-mXFV5sDu7IS5ABH10uQJQU1zC55i3BeyA/+xjty4mfo=";
+        aarch64-linux = "sha256-igYDPQrzs0FVZbBbT6pTGzhjAdw0VOubaOc4Jfkh+EA=";
       };
       description = "Open-source, clean-room reimplementation of Adobe Photoshop built in Rust";
       # Upstream's .desktop also claims common image formats (png, jpeg,
@@ -59,10 +59,10 @@
     };
 
     vectorcraft = {
-      version = "0.25.2";
+      version = "0.25.3";
       hashes = {
-        x86_64-linux = "sha256-KiDo2H95zOlrJtHt7z5e70Sq+lpoe120KXXdRGXc5Tk=";
-        aarch64-linux = "sha256-kr2wICF4ep11eY/rgYkA01XiGpivoI020yqdXFGQNMc=";
+        x86_64-linux = "sha256-3gewiNVkW1x5t0c/FYQTd8ga3krgGG3Gw2SkfNknF0Q=";
+        aarch64-linux = "sha256-KkgE0ezIeH+32zmqIyA3sHwZPl2wtDpSGbt7BZlgKkU=";
       };
       description = "Open-source, clean-room reimplementation of Adobe Illustrator built in Rust";
       # Upstream's .desktop also claims application/pdf; PdfCraft keeps that.
@@ -75,10 +75,10 @@
     };
 
     wordcraft = {
-      version = "0.20.1";
+      version = "0.21.0";
       hashes = {
-        x86_64-linux = "sha256-STdTfzVqrCuZSNuVyR4z5uZNUMTL2a338a+giNd/T8A=";
-        aarch64-linux = "sha256-GVrh8DjXqoTv00WNdl5/+fJP9sfBI5GUoszyYcpZ4rI=";
+        x86_64-linux = "sha256-yu6rLrOOsom1VmcMVl95K62Y/+WH26BF96fCgeEH+GM=";
+        aarch64-linux = "sha256-2N8JA6KKcayCYPcSkImY5W+kvQSHn9tuCrCeY+bd6oA=";
       };
       description = "Open-source, clean-room reimplementation of Microsoft Word built in Rust";
       # Upstream's .desktop also claims text/plain, text/html and

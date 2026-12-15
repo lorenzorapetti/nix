@@ -8,10 +8,10 @@
 #     https://github.com/tangency-labs/solidcraft/releases/download/v<version>/solidcraft-<version>-linux-<x86_64|aarch64>.AppImage
 {lib, ...}: let
   pname = "solidcraft";
-  version = "0.59.0";
+  version = "0.64.0";
   hashes = {
-    x86_64-linux = "sha256-DYJqi8koyd9y9GSmPpk5r0MHj3Va/wi6IqO+/+nH2ts=";
-    aarch64-linux = "sha256-ay/Ug7wMaGkPeu28ze5jS+hVWfdmfC65DrkRuNfIZ6k=";
+    x86_64-linux = "sha256-R+zGRU3gVbIaJfNCsD0zI+ylextBXurebKyVKuR2c4s=";
+    aarch64-linux = "sha256-VOZhH/tKmkcDULzRhvx0WISz9g6aSxj/Mb7Ng/RQiu0=";
   };
   appId = "io.tangencylabs.solidcraft";
 
