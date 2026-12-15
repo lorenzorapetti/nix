@@ -21,6 +21,7 @@
       lib,
       config,
       osConfig,
+      pkgs,
       ...
     }: let
       # The Mod+A Submap: each key launches an app through vicinae.
@@ -104,12 +105,27 @@
             action = "spawn noctalia msg notification-dnd-toggle";
           }
         ];
+
+        screenshot = [
+          {
+            key = "R";
+            label = "Region";
+            action = "spawn noctalia msg screenshot-region";
+          }
+          {
+            key = "S";
+            label = "Fullscreen with Edit";
+            action = "spawn noctalia msg screenshot-fullscreen";
+          }
+        ];
       };
 
       submapKeybinds = name: entries:
         {
           "submap[${name}],Escape" = "submap reset";
           "submap[${name}],Caps_Lock" = "submap reset";
+          # Stays in the Submap, so its Popup can be captured.
+          "submap[${name}],Print" = "spawn noctalia msg screenshot-region";
         }
         // lib.listToAttrs (map (e: {
             name = "submap[${name}],${e.key}";
@@ -160,6 +176,30 @@
               action = "spawn noctalia msg panel-toggle session";
               repeat = false;
             };
+            "Mod+E" = {
+              action = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
+              repeat = false;
+            };
+            "Mod+Shift+Space" = {
+              action = "spawn ${lib.getExe pkgs._1password-gui} --quick-access";
+              repeat = false;
+            };
+            "Mod+Y" = {
+              action = "spawn vicinae vicinae://launch/clipboard/history";
+              repeat = false;
+            };
+            "Mod+I" = {
+              action = "spawn voxtype record toggle";
+              repeat = false;
+            };
+            "Alt+Tab" = {
+              action = "spawn noctalia msg window-switcher";
+              repeat = false;
+            };
+            "Print" = {
+              action = "spawn noctalia msg screenshot-region";
+              repeat = false;
+            };
 
             "Mod+H" = "window-focus-left";
             "Mod+J" = "window-focus-down";
@@ -176,6 +216,58 @@
             };
             "Mod+N" = {
               action = "submap notifications";
+              repeat = false;
+            };
+            "Mod+Print" = {
+              action = "submap screenshot";
+              repeat = false;
+            };
+
+            # Laptop multimedia keys for volume and LCD brightness
+            "XF86AudioRaiseVolume" = {
+              action = "spawn noctalia msg volume-up 5%";
+              allow_when_locked = true;
+            };
+            "XF86AudioLowerVolume" = {
+              action = "spawn noctalia msg volume-down 5%";
+              allow_when_locked = true;
+            };
+            "XF86AudioMute" = {
+              action = "spawn noctalia msg volume-mute";
+              allow_when_locked = true;
+            };
+            "XF86AudioMicMute" = {
+              action = "spawn noctalia msg mic-mute";
+              allow_when_locked = true;
+            };
+            "XF86MonBrightnessUp" = {
+              action = "spawn noctalia msg brightness-up";
+              allow_when_locked = true;
+            };
+            "XF86MonBrightnessDown" = {
+              action = "spawn noctalia msg brightness-down";
+              allow_when_locked = true;
+            };
+
+            # Media controls
+            "XF86AudioNext" = {
+              action = "spawn noctalia msg media next";
+              allow_when_locked = true;
+              repeat = false;
+            };
+            "XF86AudioPause" = {
+              action = "spawn noctalia msg media toggle";
+              allow_when_locked = true;
+              repeat = false;
+            };
+            "XF86AudioPlay" = {
+              action = "spawn noctalia msg media toggle";
+              allow_when_locked = true;
+              repeat = false;
+            };
+            "XF86AudioPrev" = {
+              action = "spawn noctalia msg media previous";
+              allow_when_locked = true;
               repeat = false;
             };
           }
