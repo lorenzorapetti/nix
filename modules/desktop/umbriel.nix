@@ -137,6 +137,13 @@
               label = "Systemd Services";
               cmd = "${lib.getExe pkgs.systemctl-tui} -s user";
             }
+          ]
+          ++ [
+            {
+              key = "W";
+              label = "Emoji Search";
+              action = "spawn vicinae vicinae://launch/core/search-emojis";
+            }
           ];
 
         screenshot = [
