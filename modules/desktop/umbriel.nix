@@ -106,6 +106,39 @@
           }
         ];
 
+        # Mirrors wlr-which-key's Execute menu: TUIs in a floating quick terminal.
+        execute =
+          map (t: {
+            inherit (t) key label;
+            action = "spawn ${lib.getExe osConfig.defaultTerminal.quickTerminal} ${t.cmd}";
+          }) [
+            {
+              key = "B";
+              label = "Bluetooth";
+              cmd = lib.getExe pkgs.bluetui;
+            }
+            {
+              key = "V";
+              label = "Volume";
+              cmd = lib.getExe pkgs.wiremix;
+            }
+            {
+              key = "E";
+              label = "File Manager";
+              cmd = lib.getExe pkgs.yazi;
+            }
+            {
+              key = "P";
+              label = "Task Manager";
+              cmd = lib.getExe pkgs.btop;
+            }
+            {
+              key = "S";
+              label = "Systemd Services";
+              cmd = "${lib.getExe pkgs.systemctl-tui} -s user";
+            }
+          ];
+
         screenshot = [
           {
             key = "R";
@@ -151,6 +184,18 @@
       programs.umbriel = {
         enable = true;
 
+        # Same as Hyprland's quick-terminal rule.
+        settings.window_rule = [
+          {
+            match.app_id = "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$";
+            default_floating = true;
+            default_floating_size = {
+              width = 0.9;
+              height = 0.8;
+            };
+          }
+        ];
+
         # Writes ~/.config/umbriel/config.toml, which replaces the packaged
         # default config entirely: only what's listed here is bound.
         settings.keybinds =
@@ -176,7 +221,7 @@
               action = "spawn noctalia msg panel-toggle session";
               repeat = false;
             };
-            "Mod+E" = {
+            "Mod+F" = {
               action = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
               repeat = false;
             };
@@ -216,6 +261,10 @@
             };
             "Mod+N" = {
               action = "submap notifications";
+              repeat = false;
+            };
+            "Mod+E" = {
+              action = "submap execute";
               repeat = false;
             };
             "Mod+Print" = {
