@@ -255,6 +255,10 @@
             "Mod+F" = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
             "Mod+Shift+Space" = "spawn ${lib.getExe pkgs._1password-gui} --quick-access";
             "Mod+Y" = "spawn vicinae vicinae://launch/clipboard/history";
+            "Mod+Slash" = {
+              action = "cheatsheet-toggle";
+              repeat = false;
+            };
             "Mod+I" = "spawn voxtype record toggle";
             "Alt+Tab" = "spawn noctalia msg window-switcher";
             "Print" = "spawn noctalia msg screenshot-region";
