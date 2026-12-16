@@ -190,6 +190,15 @@
     in {
       imports = [inputs.umbriel.homeModules.default];
 
+      # A missing required include makes Umbriel fall back to its default
+      # config, so fail the build instead.
+      assertions = [
+        {
+          assertion = builtins.pathExists ../../dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml;
+          message = "dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml is missing: Umbriel includes it.";
+        }
+      ];
+
       # Umbriel binds carry no description, so wm-which-key's Popup gets
       # its labels from Overrides.
       programs.wm-which-key.settings.submap = lib.mapAttrs (_: entries:
@@ -205,10 +214,49 @@
       # config.toml is a read-only home-manager link, so it is declared below.
       programs.noctalia.settings.theme.templates.builtin_ids = ["umbriel"];
 
+      # The umbriel-displays plugin, from the pinned noctalia-plugins input,
+      # edits this host's outputs.toml in the repo (the file included below).
+      # Declaring sources replaces Noctalia's built-in list, so official and
+      # community are repeated.
+      programs.noctalia.settings.plugins = {
+        enabled = ["lorenzorapetti/umbriel-displays"];
+        source = [
+          {
+            name = "official";
+            kind = "git";
+            location = "https://github.com/noctalia-dev/official-plugins";
+          }
+          {
+            name = "community";
+            kind = "git";
+            location = "https://github.com/noctalia-dev/community-plugins";
+          }
+          {
+            name = "lorenzo";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
+          }
+        ];
+      };
+      # Display profiles sit next to it, one <name>.toml each; the plugin
+      # creates the directory if missing.
+      # Its bar button opens the displays panel, first on the default bar.
+      programs.noctalia.settings.bar.default.start = lib.mkBefore ["displays"];
+      programs.noctalia.settings.widget.displays.type = "lorenzorapetti/umbriel-displays:bar";
+
+      programs.noctalia.settings.plugin_settings."lorenzorapetti/umbriel-displays" = {
+        outputs_path = "${config.repoPath}/dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml";
+        profiles_dir = "${config.repoPath}/dotfiles/umbriel/${osConfig.networking.hostName}/profiles";
+      };
+
       programs.umbriel = {
         enable = true;
 
         settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
+
+        # Each machine's monitors live in dotfiles/umbriel/<host>/outputs.toml,
+        # read from the repo so edits apply without a switch.
+        settings.include.files = ["${config.repoPath}/dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml"];
 
         settings.window_rule =
           [

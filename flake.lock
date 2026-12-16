@@ -735,6 +735,22 @@
         "type": "github"
       }
     },
+    "noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797377934,
+        "narHash": "sha256-vTzRzbHmtpUoHlA/biwjbF+bSdJPBKRTcAygdCXJdZ8=",
+        "owner": "lorenzorapetti",
+        "repo": "noctalia-plugins",
+        "rev": "13b6416337dda8dc263bfbb55c78417eaccee644",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lorenzorapetti",
+        "repo": "noctalia-plugins",
+        "type": "github"
+      }
+    },
     "numen": {
       "inputs": {
         "nixpkgs": [
@@ -803,6 +819,7 @@
         ],
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
+        "noctalia-plugins": "noctalia-plugins",
         "nvim-nix": "nvim-nix",
         "rust-overlay": "rust-overlay_2",
         "sops-nix": "sops-nix",

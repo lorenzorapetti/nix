@@ -55,6 +55,13 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
 
+    # Lorenzo's Noctalia plugins (umbriel-displays). Plain plugin folders, no
+    # flake: Noctalia reads it as a read-only `path` source, pinned here.
+    noctalia-plugins = {
+      url = "github:lorenzorapetti/noctalia-plugins";
+      flake = false;
+    };
+
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
