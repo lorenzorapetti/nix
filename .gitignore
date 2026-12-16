@@ -6,3 +6,5 @@ result-*
 # Ignore automatically generated direnv output
 .direnv
 
+# omp writes a lock file next to its config.yml while running
+dotfiles/omp/*.lock
