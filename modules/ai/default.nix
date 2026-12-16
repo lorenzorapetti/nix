@@ -78,7 +78,6 @@
         # so other modules can add skill directories here too.
         skills = {
           nix-search = ./skills/nix-search;
-          orchestrator = ./skills/orchestrator;
         };
       };
 
