@@ -642,13 +642,15 @@
             };
           }
           // lib.concatMapAttrs submapKeybinds submaps
-          # Mod+1..9 switch to the nth workspace of the focused monitor, and
-          # Mod+Shift+1..9 move the focused window there
+          # Mod+1..9 switch to workspace N, shared by all monitors and created
+          # on first use, and Mod+Shift+1..9 move the focused window there.
+          # Outputs use workspaces = "global" (in dotfiles/umbriel/<host>/
+          # outputs.toml), so chat, work-chat and gaming never take a number
           // lib.mergeAttrsList (map (i: let
             n = toString i;
           in {
-            "Mod+${n}" = "workspace-switch --index ${n}";
-            "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
+            "Mod+${n}" = "workspace-switch ${n} --create";
+            "Mod+Shift+${n}" = "window-move-to-workspace ${n} --create";
           }) (lib.range 1 9))
         );
       };
