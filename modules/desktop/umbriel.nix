@@ -335,6 +335,9 @@
         # No keybind cheatsheet at startup; Mod+/ still toggles it.
         settings.general.show_cheatsheet = false;
 
+        # Ask applications to leave window decorations to Umbriel.
+        settings.appearance.prefer_no_csd = true;
+
         # Each machine's monitors live in dotfiles/umbriel/<host>/outputs.toml,
         # read from the repo so edits apply without a switch.
         settings.include.files = ["${config.repoPath}/dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml"];
