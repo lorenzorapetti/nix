@@ -73,18 +73,19 @@
         # `key = value` lines; `palette = N=#rrggbb` repeats once per ANSI color.
         lines = lib.splitString "\n" (builtins.readFile "${sources.ghostty}/${name}.conf");
         settings = lib.listToAttrs (lib.concatMap (line: let
-          m = builtins.match "([a-z-]+) = (.*)" line;
-        in
-          lib.optional (m != null) (lib.nameValuePair (lib.elemAt m 0) (lib.elemAt m 1)))
-        lines);
-        ansi = lib.concatMap (line: let
-          m = builtins.match "palette = ([0-9]+)=(#[0-9a-fA-F]{6})" line;
-        in
-          lib.optional (m != null) {
-            index = lib.toInt (lib.elemAt m 0);
-            hex = lib.elemAt m 1;
-          })
-        lines;
+            m = builtins.match "([a-z-]+) = (.*)" line;
+          in
+            lib.optional (m != null) (lib.nameValuePair (lib.elemAt m 0) (lib.elemAt m 1)))
+          lines);
+        ansi =
+          lib.concatMap (line: let
+            m = builtins.match "palette = ([0-9]+)=(#[0-9a-fA-F]{6})" line;
+          in
+            lib.optional (m != null) {
+              index = lib.toInt (lib.elemAt m 0);
+              hex = lib.elemAt m 1;
+            })
+          lines;
         hex = color:
           if lib.hasPrefix "#" color
           then color

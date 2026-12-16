@@ -1,13 +1,16 @@
 {lib, ...}: {
   den.aspects.base = {
-    homeManager = {mimeApps ? [], ...}: let
+    homeManager = {
+      mimeApps ? [],
+      ...
+    }: let
       mimes = lib.listToAttrs (lib.flatten (lib.map (entry:
-        lib.map (mime: {
-          name = mime;
-          value = entry.app;
-        })
-        entry.mimes)
-      mimeApps));
+          lib.map (mime: {
+            name = mime;
+            value = entry.app;
+          })
+          entry.mimes)
+        mimeApps));
     in {
       xdg = {
         enable = true;
