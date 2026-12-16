@@ -146,6 +146,82 @@
             }
           ];
 
+        windows = [
+          {
+            key = "F";
+            label = "Toggle Floating";
+            action = "window-toggle-floating";
+          }
+          {
+            key = "D";
+            label = "Toggle Show Desktop";
+            action = "workspace-toggle-show-desktop";
+          }
+          {
+            key = "X";
+            label = "Minimize";
+            action = "window-minimize";
+          }
+        ];
+
+        # Mod+U: Umbriel's own settings. L swaps this Submap for the layout
+        # one, so a single reset from there leaves both.
+        umbriel = [
+          {
+            key = "L";
+            label = "Layout";
+            action = "submap reset";
+            submap = "layout";
+          }
+        ];
+
+        # Sets the active workspace's layout mode.
+        layout =
+          map (l: {
+            inherit (l) key label;
+            action = "workspace-set-layout ${l.mode}";
+          }) [
+            {
+              key = "S";
+              label = "Scrolling";
+              mode = "scrolling";
+            }
+            {
+              key = "D";
+              label = "Dwindle";
+              mode = "dwindle";
+            }
+            {
+              key = "M";
+              label = "Master";
+              mode = "master";
+            }
+            {
+              key = "F";
+              label = "Stacking (Floating)";
+              mode = "stacking";
+            }
+          ];
+
+        # Mod+O: go to a named workspace.
+        open = [
+          {
+            key = "C";
+            label = "Chat";
+            action = "workspace-switch chat";
+          }
+          {
+            key = "W";
+            label = "Work Chat";
+            action = "workspace-switch work-chat";
+          }
+          {
+            key = "G";
+            label = "Gaming";
+            action = "workspace-switch gaming";
+          }
+        ];
+
         screenshot = [
           {
             key = "R";
@@ -172,6 +248,7 @@
         then {repeat = false;} // b
         else bind);
 
+      # An entry's `submap` overrides where it goes next (default: leave).
       submapKeybinds = name: entries:
         {
           "submap[${name}],Escape" = "submap reset";
@@ -183,7 +260,7 @@
             name = "submap[${name}],${e.key}";
             value = {
               inherit (e) action;
-              submap = "reset";
+              submap = e.submap or "reset";
             };
           })
           entries);
@@ -201,13 +278,14 @@
 
       # Umbriel binds carry no description, so wm-which-key's Popup gets
       # its labels from Overrides.
-      programs.wm-which-key.settings.submap = lib.mapAttrs (_: entries:
-        lib.listToAttrs (map (e: {
-            name = e.key;
-            value.label = e.label;
-          })
-          entries))
-      submaps;
+      programs.wm-which-key.settings.submap =
+        lib.mapAttrs (_: entries:
+          lib.listToAttrs (map (e: {
+              name = e.key;
+              value.label = e.label;
+            })
+            entries))
+        submaps;
 
       # Noctalia's built-in Umbriel template writes the current theme's colours
       # to noctalia.toml. Noctalia can't add the include itself because
@@ -254,19 +332,121 @@
 
         settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
 
+        # No keybind cheatsheet at startup; Mod+/ still toggles it.
+        settings.general.show_cheatsheet = false;
+
         # Each machine's monitors live in dotfiles/umbriel/<host>/outputs.toml,
         # read from the repo so edits apply without a switch.
         settings.include.files = ["${config.repoPath}/dotfiles/umbriel/${osConfig.networking.hostName}/outputs.toml"];
 
+        # Hyprland's gaps (style.lua): 10 px at the screen edges and 2 × 6 px
+        # between windows. Umbriel has one gap for both, so it takes the edge
+        # value.
+        settings.layout.gap = 10;
+
+        # Pixels the strip pans per Mod+wheel step (default 60).
+        settings.layout.scrolling.scroll_step = 150;
+
+        # Same keyboard settings as Hyprland (input.lua): Compose on Right Alt
+        # and fast key repeat.
+        settings.input.keyboard = {
+          layout = "us";
+          options = "compose:ralt";
+          repeat_delay = 250;
+          repeat_rate = 70;
+        };
+
+        # Same touchpad scroll speed as Hyprland (input.lua).
+        settings.input.touchpad.scroll_factor = {
+          horizontal = 0.2;
+          vertical = 0.2;
+        };
+
+        # Vesktop and Telegram open on chat, Slack and Teams on work-chat,
+        # Steam games on gaming (see the window rules below). Each exists
+        # only while something is on it.
+        settings.workspace = [
+          {
+            name = "chat";
+            persistent = false;
+          }
+          {
+            name = "work-chat";
+            persistent = false;
+          }
+          {
+            name = "gaming";
+            persistent = false;
+          }
+        ];
+
         settings.window_rule =
           [
-            # Same as Hyprland's quick-terminal rule.
+            # Same as Hyprland's chat-apps rule, for Vesktop and Telegram.
             {
-              match.app_id = "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$";
+              match.app_id = ["^vesktop$" "^org\\.telegram\\.desktop$"];
+              default_workspace = "chat";
+            }
+            # Same as Hyprland's work-chat-apps rule, for Slack and Teams.
+            {
+              match.app_id = ["^slack$" "^teams-for-linux$"];
+              default_workspace = "work-chat";
+            }
+            {
+              match.app_id = "^steam_app_";
+              default_workspace = "gaming";
+            }
+            # Browsers open at full column width. First, so the Meet popup's
+            # rule below can turn it off.
+            {
+              match.app_id = ["^helium$" "^firefox$" "^zen-beta$"];
+              default_maximize = true;
+            }
+            # Same as Hyprland's quick-terminal rule; Luciole and 1Password
+            # float the same way. Anchored so Luciole's file picker
+            # (dev.noctalia.luciole-chooser) isn't matched.
+            {
+              match.app_id = [
+                "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$"
+                "^dev\\.noctalia\\.luciole$"
+                "^com\\.onepassword\\.OnePassword$"
+              ];
               default_floating = true;
               default_floating_size = {
                 width = 0.9;
                 height = 0.8;
+              };
+            }
+            # Same as Hyprland's screen-share-popup rule: the screen-share
+            # picker floats in the centre.
+            {
+              match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$";
+              default_floating = true;
+              default_floating_size = {
+                width = 0.4;
+                height = 0.5;
+              };
+              default_position = {
+                x = 0;
+                y = 0;
+                anchor = "center";
+              };
+            }
+            # Same as Hyprland's picture-in-picture-meet rule: Google Meet's
+            # call popup floats, pinned, in the bottom-right corner.
+            {
+              match.title = "^Meet - ";
+              default_floating = true;
+              default_maximize = false;
+              default_pinned = true;
+              default_floating_size = {
+                width = 0.3;
+                height = 0.4;
+              };
+              default_position = {
+                x = 12;
+                y = 12;
+                anchor = "bottom_right";
               };
             }
           ]
@@ -298,15 +478,47 @@
               action = "window-close";
               repeat = false;
             };
+            "Mod+M" = {
+              action = "window-toggle-maximize";
+              repeat = false;
+            };
+            "Mod+P" = {
+              action = "window-toggle-pinned";
+              repeat = false;
+            };
             "Mod+Escape" = "spawn noctalia msg session lock";
             "Mod+Shift+Escape" = "spawn noctalia msg panel-toggle session";
             "Mod+F" = "spawn vicinae vicinae://launch/applications/dev.noctalia.luciole";
-            "Mod+Shift+Space" = "spawn ${lib.getExe pkgs._1password-gui} --quick-access";
             "Mod+Y" = "spawn vicinae vicinae://launch/clipboard/history";
             "Mod+Slash" = {
               action = "cheatsheet-toggle";
               repeat = false;
             };
+            "Mod+Shift+E" = {
+              action = "overview-toggle spread";
+              repeat = false;
+            };
+
+            # Scratchpad
+            "Mod+S" = {
+              action = "scratchpad-toggle";
+              repeat = false;
+            };
+            "Mod+Shift+S" = {
+              action = "window-move-to-scratchpad";
+              repeat = false;
+            };
+            "Mod+Ctrl+S" = {
+              action = "window-restore-from-scratchpad";
+              repeat = false;
+            };
+            "Mod+Tab" = {
+              action = "workspace-focus-last";
+              repeat = false;
+            };
+            "Mod+Grave" = "scratchpad-window-show-next";
+            "Mod+WheelUp" = "layout-scroll-left";
+            "Mod+WheelDown" = "layout-scroll-right";
             "Mod+I" = "spawn voxtype record toggle";
             "Alt+Tab" = "spawn noctalia msg window-switcher";
             "Print" = "spawn noctalia msg screenshot-region";
@@ -329,13 +541,28 @@
             "Mod+Shift+Up" = "window-move-up";
             "Mod+Shift+Right" = "window-move-right";
 
+            # Like Hyprland's Mod+R column resize
+            "Mod+R" = {
+              action = "window-cycle-primary-extent";
+              repeat = false;
+            };
+            "Mod+Shift+R" = {
+              action = "window-cycle-secondary-extent";
+              repeat = false;
+            };
+            # The +/= key: Umbriel matches the unshifted key, so Plus is Equal
+            "Mod+Equal" = "window-modify-primary-extent +0.02";
+            "Mod+Minus" = "window-modify-primary-extent -0.02";
+            "Mod+Shift+Equal" = "window-modify-secondary-extent +0.02";
+            "Mod+Shift+Minus" = "window-modify-secondary-extent -0.02";
+
             # Monitors
-            "Mod+Period" = "output-focus-next";
-            "Mod+Comma" = "output-focus-previous";
-            "Mod+Shift+Period" = "window-move-to-output-next";
-            "Mod+Shift+Comma" = "window-move-to-output-previous";
-            "Mod+Ctrl+Period" = "workspace-move-to-output-next";
-            "Mod+Ctrl+Comma" = "workspace-move-to-output-previous";
+            "Mod+Period" = "output-focus-right";
+            "Mod+Comma" = "output-focus-left";
+            "Mod+Shift+Period" = "window-move-to-output-right";
+            "Mod+Shift+Comma" = "window-move-to-output-left";
+            "Mod+Ctrl+Period" = "workspace-move-to-output-right";
+            "Mod+Ctrl+Comma" = "workspace-move-to-output-left";
 
             "Mod+A" = {
               action = "submap apps";
@@ -347,6 +574,18 @@
             };
             "Mod+E" = {
               action = "submap execute";
+              repeat = false;
+            };
+            "Mod+W" = {
+              action = "submap windows";
+              repeat = false;
+            };
+            "Mod+U" = {
+              action = "submap umbriel";
+              repeat = false;
+            };
+            "Mod+O" = {
+              action = "submap open";
               repeat = false;
             };
             "Mod+Print" = {

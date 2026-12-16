@@ -9,6 +9,7 @@
     includes = with den.aspects; [
       lorenzo.host-config
       workstation
+      desktop.umbriel
     ];
 
     nixos = {
@@ -44,6 +45,19 @@
     homeManager = {config, ...}: {
       xdg.configFile."hyprmoncfg/profiles".source =
         config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/modules/hosts/hades/hyprmoncfg";
+
+      programs.umbriel.settings.input = {
+        # As in Hyprland (input.lua): on the built-in keyboard only, Caps Lock
+        # is Ctrl and Ctrl is Hyper.
+        device = [
+          {
+            name = "AT Translated Set 2 keyboard";
+            options = "compose:ralt,ctrl:hyper_capscontrol";
+          }
+        ];
+
+        touchpad.disable_on_external_mouse = true;
+      };
     };
   };
 }
