@@ -1,0 +1,13 @@
+modelRoles:
+  default: anthropic/claude-opus-5-5
+symbolPreset: nerd
+composer:
+  shape: pi
+theme:
+  dark: dark-catppuccin
+compaction:
+  modelThresholds:
+    # Claude Code's autoCompactWindow: compact as if the window were 300k.
+    anthropic/claude-opus-5-5: 300000
+setupVersion: 3
+defaultThinkingLevel: auto

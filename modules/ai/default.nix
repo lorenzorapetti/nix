@@ -69,57 +69,66 @@
         mcpServers = serversFor personal;
       });
     in {
-      programs.claude-code = {
-        enable = true;
-        inherit (accounts.main) configDir;
-        context = ./CLAUDE.md;
-        mcpServers = serversFor accounts.main;
-        # Skills for both claudes: mirrored into the personal account below,
-        # so other modules can add skill directories here too.
-        skills = {
-          nix-search = ./skills/nix-search;
-        };
+      # The personal account's MCP servers, for other agents (omp.nix).
+      options.ai.personalMcpServers = lib.mkOption {
+        type = lib.types.attrsOf lib.types.anything;
+        readOnly = true;
+        default = serversFor personal;
       };
 
-      # programs.claude-code only writes into its own configDir, so the
-      # personal account gets the same CLAUDE.md and skills linked here. Every
-      # skill must be a directory, not inline SKILL.md text.
-      home.file =
-        {
-          "${personal.configDir}/CLAUDE.md".source = config.programs.claude-code.context;
-        }
-        // lib.mapAttrs' (name: source: {
-          name = "${personal.configDir}/skills/${name}";
-          value = {inherit source;};
-        })
-        config.programs.claude-code.skills;
+      config = {
+        programs.claude-code = {
+          enable = true;
+          inherit (accounts.main) configDir;
+          context = ./CLAUDE.md;
+          mcpServers = serversFor accounts.main;
+          # Skills for both claudes: mirrored into the personal account below,
+          # so other modules can add skill directories here too.
+          skills = {
+            nix-search = ./skills/nix-search;
+          };
+        };
 
-      # Claude Code writes settings atomically via a temp file next to the
-      # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
-      # read-only store) breaks /effort, /model etc. Link straight to dotfiles.
-      home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] (
-        lib.concatMapStrings (account: ''
-          run mkdir -p ${account.configDir}
-          run ln -sfn ${dotfiles}/${account.settings} ${account.configDir}/settings.json
-        '') (lib.attrValues accounts)
-      );
+        # programs.claude-code only writes into its own configDir, so the
+        # personal account gets the same CLAUDE.md and skills linked here. Every
+        # skill must be a directory, not inline SKILL.md text.
+        home.file =
+          {
+            "${personal.configDir}/CLAUDE.md".source = config.programs.claude-code.context;
+          }
+          // lib.mapAttrs' (name: source: {
+            name = "${personal.configDir}/skills/${name}";
+            value = {inherit source;};
+          })
+          config.programs.claude-code.skills;
 
-      # Both settings.json files run ccstatusline as their status line.
-      xdg.configFile."ccstatusline/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/ccstatusline/settings.json";
+        # Claude Code writes settings atomically via a temp file next to the
+        # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
+        # read-only store) breaks /effort, /model etc. Link straight to dotfiles.
+        home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] (
+          lib.concatMapStrings (account: ''
+            run mkdir -p ${account.configDir}
+            run ln -sfn ${dotfiles}/${account.settings} ${account.configDir}/settings.json
+          '') (lib.attrValues accounts)
+        );
 
-      home.packages = [
-        inputs'.llm-agents.packages.ccstatusline
-        # Token-saving proxy for Bash tool output; both claudes' settings.json
-        # register its PreToolUse hook (`rtk hook claude`).
-        inputs'.llm-agents.packages.rtk
-        # Reviews an agent's diff like a pull request; herdr-app opens it with ctrl-b r.
-        pkgs.tuicr
-        (pkgs.writeShellScriptBin "claude-personal" ''
-          CLAUDE_CONFIG_DIR=${personal.configDir} exec claude --mcp-config ${personalMcpConfig} "$@"
-        '')
-      ];
-      home.shellAliases.ccp = "claude-personal";
+        # Both settings.json files run ccstatusline as their status line.
+        xdg.configFile."ccstatusline/settings.json".source =
+          config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/ccstatusline/settings.json";
+
+        home.packages = [
+          inputs'.llm-agents.packages.ccstatusline
+          # Token-saving proxy for Bash tool output; both claudes' settings.json
+          # register its PreToolUse hook (`rtk hook claude`).
+          inputs'.llm-agents.packages.rtk
+          # Reviews an agent's diff like a pull request; herdr-app opens it with ctrl-b r.
+          pkgs.tuicr
+          (pkgs.writeShellScriptBin "claude-personal" ''
+            CLAUDE_CONFIG_DIR=${personal.configDir} exec claude --mcp-config ${personalMcpConfig} "$@"
+          '')
+        ];
+        home.shellAliases.ccp = "claude-personal";
+      };
     };
   };
 }

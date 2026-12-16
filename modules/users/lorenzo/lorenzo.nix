@@ -68,6 +68,7 @@ in {
             ".DS_Store"
             ".mise.local.toml"
             "**/.claude/settings.local.json"
+            ".omp/"
           ];
 
           settings = {
