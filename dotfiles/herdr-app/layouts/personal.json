@@ -214,7 +214,7 @@
     }
   },
   "preview": "mods/sheet-tabs/preview.svg",
-  "titlebar": "none",
+  "titlebar": "system",
   "traffic_lights": [
     12,
     16
