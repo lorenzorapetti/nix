@@ -12,7 +12,6 @@
   },
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
-    "code-review": "off",
     "simplify": "off",
     "security-review": "off",
     "init": "off",

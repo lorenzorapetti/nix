@@ -11,3 +11,18 @@ compaction:
     anthropic/claude-opus-5-5: 300000
 setupVersion: 3
 defaultThinkingLevel: auto
+statusLine:
+  preset: custom
+  leftSegments:
+    - vim
+    - pi
+    - model
+    - mode
+    - path
+    - git
+    - pr
+    - usage
+    - token_in
+    - token_out
+  rightSegments:
+    - status

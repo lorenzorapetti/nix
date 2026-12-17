@@ -203,8 +203,8 @@
             }
           ];
 
-        # Mod+O: go to a named workspace.
-        open = [
+        # Mod+W: go to a named workspace.
+        workspaces = [
           {
             key = "C";
             label = "Chat";
@@ -347,6 +347,29 @@
         # value.
         settings.layout.gap = 10;
 
+        # Umbriel's default springs, 30% stiffer (settle time goes with
+        # 1/sqrt(stiffness), so about 12% faster). Damping stays critical.
+        settings.animation = let
+          spring = stiffness: "spring:1,${toString (stiffness * 13 / 10)}";
+        in {
+          windows_in.curve = spring 900;
+          windows_out.curve = spring 1400;
+          windows_move.curve = spring 800;
+          windows_resize.curve = spring 900;
+          windows_opacity.curve = spring 900;
+          workspaces.curve = spring 800;
+          overview = {
+            curve = spring 800;
+            workspace_curve = spring 1000;
+          };
+          scratchpad.curve = spring 800;
+          border.curve = spring 900;
+        };
+
+        # Fractions the primary and secondary extent cycle actions step
+        # through: Umbriel's defaults plus a full viewport.
+        settings.layout.extent_presets = [0.333 0.5 0.667 1.0];
+
         # Pixels the strip pans per Mod+wheel step (default 60).
         settings.layout.scrolling.scroll_step = 150;
 
@@ -367,19 +390,30 @@
 
         # Vesktop and Telegram open on chat, Slack and Teams on work-chat,
         # Steam games on gaming (see the window rules below). Each exists
-        # only while something is on it.
+        # only while something is on it. Numbered workspaces take their
+        # number as `order`, so 100+ keeps these after them.
         settings.workspace = [
+          # Mod+0: a stacking (floating) workspace after 1..9.
+          {
+            name = "10";
+            persistent = false;
+            order = 10;
+            layout.mode = "stacking";
+          }
           {
             name = "chat";
             persistent = false;
+            order = 100;
           }
           {
             name = "work-chat";
             persistent = false;
+            order = 101;
           }
           {
             name = "gaming";
             persistent = false;
+            order = 102;
           }
         ];
 
@@ -405,13 +439,14 @@
               match.app_id = ["^helium$" "^firefox$" "^zen-beta$"];
               default_maximize = true;
             }
-            # Same as Hyprland's quick-terminal rule; Luciole and 1Password
-            # float the same way. Anchored so Luciole's file picker
+            # Same as Hyprland's quick-terminal rule; Luciole, Noctalia's
+            # settings and 1Password float the same way. Anchored so Luciole's file picker
             # (dev.noctalia.luciole-chooser) isn't matched.
             {
               match.app_id = [
                 "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$"
                 "^dev\\.noctalia\\.luciole$"
+                "^dev\\.noctalia\\.Noctalia$"
                 "^com\\.onepassword\\.OnePassword$"
               ];
               default_floating = true;
@@ -485,6 +520,11 @@
               action = "window-toggle-maximize";
               repeat = false;
             };
+            # Umbriel has no secondary-extent toggle: this sets it to full.
+            "Mod+Shift+M" = {
+              action = "window-set-secondary-extent 1.0";
+              repeat = false;
+            };
             "Mod+P" = {
               action = "window-toggle-pinned";
               repeat = false;
@@ -534,6 +574,10 @@
             "Mod+Down" = "window-focus-down";
             "Mod+Up" = "window-focus-up";
             "Mod+Right" = "window-focus-right";
+            # Umbriel's window-focus-last means "previously focused", so the
+            # first/last window is the first/last column.
+            "Mod+Home" = "column-focus-first";
+            "Mod+End" = "column-focus-last";
 
             "Mod+Shift+H" = "window-move-left";
             "Mod+Shift+J" = "window-move-down";
@@ -580,7 +624,7 @@
               repeat = false;
             };
             "Mod+W" = {
-              action = "submap windows";
+              action = "submap workspaces";
               repeat = false;
             };
             "Mod+U" = {
@@ -588,7 +632,7 @@
               repeat = false;
             };
             "Mod+O" = {
-              action = "submap open";
+              action = "submap windows";
               repeat = false;
             };
             "Mod+Print" = {
@@ -645,6 +689,18 @@
             };
           }
           // lib.concatMapAttrs submapKeybinds submaps
+          # Hyper (Mod+Shift+Ctrl+Alt, as Hyprland's bindh) launches an app
+          // lib.mapAttrs' (key: app:
+            lib.nameValuePair "Mod+Shift+Ctrl+Alt+${key}"
+            "spawn vicinae vicinae://launch/applications/${app}") {
+            W = "teams-for-linux";
+            T = "org.telegram";
+            B = "helium";
+            D = "vesktop";
+            S = "slack";
+            G = "com.mitchellh.ghostty";
+            H = "herdr-app";
+          }
           # Mod+1..9 switch to workspace N, shared by all monitors and created
           # on first use, and Mod+Shift+1..9 move the focused window there.
           # Outputs use workspaces = "global" (in dotfiles/umbriel/<host>/
@@ -655,6 +711,7 @@
             "Mod+${n}" = "workspace-switch ${n} --create";
             "Mod+Shift+${n}" = "window-move-to-workspace ${n} --create";
           }) (lib.range 1 9))
+          // {"Mod+0" = "workspace-switch 10 --create";}
         );
       };
     };

@@ -1,0 +1,10 @@
+[output."China Star Optoelectronics Technology Co., Ltd MND508ZB1-1 Unknown"]
+position = [3440, 0]
+scale = 1.5
+workspaces = "global"
+
+[output."Xiaomi Corporation Mi Monitor 0000000000000"]
+mode = "3440x1440@99.992"
+position = [0, 0]
+scale = 1
+workspaces = "global"
