@@ -77,6 +77,98 @@
           rex.bind("alt+[", "client.tab.previous")
           rex.bind("alt+]", "client.tab.next")
 
+          -- URLs and paths in the focused terminal's recent output, in a picker. A
+          -- URL opens through Rex Rune, in the browser of the machine it runs on. A
+          -- path opens with xdg-open on the server, which is this machine for a local
+          -- session. Paths count only when they start with /, ~/, ./ or ../ after a
+          -- space, quote or bracket, so words like and/or in prose are left out.
+          rex.action{
+            name = "open_from_pane",
+            title = "Open URL or Path from Pane",
+            description = "Pick a URL or path from the focused terminal's recent output and open it.",
+            run = function(ctx, args)
+              local term = "com.superlogical.terminal"
+
+              -- Only the last 64 KiB of the scrollback. format with a tiny max_bytes
+              -- reports the total size, and blob_read reads from that far before the
+              -- end. (format's area option, for the screen alone, is ignored here.)
+              local limit = 65536
+              local head, err = rex.block.call(term, "format", { trim = true, unwrap = true, max_bytes = 1 })
+              if err ~= nil then error(err, 0) end
+              local text = head.content
+              if head.id ~= nil then
+                local start = math.max(0, head.total - limit)
+                local parts, offset = {}, start
+                repeat
+                  local r, e = rex.block.call(term, "blob_read", { id = head.id, offset = offset, max_bytes = limit })
+                  if e ~= nil then error(e, 0) end
+                  parts[#parts + 1] = r.data
+                  offset = offset + #r.data
+                until r.eof or #r.data == 0
+                text = table.concat(parts)
+                -- Starting mid-line could cut a URL short, so drop that first line.
+                if start > 0 then text = text:gsub("^[^\n]*\n", "", 1) end
+              end
+
+              local cwd
+              local p = rex.block.call(term, "pwd", {})
+              if p ~= nil and p.pwd ~= nil then
+                cwd = p.pwd:gsub("^file://[^/]*", "")
+                cwd = cwd:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+              end
+              local home = os.getenv("HOME")
+
+              local found, kinds = {}, {}
+              local function add(pos, target, kind)
+                target = target:gsub("[%.,:;!%?]+$", "")
+                if kind == "path" then
+                  if target:sub(1, 2) == "~/" and home ~= nil then
+                    target = home .. target:sub(2)
+                  elseif target:sub(1, 1) == "." and cwd ~= nil then
+                    target = cwd .. "/" .. target
+                  end
+                  -- Relative, and the shell didn't report its directory.
+                  if target:sub(1, 1) ~= "/" then return end
+                end
+                if kinds[target] == nil then found[#found + 1] = { pos = pos, target = target } end
+                kinds[target] = kind
+                for _, f in ipairs(found) do
+                  if f.target == target then f.pos = pos end
+                end
+              end
+              for pos, url in text:gmatch("()(https?://[%w%-%._~:/%?#%[%]@!%$&%*%+,;=%%]+)") do
+                add(pos, url, "url")
+              end
+              for pos, path in ("\n" .. text):gmatch("[%s\"'`(<=]()([~%.]*/[%w%._%-%+@]+[%w%._%-%+@/]*)") do
+                add(pos, path, "path")
+              end
+              if #found == 0 then return end
+
+              -- Newest first.
+              table.sort(found, function(a, b) return a.pos > b.pos end)
+              local items = {}
+              for i = 1, math.min(#found, 2000) do
+                local t = found[i].target
+                items[i] = { id = t, title = t, subtitle = kinds[t] == "url" and "URL" or "Path" }
+              end
+
+              local choice = rex.ui.pick{ title = "Open", items = items }
+              if choice == nil then return end
+              if kinds[choice] == "url" then
+                -- Asked from a separate rex process, Rex Rune opens the link;
+                -- rex.client.queue from here, right after the picker, does
+                -- nothing, and config actions have no rex.sleep or rex.after
+                -- to wait first.
+                local _, e = rex.exec.start({ "${config.programs.rex.package}/bin/rex", "-C", ctx.client_id, "do", "client.url.open", "url=" .. choice }, { detach = true, stdout = false, stderr = false })
+                if e ~= nil then error(e, 0) end
+              else
+                local _, e = rex.exec.start({ "${lib.getExe' pkgs.xdg-utils "xdg-open"}", choice }, { detach = true, stdout = false, stderr = false })
+                if e ~= nil then error(e, 0) end
+              end
+            end,
+          }
+          rex.bind("ctrl+b>u", "open_from_pane")
+
           -- Pressing the prefix twice sends a literal ctrl+b to the program.
           rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
         '';
