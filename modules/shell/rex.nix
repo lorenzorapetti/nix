@@ -56,13 +56,23 @@
           rex.bind("ctrl+b>b", "client.sidebar.toggle")
           rex.bind("ctrl+b>t", "client.tab.new")
           rex.bind("ctrl+b>space", "session.switch")
+          rex.bind("ctrl+b>n", "session.new")
           rex.bind("ctrl+b>p", "client.palette.toggle")
-          -- Back to the previously focused pane, across tabs, sessions and
-          -- hosts, like alt+tab. Pressing it again toggles back.
-          rex.bind("ctrl+b>tab", "client.focus_history.reverse", { scope = "any" })
+          -- Agent activity picker: working, needs you, error, done.
+          rex.bind("ctrl+b>a", "client.activity")
+          -- Back and forward through navigation history, across sessions and
+          -- hosts, as with ctrl+o and ctrl+i in Vim.
+          rex.bind("ctrl+b>o", "client.history.back")
+          rex.bind("ctrl+b>i", "client.history.forward")
+          rex.bind("ctrl+b>tab", "session.next")
+          rex.bind("ctrl+b>shift+tab", "session.previous")
 
           rex.bind("ctrl+b>[", "client.tab.previous")
           rex.bind("ctrl+b>]", "client.tab.next")
+          for i = 1, 9 do
+            rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i })
+            rex.bind("alt+" .. i, "client.tab.goto", { index = i })
+          end
           rex.bind("alt+[", "client.tab.previous")
           rex.bind("alt+]", "client.tab.next")
 
