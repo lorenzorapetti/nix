@@ -136,5 +136,15 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    # Prebuilt Rex release binary, with its home-manager module.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # No `inputs.nixpkgs.follows`: builds come from rex-rune.cachix.org, and
+    # overriding nixpkgs would turn them into local Zig builds.
+    rex-rune.url = "github:shuv1337/rex-rune";
   };
 }

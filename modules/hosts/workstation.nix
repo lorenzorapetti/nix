@@ -15,6 +15,7 @@
       desktop.gaming
       desktop.messaging
       desktop.work
+      rex
       desktop.bambu-studio
       desktop.kicad
       desktop.solidcraft
