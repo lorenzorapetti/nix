@@ -77,6 +77,45 @@
           rex.bind("alt+[", "client.tab.previous")
           rex.bind("alt+]", "client.tab.next")
 
+          -- A program in a floating pane over the window, in the focused
+          -- terminal's directory, like herdr's popups. The pane, and its
+          -- layer, close when the program quits.
+          local function popup(name, title, command)
+            rex.action{
+              name = name,
+              title = title,
+              description = "Open " .. command[1] .. " in a floating pane, in the focused terminal's directory.",
+              run = function(ctx, args)
+                local cwd
+                if ctx.block_id ~= nil then
+                  local r = rex.block.call("com.superlogical.terminal", "pwd", {})
+                  if r ~= nil and r.pwd ~= nil then
+                    -- OSC 7 reports file://host/path, percent-encoded.
+                    cwd = r.pwd:gsub("^file://[^/]*", "")
+                    cwd = cwd:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+                  end
+                end
+                local layer, err = rex.session.new_layer{
+                  bounds = { 0.05, 0.05, 0.9, 0.9 },
+                  focus = true,
+                  layout = rex.layout.block{
+                    flavor = "com.superlogical.terminal.shell",
+                    options = { command = command, cwd = cwd },
+                  },
+                }
+                if err ~= nil then error(err, 0) end
+                return layer
+              end,
+            }
+          end
+          popup("lazygit_popup", "Lazygit Popup", { "lazygit" })
+          popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
+          popup("tuicr_popup", "tuicr Popup", { "tuicr" })
+          -- Same keys as herdr-app.
+          rex.bind("ctrl+b>g", "lazygit_popup")
+          rex.bind("ctrl+b>d", "gh_dash_popup")
+          rex.bind("ctrl+b>r", "tuicr_popup")
+
           -- URLs and paths in the focused terminal's recent output, in a picker. A
           -- URL opens through Rex Rune, in the browser of the machine it runs on. A
           -- path opens with xdg-open on the server, which is this machine for a local
