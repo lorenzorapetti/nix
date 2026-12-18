@@ -4,6 +4,24 @@
 
 - If an MCP server is unavailable, say so immediately and tell me to run `/mcp` to reconnect. Don't guess.
 
+## Terminal app
+
+I run agents in one of three terminal apps. Check the environment to see which
+one you're in before driving panes, tabs or layouts, and use that app's tooling:
+
+| App        | Detect with                                            | Tooling                    |
+| ---------- | ------------------------------------------------------ | -------------------------- |
+| herdr-tui  | `HERDR_PANE_ID` set (also `HERDR_ENV`, `HERDR_SOCKET_PATH`) | `herdr` CLI                |
+| herdr-app  | `HC_TERMINAL_ID` set (also `HC_TERMINAL_SOCKET`)         | `herdr-app` skill / CLI for the window; `hc` CLI for its terminals (run, read, send, wait) |
+| Rex        | `REX_BLOCK` set (also `TERM_PROGRAM=rex`)                | `rex` skill / CLI          |
+
+Check in that order: the TUI can run nested inside either app, and the innermost
+one is the one you're in. If none is set, you're in a plain terminal.
+
+Whenever I ask you to do work in a "session", load the skill for the app you're
+in (`herdr-app` or `rex`) before acting. herdr-tui has no skill, so use the
+`herdr` CLI there.
+
 ## devenv projects
 
 If the repo has a `devenv.nix` at its root, its tooling comes from devenv, so run
