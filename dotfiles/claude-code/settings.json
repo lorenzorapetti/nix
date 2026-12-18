@@ -1,8 +1,8 @@
 {
+  "syncClaudeAiSkills": false,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
-  "syncClaudeAiSkills": false,
   "permissions": {
     "deny": [
       "Artifact",
@@ -10,6 +10,7 @@
       "ArtifactData"
     ]
   },
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "simplify": "off",

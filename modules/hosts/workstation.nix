@@ -5,7 +5,7 @@
   den.aspects.workstation = {
     includes = with den.aspects; [
       base
-      boot.plymouth
+      boot.bootvine
       hardware.btrfs
       networking
       theming.catppuccin

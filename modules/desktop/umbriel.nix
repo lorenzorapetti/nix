@@ -578,6 +578,10 @@
             # first/last window is the first/last column.
             "Mod+Home" = "column-focus-first";
             "Mod+End" = "column-focus-last";
+            "Mod+Page_Up" = "workspace-previous";
+            "Mod+Page_Down" = "workspace-next";
+            "Mod+Shift+Page_Up" = "window-move-to-workspace-previous";
+            "Mod+Shift+Page_Down" = "window-move-to-workspace-next";
 
             "Mod+Shift+H" = "window-move-left";
             "Mod+Shift+J" = "window-move-down";
