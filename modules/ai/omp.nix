@@ -26,7 +26,6 @@
     # storage, not in the file.
     home.file =
       {
-        "${personalDir}/AGENTS.md".source = config.programs.claude-code.context;
         "${personalDir}/mcp.json".source = pkgs.writeText "omp-personal-mcp.json" (builtins.toJSON {
           mcpServers = config.ai.personalMcpServers;
         });
@@ -39,10 +38,12 @@
 
     # omp rewrites config.yml on /model, /settings etc. Saves keep the symlink
     # and write to its target, so it links straight to a hand-edited file in
-    # dotfiles/, like Claude Code's settings.json.
+    # dotfiles/, like Claude Code's settings.json. AGENTS.md is Claude Code's
+    # CLAUDE.md, linked from dotfiles/ the same way.
     home.activation.ompSettings = lib.hm.dag.entryAfter ["linkGeneration"] ''
       run mkdir -p ${personalDir}
       run ln -sfn ${config.repoPath}/dotfiles/omp/config-personal.yml ${personalDir}/config.yml
+      run ln -sfn ${config.repoPath}/dotfiles/claude-code/CLAUDE.md ${personalDir}/AGENTS.md
     '';
 
     home.packages = [

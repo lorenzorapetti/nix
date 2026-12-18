@@ -46,7 +46,9 @@
       #
       # settings.json stays a hand-edited file per account in dotfiles/, linked
       # in place: Claude Code rewrites it on /model, /effort, plugin changes
-      # etc., so it can't be generated or merged from a shared base.
+      # etc., so it can't be generated or merged from a shared base. CLAUDE.md
+      # is one file in dotfiles/ shared by both, linked the same way so /memory
+      # can edit it.
       accounts = {
         main = {
           configDir = "${config.xdg.configHome}/claude";
@@ -80,7 +82,6 @@
         programs.claude-code = {
           enable = true;
           inherit (accounts.main) configDir;
-          context = ./CLAUDE.md;
           mcpServers = serversFor accounts.main;
           # Skills for both claudes: mirrored into the personal account below,
           # so other modules can add skill directories here too.
@@ -90,13 +91,10 @@
         };
 
         # programs.claude-code only writes into its own configDir, so the
-        # personal account gets the same CLAUDE.md and skills linked here. Every
-        # skill must be a directory, not inline SKILL.md text.
+        # personal account gets the same skills linked here. Every skill must be
+        # a directory, not inline SKILL.md text.
         home.file =
-          {
-            "${personal.configDir}/CLAUDE.md".source = config.programs.claude-code.context;
-          }
-          // lib.mapAttrs' (name: source: {
+          lib.mapAttrs' (name: source: {
             name = "${personal.configDir}/skills/${name}";
             value = {inherit source;};
           })
@@ -105,10 +103,12 @@
         # Claude Code writes settings atomically via a temp file next to the
         # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
         # read-only store) breaks /effort, /model etc. Link straight to dotfiles.
+        # CLAUDE.md is linked the same way, from one file for both accounts.
         home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] (
           lib.concatMapStrings (account: ''
             run mkdir -p ${account.configDir}
             run ln -sfn ${dotfiles}/${account.settings} ${account.configDir}/settings.json
+            run ln -sfn ${dotfiles}/CLAUDE.md ${account.configDir}/CLAUDE.md
           '') (lib.attrValues accounts)
         );
 
