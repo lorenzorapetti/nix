@@ -15,6 +15,9 @@
     nixos = {
       hardware.facter.reportPath = ./facter.json;
 
+      # Enrollment key for the Rex server's built-in Tailscale node (den.aspects.rex).
+      sops.secrets.zagreus_rex_tailscale_key.owner = "lorenzo";
+
       boot.loader.limine.extraEntries = ''
         /CachyOS
             comment: Chainload CachyOS's own limine bootloader
@@ -23,9 +26,15 @@
       '';
     };
 
-    homeManager = {config, ...}: {
+    homeManager = {
+      config,
+      osConfig,
+      ...
+    }: {
       xdg.configFile."hyprmoncfg/profiles".source =
         config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/modules/hosts/zagreus/hyprmoncfg";
+
+      services.rex.tailscale.authKeyFile = osConfig.sops.secrets.zagreus_rex_tailscale_key.path;
     };
   };
 }

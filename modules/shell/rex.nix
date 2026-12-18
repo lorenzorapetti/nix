@@ -11,6 +11,7 @@
       config,
       inputs',
       lib,
+      osConfig,
       pkgs,
       ...
     }: {
@@ -183,7 +184,22 @@
           fi
         '';
 
-      services.rex.enable = true;
+      services.rex = {
+        enable = true;
+
+        # Built-in Tailscale: the server joins the tailnet as its own device,
+        # rex-<hostname>, tagged tag:rex so it gets its own ACLs apart from the
+        # host, as on nyx (den.aspects.rex-server). A tagged node has no owner,
+        # so the tailnet policy decides who gets in. The node is only on while
+        # the server runs, which socket activation below starts on first use.
+        # The host sets tailscale.authKeyFile to its one-time enrollment key.
+        tailscale = {
+          enable = true;
+          hostname = "rex-${osConfig.networking.hostName}";
+          advertiseTags = ["tag:rex"];
+          allowTailnetMembers = true;
+        };
+      };
       systemd.user.services.rex.Install.WantedBy = lib.mkForce [];
 
       # Same unit `rex server install` writes (rex embeds it as units/rex.socket).

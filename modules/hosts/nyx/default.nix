@@ -15,6 +15,7 @@
         traefik
         technitium
         atticd
+        rex-server
       ]
       ++ [
         (den.batteries.wake-on-lan "enp2s0")
@@ -32,6 +33,9 @@
 
       sops.secrets.nyx_tailscale_key = {};
       services.tailscale.authKeyFile = config.sops.secrets.nyx_tailscale_key.path;
+
+      sops.secrets.nyx_rex_tailscale_key = {};
+      services.rex.tailscale.authKeyFile = config.sops.secrets.nyx_rex_tailscale_key.path;
 
       # Answer mDNS queries for nyx.local (avahi only resolves by default).
       services.avahi.settings.publish = {
