@@ -121,10 +121,10 @@
           popup("lazygit_popup", "Lazygit Popup", { "lazygit" })
           popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
           popup("tuicr_popup", "tuicr Popup", { "tuicr" })
-          -- Same keys as herdr-app.
-          rex.bind("ctrl+b>g", "lazygit_popup")
-          rex.bind("ctrl+b>d", "gh_dash_popup")
-          rex.bind("ctrl+b>r", "tuicr_popup")
+          -- Every popup sits under prefix>g.
+          rex.bind("ctrl+b>g>g", "lazygit_popup")
+          rex.bind("ctrl+b>g>r", "tuicr_popup")
+          rex.bind("ctrl+b>g>d", "gh_dash_popup")
 
           -- Floating panes. These are Rex Rune client actions.
           -- Float the focused pane, or return it to the tiles when it's
