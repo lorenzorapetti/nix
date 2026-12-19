@@ -69,6 +69,12 @@
           rex.bind("ctrl+b>space", "session.switch")
           rex.bind("ctrl+b>n", "session.new")
           rex.bind("ctrl+b>p", "client.palette.toggle")
+          rex.bind("ctrl+b>/", "client.search")
+          rex.bind("ctrl+b>,", "client.settings")
+          rex.bind("ctrl+b>y", "pane.copy_mode")
+          -- Jump between shell prompts in the focused terminal.
+          rex.bind("ctrl+b>pageup", "pane.prompt_previous")
+          rex.bind("ctrl+b>pagedown", "pane.prompt_next")
           -- Agent activity picker: working, needs you, error, done.
           rex.bind("ctrl+b>a", "client.activity")
           -- Back and forward through navigation history, across sessions and
