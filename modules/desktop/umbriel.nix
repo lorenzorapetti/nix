@@ -487,6 +487,26 @@
                 anchor = "bottom_right";
               };
             }
+            # Zen's Picture-in-Picture popup floats, pinned, in the
+            # bottom-right corner, like the Meet popup above.
+            {
+              match = {
+                app_id = "^zen-beta$";
+                title = "^Picture-in-Picture$";
+              };
+              default_floating = true;
+              default_maximize = false;
+              default_pinned = true;
+              default_floating_size = {
+                width = 0.3;
+                height = 0.4;
+              };
+              default_position = {
+                x = 12;
+                y = 12;
+                anchor = "bottom_right";
+              };
+            }
           ]
           # A focused floating window's border turns blue, and a pinned one's
           # yellow: a pinned window also floats, so its rule comes last to win.
