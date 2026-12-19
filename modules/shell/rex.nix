@@ -126,6 +126,68 @@
           rex.bind("ctrl+b>d", "gh_dash_popup")
           rex.bind("ctrl+b>r", "tuicr_popup")
 
+          -- Floating panes. These are Rex Rune client actions.
+          -- Float the focused pane, or return it to the tiles when it's
+          -- already floating.
+          rex.action{
+            name = "toggle_float",
+            title = "Toggle Floating Pane",
+            description = "Float the focused pane, or return it to the tiles if it's floating.",
+            run = function(ctx, args)
+              local view, err = rex.session.view{}
+              if err ~= nil then error(err, 0) end
+              local floating = false
+              for _, window in ipairs(view.windows or {}) do
+                for _, layer in ipairs(window.layers or {}) do
+                  for _, block in ipairs(layer.blocks or {}) do
+                    if block.block_id == ctx.block_id then
+                      floating = layer.kind ~= "tiled"
+                    end
+                  end
+                end
+              end
+              rex.client.queue(floating and "pane.return_to_tiles" or "pane.float")
+            end,
+          }
+          rex.bind("ctrl+b>f>f", "pane.new_floating")
+          rex.bind("ctrl+b>f>t", "toggle_float")
+          -- Minimize the focused floating layer, or, when focus isn't in one,
+          -- restore the window's frontmost minimized floating layer and focus
+          -- it. Rex Rune's pane.restore_layer only acts on the focused layer,
+          -- which minimizing leaves, so this uses the server API instead.
+          rex.action{
+            name = "toggle_minimize_layer",
+            title = "Toggle Minimized Floating Layer",
+            description = "Minimize the focused floating layer, or restore a minimized one.",
+            run = function(ctx, args)
+              local view, err = rex.session.view{}
+              if err ~= nil then error(err, 0) end
+              for _, window in ipairs(view.windows or {}) do
+                local focused, minimized
+                for _, layer in ipairs(window.layers or {}) do
+                  -- Layers run back to front, so the last one is frontmost.
+                  if layer.state == "minimized" then minimized = layer end
+                  for _, block in ipairs(layer.blocks or {}) do
+                    if block.block_id == ctx.block_id then focused = layer end
+                  end
+                end
+                if focused ~= nil then
+                  local _, set_err
+                  if focused.kind ~= "tiled" then
+                    _, set_err = rex.session.set_layer_state{layer_id = focused.layer_id, state = "minimized"}
+                  elseif minimized ~= nil then
+                    _, set_err = rex.session.set_layer_state{layer_id = minimized.layer_id, state = "normal", focus = true}
+                  end
+                  if set_err ~= nil then error(set_err, 0) end
+                  return
+                end
+              end
+            end,
+          }
+          rex.bind("ctrl+b>f>m", "toggle_minimize_layer")
+          rex.bind("ctrl+b>f>r", "pane.raise_layer")
+          rex.bind("ctrl+b>f>x", "pane.close_layer")
+
           -- URLs and paths in the focused terminal's recent output, in a picker. A
           -- URL opens through Rex Rune, in the browser of the machine it runs on. A
           -- path opens with xdg-open on the server, which is this machine for a local
