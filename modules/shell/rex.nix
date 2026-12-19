@@ -39,6 +39,16 @@
           rex.bind("ctrl+b>up", "pane.focus.up")
           rex.bind("ctrl+b>right", "pane.focus.right")
 
+          -- The same directions with ctrl move the focused pane.
+          rex.bind("ctrl+b>ctrl+h", "pane.move.left")
+          rex.bind("ctrl+b>ctrl+j", "pane.move.down")
+          rex.bind("ctrl+b>ctrl+k", "pane.move.up")
+          rex.bind("ctrl+b>ctrl+l", "pane.move.right")
+          rex.bind("ctrl+b>ctrl+left", "pane.move.left")
+          rex.bind("ctrl+b>ctrl+down", "pane.move.down")
+          rex.bind("ctrl+b>ctrl+up", "pane.move.up")
+          rex.bind("ctrl+b>ctrl+right", "pane.move.right")
+
           -- Direct pane focus, as in Zellij and herdr.
           rex.bind("alt+h", "pane.focus.left")
           rex.bind("alt+j", "pane.focus.down")
