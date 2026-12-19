@@ -343,6 +343,21 @@
           }
           rex.bind("ctrl+b>f>m", "toggle_minimize_all_layers")
 
+          -- Close every floating layer of the window, and the panes in them.
+          rex.action{
+            name = "close_all_layers",
+            title = "Close Floating Layers",
+            description = "Close every floating layer of the window, and every pane in them.",
+            run = function(ctx, args)
+              local view, err = rex.session.view{}
+              if err ~= nil then error(err, 0) end
+              for _, layer in ipairs(floating_layers(view, ctx.block_id)) do
+                local _, close_err = rex.session.close_layer{layer_id = layer.layer_id}
+                if close_err ~= nil then error(close_err, 0) end
+              end
+            end,
+          }
+          rex.bind("ctrl+b>f>q", "close_all_layers")
           rex.bind("ctrl+b>f>r", "pane.raise_layer")
           rex.bind("ctrl+b>f>x", "pane.close_layer")
 
