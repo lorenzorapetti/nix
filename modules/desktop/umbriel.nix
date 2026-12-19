@@ -433,10 +433,10 @@
               match.app_id = "^steam_app_";
               default_workspace = "gaming";
             }
-            # Browsers open at full column width. First, so the Meet popup's
-            # rule below can turn it off.
+            # Browsers and Rex Rune open at full column width. First, so the
+            # Meet popup's rule below can turn it off.
             {
-              match.app_id = ["^helium$" "^firefox$" "^zen-beta$"];
+              match.app_id = ["^helium$" "^firefox$" "^zen-beta$" "^dev\\.shuv\\.rex-rune$"];
               default_maximize = true;
             }
             # Same as Hyprland's quick-terminal rule; Luciole, Noctalia's
