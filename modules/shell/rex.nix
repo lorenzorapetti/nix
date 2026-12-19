@@ -233,8 +233,59 @@
               rex.client.queue(floating and "pane.return_to_tiles" or "pane.float")
             end,
           }
-          rex.bind("ctrl+b>f>f", "pane.new_floating")
+          rex.bind("ctrl+b>f>n", "pane.new_floating")
           rex.bind("ctrl+b>f>t", "toggle_float")
+
+          -- The floating layers of the window that holds the focused pane, in
+          -- the order they were made (layer IDs are time-ordered UUIDs), so the
+          -- order stays put as layers are raised. Also returns the focused
+          -- pane's layer.
+          local function floating_layers(view, block_id)
+            for _, window in ipairs(view.windows or {}) do
+              local layers, focused = {}, nil
+              for _, layer in ipairs(window.layers or {}) do
+                if layer.kind ~= "tiled" then layers[#layers + 1] = layer end
+                for _, block in ipairs(layer.blocks or {}) do
+                  if block.block_id == block_id then focused = layer end
+                end
+              end
+              if focused ~= nil then
+                table.sort(layers, function(a, b) return a.layer_id < b.layer_id end)
+                return layers, focused
+              end
+            end
+            return {}, nil
+          end
+
+          -- Focus the next or previous floating layer, wrapping around, and
+          -- restore it if it's minimized. From the tiles, next goes to the
+          -- first floating layer and previous to the last.
+          local function focus_floating(name, title, step)
+            rex.action{
+              name = name,
+              title = title,
+              description = title .. ", restoring it if it's minimized.",
+              run = function(ctx, args)
+                local view, err = rex.session.view{}
+                if err ~= nil then error(err, 0) end
+                local layers, focused = floating_layers(view, ctx.block_id)
+                if #layers == 0 then return end
+                local index = step > 0 and 1 or #layers
+                for i, layer in ipairs(layers) do
+                  if focused ~= nil and layer.layer_id == focused.layer_id then
+                    index = (i - 1 + step) % #layers + 1
+                  end
+                end
+                local _, set_err = rex.session.set_layer_state{layer_id = layers[index].layer_id, state = "normal", focus = true}
+                if set_err ~= nil then error(set_err, 0) end
+              end,
+            }
+          end
+          focus_floating("focus_next_floating", "Focus Next Floating Pane", 1)
+          focus_floating("focus_previous_floating", "Focus Previous Floating Pane", -1)
+          rex.bind("ctrl+b>f>h", "focus_previous_floating")
+          rex.bind("ctrl+b>f>l", "focus_next_floating")
+
           -- Minimize the focused floating layer, or, when focus isn't in one,
           -- restore the window's frontmost minimized floating layer and focus
           -- it. Rex Rune's pane.restore_layer only acts on the focused layer,
@@ -268,7 +319,30 @@
               end
             end,
           }
-          rex.bind("ctrl+b>f>m", "toggle_minimize_layer")
+          rex.bind("ctrl+b>f>f", "toggle_minimize_layer")
+
+          -- Minimize every floating layer of the window when any of them is
+          -- showing, or restore them all when they're all minimized.
+          rex.action{
+            name = "toggle_minimize_all_layers",
+            title = "Toggle Minimized Floating Layers",
+            description = "Minimize every floating layer, or restore them all if they're all minimized.",
+            run = function(ctx, args)
+              local view, err = rex.session.view{}
+              if err ~= nil then error(err, 0) end
+              local layers = floating_layers(view, ctx.block_id)
+              local state = "normal"
+              for _, layer in ipairs(layers) do
+                if layer.state ~= "minimized" then state = "minimized" end
+              end
+              for _, layer in ipairs(layers) do
+                local _, set_err = rex.session.set_layer_state{layer_id = layer.layer_id, state = state}
+                if set_err ~= nil then error(set_err, 0) end
+              end
+            end,
+          }
+          rex.bind("ctrl+b>f>m", "toggle_minimize_all_layers")
+
           rex.bind("ctrl+b>f>r", "pane.raise_layer")
           rex.bind("ctrl+b>f>x", "pane.close_layer")
 
