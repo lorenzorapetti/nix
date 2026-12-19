@@ -126,6 +126,90 @@
           rex.bind("ctrl+b>g>r", "tuicr_popup")
           rex.bind("ctrl+b>g>d", "gh_dash_popup")
 
+          -- Resize mode: hjkl or the arrows resize the focused pane, r cycles
+          -- it through a third, half and two thirds of its split, and b
+          -- balances every split so panes share the space evenly and leaves the
+          -- mode. Exclusive, so stray keys don't reach the terminal; escape or
+          -- enter leaves it too.
+          rex.mode("resize", { exclusive = true })
+          rex.bind("ctrl+b>r", "client.mode.enter", { name = "resize" })
+          rex.bind("resize/h", "pane.resize", { direction = "left" })
+          rex.bind("resize/j", "pane.resize", { direction = "down" })
+          rex.bind("resize/k", "pane.resize", { direction = "up" })
+          rex.bind("resize/l", "pane.resize", { direction = "right" })
+          rex.bind("resize/left", "pane.resize", { direction = "left" })
+          rex.bind("resize/down", "pane.resize", { direction = "down" })
+          rex.bind("resize/up", "pane.resize", { direction = "up" })
+          rex.bind("resize/right", "pane.resize", { direction = "right" })
+          rex.action{
+            name = "balance_and_exit",
+            title = "Balance Panes and Exit Mode",
+            description = "Balance every split, then leave the current key mode.",
+            run = function(ctx, args)
+              rex.client.queue("pane.balance")
+              rex.client.queue("client.mode.exit")
+            end,
+          }
+          rex.bind("resize/b", "balance_and_exit")
+          rex.bind("resize/enter", "client.mode.exit")
+
+          -- Give the focused pane the next of 1/3, 1/2 and 2/3 of the split
+          -- that holds it, wrapping back to 1/3.
+          rex.action{
+            name = "cycle_pane_size",
+            title = "Cycle Pane Size",
+            description = "Cycle the focused pane through 1/3, 1/2 and 2/3 of its split.",
+            run = function(ctx, args)
+              local view, err = rex.session.view{}
+              if err ~= nil then error(err, 0) end
+
+              local function first_block(node)
+                while node.split ~= nil do node = node.split.before end
+                return node.block_id
+              end
+              local function contains(node, id)
+                if node.split == nil then return node.block_id == id end
+                return contains(node.split.before, id) or contains(node.split.after, id)
+              end
+              -- The innermost split with the focused block on one side.
+              local function parent(node, id)
+                if node == nil or node.split == nil then return nil end
+                local s = node.split
+                local inner = parent(s.before, id) or parent(s.after, id)
+                if inner ~= nil then return inner end
+                if contains(s.before, id) then
+                  return s, true
+                elseif contains(s.after, id) then
+                  return s, false
+                end
+              end
+
+              for _, window in ipairs(view.windows or {}) do
+                for _, layer in ipairs(window.layers or {}) do
+                  if layer.layout ~= nil and contains(layer.layout, ctx.block_id) then
+                    local split, before = parent(layer.layout, ctx.block_id)
+                    if split == nil then return end
+                    local share = before and split.ratio or 1 - split.ratio
+                    local sizes = { 1 / 3, 1 / 2, 2 / 3 }
+                    local next_share = sizes[1]
+                    for _, s in ipairs(sizes) do
+                      if s > share + 0.01 then next_share = s; break end
+                    end
+                    local _, resize_err = rex.session.resize_pane{
+                      direction = split.direction,
+                      before_block_id = first_block(split.before),
+                      after_block_id = first_block(split.after),
+                      ratio = before and next_share or 1 - next_share,
+                    }
+                    if resize_err ~= nil then error(resize_err, 0) end
+                    return
+                  end
+                end
+              end
+            end,
+          }
+          rex.bind("resize/r", "cycle_pane_size")
+
           -- Floating panes. These are Rex Rune client actions.
           -- Float the focused pane, or return it to the tiles when it's
           -- already floating.
