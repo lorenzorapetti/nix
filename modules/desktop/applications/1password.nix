@@ -24,6 +24,7 @@
             zen-twilight
             helium
             helium-browser
+            ardia
           '';
           mode = "0755";
         };

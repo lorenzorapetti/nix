@@ -102,6 +102,11 @@
       };
     };
 
+    ardia = {
+      url = "github:ardia-browser/ardia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     syzygy = {
       url = "github:lorenzorapetti/syzygy";
       inputs.nixpkgs.follows = "nixpkgs";

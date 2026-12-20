@@ -28,8 +28,8 @@
       apps = [
         {
           key = "B";
-          label = "Default Browser - Helium";
-          app = "helium";
+          label = "Default Browser - Ardia";
+          app = "ardia";
         }
         {
           key = "F";
@@ -436,7 +436,7 @@
             # Browsers and Rex Rune open at full column width. First, so the
             # Meet popup's rule below can turn it off.
             {
-              match.app_id = ["^helium$" "^firefox$" "^zen-beta$" "^dev\\.shuv\\.rex-rune$"];
+              match.app_id = ["^helium$" "^ardia$" "^firefox$" "^zen-beta$" "^dev\\.shuv\\.rex-rune$"];
               default_maximize = true;
             }
             # Same as Hyprland's quick-terminal rule; Luciole, Noctalia's
@@ -487,13 +487,13 @@
                 anchor = "bottom_right";
               };
             }
-            # Zen's Picture-in-Picture popup floats, pinned, in the
-            # bottom-right corner, like the Meet popup above.
+            # The browsers' Picture-in-Picture popup floats, pinned, in the
+            # bottom-right corner, like the Meet popup above. Firefox and Zen
+            # title it "Picture-in-Picture", Helium and Ardia (Chromium)
+            # "Picture in picture". Matched by title only: Chromium's popup
+            # has no app_id.
             {
-              match = {
-                app_id = "^zen-beta$";
-                title = "^Picture-in-Picture$";
-              };
+              match.title = "^Picture[- ]in[- ][Pp]icture$";
               default_floating = true;
               default_maximize = false;
               default_pinned = true;
@@ -719,7 +719,7 @@
             "spawn vicinae vicinae://launch/applications/${app}") {
             W = "teams-for-linux";
             T = "org.telegram";
-            B = "helium";
+            B = "ardia";
             D = "vesktop";
             S = "slack";
             G = "com.mitchellh.ghostty";

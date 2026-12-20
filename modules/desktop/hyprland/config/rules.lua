@@ -100,7 +100,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "maximised-apps",
 	match = {
-		class = "^helium$",
+		class = "^(helium|ardia)$",
 	},
 	scrolling_width = 1,
 })

@@ -26,6 +26,10 @@
     homeManager = {pkgs, ...}: {
       imports = [inputs.zen-browser.homeModules.beta];
 
+      home.packages = [
+        inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
+
       programs.zen-browser = {
         enable = true;
         profiles.default = {
@@ -88,7 +92,7 @@
     mimeApps = [
       {
         mimes = ["text/html" "text/xml" "application/xhtml+xml" "x-scheme-handler/http" "x-scheme-handler/https"];
-        app = "helium.desktop";
+        app = "ardia.desktop";
       }
     ];
   };

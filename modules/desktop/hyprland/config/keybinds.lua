@@ -87,7 +87,7 @@ end
 
 --------------------- Programs ---------------------
 bindm("RETURN", run_app(programs.terminal), "Open Terminal")
-bindm("B", exec(vicinae_app("helium")), "Open Browser")
+bindm("B", exec(vicinae_app("ardia")), "Open Browser")
 bindm("E", exec(vicinae_app("dev.noctalia.luciole")), "Open File Manager")
 bindm("D", exec(quick_terminal(programs.bluetui)), "Open Bluetooth Settings")
 bindm("V", exec(quick_terminal(programs.wiremix)), "Open Volume Control")
@@ -120,7 +120,7 @@ bindm("PRINT", submenu("s"), "Screenshot Submenu")
 bindm("A", hl.dsp.submap("apps"), "Apps Submap")
 
 define_submap("apps", function()
-	submap_bind("B", exec(vicinae_app("helium")), "Default Browser - Helium")
+	submap_bind("B", exec(vicinae_app("ardia")), "Default Browser - Ardia")
 	submap_bind("F", exec(vicinae_app("firefox")), "Firefox")
 	submap_bind("T", exec(vicinae_app("org.telegram")), "Telegram")
 	submap_bind("D", exec(vicinae_app("vesktop")), "Discord")
