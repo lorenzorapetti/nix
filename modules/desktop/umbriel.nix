@@ -723,7 +723,6 @@
             D = "vesktop";
             S = "slack";
             G = "com.mitchellh.ghostty";
-            H = "herdr-app";
           }
           # Mod+1..9 switch to workspace N, shared by all monitors and created
           # on first use, and Mod+Shift+1..9 move the focused window there.

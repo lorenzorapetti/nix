@@ -100,8 +100,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "maximised-apps",
 	match = {
-		-- herdr-app: the desktop entry's StartupWMClass.
-		class = "^(helium|herdr-app)$",
+		class = "^helium$",
 	},
 	scrolling_width = 1,
 })

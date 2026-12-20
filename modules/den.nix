@@ -69,7 +69,6 @@
             "https://cache.home.lorenzolab.com/main"
             "https://syzygy.cachix.org"
             "https://cache.numtide.com"
-            "https://herdr-nix.cachix.org"
             "https://noctalia.cachix.org"
             "https://rex-rune.cachix.org"
           ];
@@ -80,7 +79,6 @@
             "main:DZUPR5GT1nirSvjEDm28gYrN4Z87FtZljlfokWQsgYo="
             "syzygy.cachix.org-1:Qeub+ffjjtefJPLKq81fQznQ6eTVzXQ0U/plMiEPp4Q="
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-            "herdr-nix.cachix.org-1:UpdsQYx39PK0PToKQaa2EFq19Lsjs1M9Ho+X7VNt9gs="
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
             "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
           ];

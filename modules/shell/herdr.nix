@@ -1,4 +1,5 @@
-{inputs, ...}: {
+# The herdr TUI, prebuilt by llm-agents, with its config and popup scripts.
+{
   perSystem = {
     pkgs,
     self',
@@ -276,35 +277,16 @@
   den.aspects.shell = {
     homeManager = {
       config,
-      herdrPlugins,
+      inputs',
       self',
       ...
     }: {
-      imports = [inputs.herdr-nix.homeModules.default];
-
       home.packages = [
+        inputs'.llm-agents.packages.herdr
         self'.packages.herdr-worktree-current
         self'.packages.herdr-linear
         self'.packages.herdr-worktree-remove
       ];
-
-      programs.herdr = {
-        enable = true;
-        plugins = with herdrPlugins; [
-          herdr-bar
-          herdr-auto-title
-          herdr-last-workspace
-          herdr-worktree-from-linear
-        ];
-        pluginSettings = {
-          herdr-bar = {
-            auto_titles = false;
-          };
-          "tdi.worktree-from-linear" = {
-            placement = "popup";
-          };
-        };
-      };
 
       xdg.configFile."herdr/config.toml".source =
         config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/herdr/config.toml";

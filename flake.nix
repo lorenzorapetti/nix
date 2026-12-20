@@ -129,14 +129,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    herdr-nix = {
-      url = "github:lorenzorapetti/herdr-nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
-    };
-
     # Prebuilt Rex release binary, with its home-manager module.
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";

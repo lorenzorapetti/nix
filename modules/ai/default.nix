@@ -121,7 +121,7 @@
           # Token-saving proxy for Bash tool output; both claudes' settings.json
           # register its PreToolUse hook (`rtk hook claude`).
           inputs'.llm-agents.packages.rtk
-          # Reviews an agent's diff like a pull request; herdr-app opens it with ctrl-b r.
+          # Reviews an agent's diff like a pull request; Rex opens it with ctrl-b g r.
           pkgs.tuicr
           (pkgs.writeShellScriptBin "claude-personal" ''
             CLAUDE_CONFIG_DIR=${personal.configDir} exec claude --mcp-config ${personalMcpConfig} "$@"
