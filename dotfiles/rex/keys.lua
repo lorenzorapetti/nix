@@ -1,10 +1,10 @@
 -- Rex keybinds. Custom actions bound here are defined in actions.lua,
 -- which init.lua loads first. `rex keymap` shows what's bound.
 
--- ctrl+b is the prefix.
+-- ctrl+b is the prefix. k switches session (below), so up is the arrow or
+-- alt+k.
 rex.bind("ctrl+b>h", "pane.focus.left")
 rex.bind("ctrl+b>j", "pane.focus.down")
-rex.bind("ctrl+b>k", "pane.focus.up")
 rex.bind("ctrl+b>l", "pane.focus.right")
 rex.bind("ctrl+b>left", "pane.focus.left")
 rex.bind("ctrl+b>down", "pane.focus.down")
@@ -53,6 +53,7 @@ rex.bind("ctrl+b>a", "client.activity")
 -- hosts, as with ctrl+o and ctrl+i in Vim.
 rex.bind("ctrl+b>o", "client.history.back")
 rex.bind("ctrl+b>i", "client.history.forward")
+rex.bind("ctrl+b>k", "session.switch")
 rex.bind("ctrl+b>tab", "session.next")
 rex.bind("ctrl+b>shift+tab", "session.previous")
 
@@ -73,9 +74,9 @@ rex.bind("ctrl+b>g>d", "gh_dash_popup")
 -- Custom actions from actions.lua.
 rex.bind("ctrl+b>space", "open_project")
 rex.bind("ctrl+b>u", "open_from_pane")
+rex.bind("ctrl+b>w", "create_worktree")
 
 -- Resize mode: hjkl or the arrows resize the focused pane, r cycles
-rex.bind("ctrl+b>w", "create_worktree")
 -- it through a third, half and two thirds of its split, and b
 -- balances every split so panes share the space evenly and leaves the
 -- mode. Exclusive, so stray keys don't reach the terminal; escape or
