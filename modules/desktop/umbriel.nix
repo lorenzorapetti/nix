@@ -675,6 +675,16 @@
               allow_when_locked = true;
               repeat = true;
             };
+            "Shift+XF86AudioRaiseVolume" = {
+              action = "spawn noctalia msg volume-up 1%";
+              allow_when_locked = true;
+              repeat = true;
+            };
+            "Shift+XF86AudioLowerVolume" = {
+              action = "spawn noctalia msg volume-down 1%";
+              allow_when_locked = true;
+              repeat = true;
+            };
             "XF86AudioMute" = {
               action = "spawn noctalia msg volume-mute";
               allow_when_locked = true;
