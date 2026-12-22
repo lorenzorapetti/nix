@@ -74,6 +74,7 @@ rex.bind("ctrl+b>space", "open_project")
 rex.bind("ctrl+b>u", "open_from_pane")
 
 -- Resize mode: hjkl or the arrows resize the focused pane, r cycles
+rex.bind("ctrl+b>w", "create_worktree")
 -- it through a third, half and two thirds of its split, and b
 -- balances every split so panes share the space evenly and leaves the
 -- mode. Exclusive, so stray keys don't reach the terminal; escape or

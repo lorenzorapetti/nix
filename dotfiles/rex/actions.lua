@@ -11,6 +11,18 @@ local function hostname()
   return name
 end
 
+-- The focused terminal's directory, or nil when no terminal has focus
+-- or its shell hasn't reported one.
+local function focused_cwd(ctx)
+  if ctx.block_id == nil then return nil end
+  local r = rex.block.call("com.superlogical.terminal", "pwd", {})
+  if r == nil or r.pwd == nil then return nil end
+  -- OSC 7 reports file://host/path, percent-encoded.
+  local cwd = r.pwd:gsub("^file://[^/]*", "")
+  cwd = cwd:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+  return cwd
+end
+
 -- A program in a floating pane over the window, in the focused
 -- terminal's directory, like herdr's popups. The pane, and its
 -- layer, close when the program quits.
@@ -20,15 +32,7 @@ local function popup(name, title, command)
     title = title,
     description = "Open " .. command[1] .. " in a floating pane, in the focused terminal's directory.",
     run = function(ctx, args)
-      local cwd
-      if ctx.block_id ~= nil then
-        local r = rex.block.call("com.superlogical.terminal", "pwd", {})
-        if r ~= nil and r.pwd ~= nil then
-          -- OSC 7 reports file://host/path, percent-encoded.
-          cwd = r.pwd:gsub("^file://[^/]*", "")
-          cwd = cwd:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
-        end
-      end
+      local cwd = focused_cwd(ctx)
       local layer, err = rex.session.new_layer{
         bounds = { 0.05, 0.05, 0.9, 0.9 },
         focus = true,
@@ -118,6 +122,109 @@ rex.action{
       session_id = s.session_id
     end
     rex.client.queue("session.select", { session_id = session_id })
+  end,
+}
+
+-- Open a worktree of the focused terminal's repository in a new tab:
+-- pick a branch, or type a name for a new one. worktrunk (wt) makes
+-- the worktree, or finds the one the branch already has, at the place
+-- its worktree-path setting gives (~/.worktrees/<repo>/<branch>,
+-- set in modules/development/default.nix), and runs its hooks. Project
+-- hooks it hasn't approved yet can't be asked about without a
+-- terminal, so this asks instead: approve and run them, or skip them.
+-- The tab is left unnamed, so it follows its pane's title and Claude
+-- may name it after its task.
+rex.action{
+  name = "create_worktree",
+  title = "Create Worktree",
+  description = "Pick a branch, or name a new one, and open its worktrunk worktree in a new tab.",
+  run = function(ctx, args)
+    local cwd = focused_cwd(ctx)
+    if cwd == nil then error("The focused pane has no directory to find a repository in.", 0) end
+    local top = rex.exec({ "git", "rev-parse", "--show-toplevel" }, { cwd = cwd, timeout = 10 })
+    if top == nil or not top.ok then error(cwd .. " is not in a git repository.", 0) end
+
+    -- Local branches first, then remote ones without a local branch of
+    -- the same name, which wt checks out as a new tracking branch.
+    local refs = rex.exec({
+      "git", "for-each-ref", "--sort=-committerdate",
+      "--format=%(refname:lstrip=2)%09%(refname:lstrip=3)%09%(refname)",
+      "refs/heads", "refs/remotes",
+    }, { cwd = cwd, timeout = 10 })
+    local items, branches = {}, {}
+    local remotes = {}
+    for line in (refs and refs.ok and refs.stdout or ""):gmatch("[^\n]+") do
+      local short, name, full = line:match("^(.-)\t(.-)\t(.*)$")
+      if full ~= nil and full:match("^refs/heads/") then
+        branches[short] = short
+        items[#items + 1] = { id = short, title = short }
+      elseif full ~= nil and name ~= "HEAD" and name ~= "" then
+        remotes[#remotes + 1] = { short = short, name = name }
+      end
+    end
+    for _, r in ipairs(remotes) do
+      if branches[r.name] == nil then
+        branches[r.name] = r.name
+        items[#items + 1] = { id = r.name, title = r.name, detail = r.short }
+      end
+      branches[r.short] = r.name
+    end
+
+    local picked = rex.ui.pick{
+      title = "Create Worktree",
+      placeholder = "Branch, or a name for a new one",
+      items = items,
+      allow_other = true,
+    }
+    if picked == nil then return end
+    local branch
+    if type(picked) == "table" then
+      branch = (picked.text or ""):match("^%s*(.-)%s*$")
+    else
+      branch = picked
+    end
+    if branch == "" then return end
+    local existing = branches[branch]
+
+    local function wt(extra)
+      local argv = { "wt", "-C", cwd, "switch", "--no-cd", "--format", "json" }
+      if existing == nil then argv[#argv + 1] = "--create" end
+      for _, a in ipairs(extra) do argv[#argv + 1] = a end
+      argv[#argv + 1] = existing or branch
+      local r, err = rex.exec(argv, { timeout = 600 })
+      if r == nil then error(err, 0) end
+      return r
+    end
+
+    local r = wt({})
+    if not r.ok and r.stderr:find("needs approval", 1, true) then
+      -- What wt would have asked, minus its closing hint, as the subtitle.
+      local commands = r.stderr:gsub("\27%[[%d;]*m", ""):gsub("\n[^\n]*Cannot prompt.*$", "")
+      local choice = rex.ui.pick{
+        title = "Run this project's worktrunk hooks?",
+        items = {
+          { id = "yes", title = "Approve and run hooks", subtitle = commands },
+          { id = "skip", title = "Skip hooks" },
+        },
+      }
+      if choice == nil then return end
+      r = wt({ choice == "yes" and "--yes" or "--no-hooks" })
+    end
+    -- JSON comes on stdout even when a later step failed, once the
+    -- worktree exists.
+    local ok, result = pcall(rex.json.decode, r.stdout)
+    if not ok or type(result) ~= "table" or result.path == nil then
+      local msg = r.stderr:gsub("\27%[[%d;]*m", ""):match("^%s*(.-)%s*$")
+      error(msg ~= "" and msg or ("wt exited " .. tostring(r.code)), 0)
+    end
+
+    local _, err = rex.session.new_window{
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        options = { cwd = result.path },
+      },
+    }
+    if err ~= nil then error(err, 0) end
   end,
 }
 
