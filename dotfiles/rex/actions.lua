@@ -348,7 +348,7 @@ rex.action{
 -- The floating layers of the window that holds the focused pane, in
 -- the order they were made (layer IDs are time-ordered UUIDs), so the
 -- order stays put as layers are raised. Also returns the focused
--- pane's layer.
+-- pane's layer, and the frontmost floating one.
 local function floating_layers(view, block_id)
   for _, window in ipairs(view.windows or {}) do
     local layers, focused = {}, nil
@@ -359,11 +359,13 @@ local function floating_layers(view, block_id)
       end
     end
     if focused ~= nil then
+      -- Layers run back to front, so the last one is frontmost.
+      local front = layers[#layers]
       table.sort(layers, function(a, b) return a.layer_id < b.layer_id end)
-      return layers, focused
+      return layers, focused, front
     end
   end
-  return {}, nil
+  return {}, nil, nil
 end
 
 -- Focus the next or previous floating layer, wrapping around, and
@@ -428,21 +430,27 @@ rex.action{
 }
 
 -- Minimize every floating layer of the window when any of them is
--- showing, or restore them all when they're all minimized.
+-- showing, or restore them all when they're all minimized and focus
+-- the frontmost. With none, open a new one, as prefix>f>n does.
 rex.action{
   name = "toggle_minimize_all_layers",
   title = "Toggle Minimized Floating Layers",
-  description = "Minimize every floating layer, or restore them all if they're all minimized.",
+  description = "Minimize every floating layer, restore them all if they're all minimized, or open one if there are none.",
   run = function(ctx, args)
     local view, err = rex.session.view{}
     if err ~= nil then error(err, 0) end
-    local layers = floating_layers(view, ctx.block_id)
+    local layers, _, front = floating_layers(view, ctx.block_id)
+    if #layers == 0 then
+      rex.client.queue("pane.new_floating")
+      return
+    end
     local state = "normal"
     for _, layer in ipairs(layers) do
       if layer.state ~= "minimized" then state = "minimized" end
     end
     for _, layer in ipairs(layers) do
-      local _, set_err = rex.session.set_layer_state{layer_id = layer.layer_id, state = state}
+      local focus = state == "normal" and layer.layer_id == front.layer_id
+      local _, set_err = rex.session.set_layer_state{layer_id = layer.layer_id, state = state, focus = focus}
       if set_err ~= nil then error(set_err, 0) end
     end
   end,
