@@ -81,6 +81,8 @@
       config = {
         programs.claude-code = {
           enable = true;
+          # llm-agents tracks Claude Code releases faster than nixpkgs.
+          package = inputs'.llm-agents.packages.claude-code;
           inherit (accounts.main) configDir;
           mcpServers = serversFor accounts.main;
           # Skills for both claudes: mirrored into the personal account below,
