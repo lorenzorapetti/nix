@@ -34,7 +34,8 @@ rex.bind("alt+right", "pane.focus.right")
 -- As in Vim: v puts the new pane beside, s below.
 rex.bind("ctrl+b>v", "pane.split.right")
 rex.bind("ctrl+b>s", "pane.split.down")
-rex.bind("ctrl+b>x", "pane.close_focused")
+-- Closes the tab with its last pane, and the session with its last tab.
+rex.bind("ctrl+b>x", "close_pane_or_session")
 
 rex.bind("ctrl+b>b", "client.sidebar.toggle")
 rex.bind("ctrl+b>t", "client.tab.new")

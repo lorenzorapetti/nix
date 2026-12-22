@@ -238,6 +238,33 @@ rex.action{
   end,
 }
 
+-- Close the focused pane. The last pane of a tab takes the tab with it,
+-- which the server does by itself, and the last pane of the last tab
+-- takes the session too. undoable lets client.undo_close bring any of
+-- them back for about a minute.
+rex.action{
+  name = "close_pane_or_session",
+  title = "Close Pane, Tab or Session",
+  description = "Close the focused pane, its tab if it's the only pane, or the session if it's the only tab too.",
+  run = function(ctx, args)
+    local view, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+    local panes = 0
+    for _, window in ipairs(view.windows or {}) do
+      for _, layer in ipairs(window.layers or {}) do
+        panes = panes + #(layer.blocks or {})
+      end
+    end
+    local _, close_err
+    if panes <= 1 then
+      _, close_err = rex.call("session.destroy", { session_id = ctx.session_id, undoable = true })
+    elseif ctx.block_id ~= nil then
+      _, close_err = rex.call("block.close", { session_id = ctx.session_id, block_id = ctx.block_id, undoable = true })
+    end
+    if close_err ~= nil then error(close_err, 0) end
+  end,
+}
+
 -- Give the focused pane the next of 1/3, 1/2 and 2/3 of the split
 -- that holds it, wrapping back to 1/3.
 rex.action{
