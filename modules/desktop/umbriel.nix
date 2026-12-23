@@ -73,6 +73,15 @@
         }
       ];
 
+      # Umbriel has no action for this, so it sets a runtime override, which
+      # lasts until the compositor exits.
+      toggleFocusFollowsMouse = pkgs.writeShellScript "umbriel-toggle-focus-follows-mouse" ''
+        case "$(umbriel config get input.focus.follows_mouse)" in
+          *off*) umbriel config set input.focus.follows_mouse '"sloppy"' ;;
+          *) umbriel config set input.focus.follows_mouse '"off"' ;;
+        esac
+      '';
+
       # Each Submap's keys act, then leave the Submap; Escape and Caps_Lock
       # leave it without acting.
       submaps = {
@@ -172,6 +181,11 @@
             label = "Layout";
             action = "submap reset";
             submap = "layout";
+          }
+          {
+            key = "F";
+            label = "Toggle Focus Follows Mouse";
+            action = "spawn ${toggleFocusFollowsMouse}";
           }
         ];
 
