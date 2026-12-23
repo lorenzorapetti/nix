@@ -49,6 +49,7 @@ end
 popup("lazygit_popup", "Lazygit Popup", { "lazygit" })
 popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
 popup("tuicr_popup", "tuicr Popup", { "tuicr" })
+popup("moira_popup", "moira Popup", { "moira", "dashboard" })
 
 -- Open a project: pick a session on this host or any other host
 -- Rex Rune is connected to, or one of this machine's zoxide folders.

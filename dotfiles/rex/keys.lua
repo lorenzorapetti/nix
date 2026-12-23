@@ -70,11 +70,12 @@ rex.bind("alt+]", "client.tab.next")
 rex.bind("ctrl+b>g>g", "lazygit_popup")
 rex.bind("ctrl+b>g>r", "tuicr_popup")
 rex.bind("ctrl+b>g>d", "gh_dash_popup")
+rex.bind("ctrl+b>g>w", "moira_popup")
 
--- Custom actions from actions.lua.
-rex.bind("ctrl+b>space", "open_project")
+-- Custom actions from actions.lua, and moira's.
+rex.bind("ctrl+b>space", "moira_pick")
 rex.bind("ctrl+b>u", "open_from_pane")
-rex.bind("ctrl+b>w", "create_worktree")
+rex.bind("ctrl+b>w", "moira_open")
 
 -- Resize mode: hjkl or the arrows resize the focused pane, r cycles
 -- it through a third, half and two thirds of its split, and b

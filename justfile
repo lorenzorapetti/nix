@@ -19,6 +19,9 @@ nyx:
 secrets:
   sops modules/secrets/secrets.yaml
 
+projects:
+  sops modules/secrets/projects.toml
+
 fmt:
   nix fmt .
 

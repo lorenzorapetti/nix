@@ -125,6 +125,14 @@
       };
     };
 
+    moira = {
+      url = "github:lorenzorapetti/moira";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     llm-agents.url = "github:numtide/llm-agents.nix";

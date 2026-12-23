@@ -1,5 +1,5 @@
 creation_rules:
-  - path_regex: ^modules/secrets/(secrets\.yaml|atticd\.env|secrets\.fish)$
+  - path_regex: ^modules/secrets/(secrets\.yaml|atticd\.env|secrets\.fish|projects\.toml)$
     key_groups:
       - pgp:
           # GPG key on the YubiKey, used to edit secrets.

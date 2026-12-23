@@ -110,6 +110,8 @@ don't need to be retyped. Host defaults to the current machine's hostname
   that host's config, useful for inspecting `config`/option values while debugging.
 - `just secrets` — `sops modules/secrets/secrets.yaml`, opens the sops-encrypted
   secrets file for editing.
+- `just projects` — `sops modules/secrets/projects.toml`, the same for moira's
+  projects.
 - `just nyx` — builds and switches `nyx` remotely over SSH. Same caution as
   `just switch`.
 - `just fmt` — `nix fmt .` (alejandra).
