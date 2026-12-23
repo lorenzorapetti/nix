@@ -1,0 +1,6 @@
+{
+  "description": "Drives the compact and review rounds",
+  "modules": [
+    "./register.js"
+  ]
+}

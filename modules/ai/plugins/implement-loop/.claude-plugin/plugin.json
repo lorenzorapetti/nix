@@ -1,0 +1,8 @@
+{
+  "name": "implement-loop",
+  "version": "0.1.0",
+  "description": "Implement a spec or tickets, then run two rounds (or three if asked or for a large change) of compact, code review and fix",
+  "author": {
+    "name": "Lorenzo Rapetti"
+  }
+}

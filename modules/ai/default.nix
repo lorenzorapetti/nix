@@ -65,6 +65,13 @@
 
       inherit (accounts) personal;
 
+      plugins = {
+        # /implement-loop:implement, with two rounds (or three if asked or for
+        # a large change) of compact and code review driven by the plugin's hooks
+        # module.
+        implement-loop = ./plugins/implement-loop;
+      };
+
       serversFor = account: lib.getAttrs account.mcp mcpServers;
 
       personalMcpConfig = pkgs.writeText "claude-personal-mcp.json" (builtins.toJSON {
@@ -100,7 +107,17 @@
             name = "${personal.configDir}/skills/${name}";
             value = {inherit source;};
           })
-          config.programs.claude-code.skills;
+          config.programs.claude-code.skills
+          # Plugins for both claudes: Claude Code loads a plugin directory found
+          # under skills/. Not through programs.claude-code.plugins, which
+          # rebuilds the directory out of symlinks: Claude Code refuses a
+          # manifest that resolves outside the plugin's own directory.
+          // lib.listToAttrs (lib.concatMap (account:
+            lib.mapAttrsToList (name: source: {
+              name = "${account.configDir}/skills/${name}";
+              value = {inherit source;};
+            })
+            plugins) (lib.attrValues accounts));
 
         # Claude Code writes settings atomically via a temp file next to the
         # symlink's first hop, so mkOutOfStoreSymlink (which hops through the
