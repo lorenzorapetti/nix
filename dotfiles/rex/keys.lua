@@ -108,3 +108,6 @@ rex.bind("ctrl+b>f>x", "pane.close_layer")
 
 -- Pressing the prefix twice sends a literal ctrl+b to the program.
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+
+-- A Rex Rune default; unbound so it reaches the program instead.
+rex.unbind("ctrl+k")
