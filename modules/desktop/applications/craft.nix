@@ -58,22 +58,6 @@
       ];
     };
 
-    vectorcraft = {
-      version = "0.26.0";
-      hashes = {
-        x86_64-linux = "sha256-kar6p41Xpb9p0kmYHmuyqzwOR5b+J4lFaUqyzfZJxVg=";
-        aarch64-linux = "sha256-mCk1Lx3sYX2Z4XnFW7IdZX97DOvq0sX4xarrDUwOcR4=";
-      };
-      description = "Open-source, clean-room reimplementation of Adobe Illustrator built in Rust";
-      # Upstream's .desktop also claims application/pdf; PdfCraft keeps that.
-      mimes = [
-        "image/svg+xml"
-        "image/svg+xml-compressed"
-        "application/illustrator" # PDF-compatible .ai
-        "image/x-eps"
-      ];
-    };
-
     wordcraft = {
       version = "0.21.0";
       hashes = {
