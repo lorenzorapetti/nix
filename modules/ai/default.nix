@@ -96,6 +96,8 @@
           # so other modules can add skill directories here too.
           skills = {
             nix-search = ./skills/nix-search;
+            # Only points to `ardia guide`, which prints the skill built into the CLI.
+            ardia = ./skills/ardia;
           };
         };
 
