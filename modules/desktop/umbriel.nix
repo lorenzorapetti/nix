@@ -503,6 +503,14 @@
                 anchor = "bottom_right";
               };
             }
+            # Slack's call window floats at its own size. It is titled
+            # "- <workspace> - Slack", or "Huddle…" as in Hyprland's huddle
+            # rule; the main window's title starts with the open view.
+            {
+              match.app_id = "^slack$";
+              match.title = ["^- .+ - Slack$" "^Huddle"];
+              default_floating = true;
+            }
             # The browsers' Picture-in-Picture popup floats, pinned, in the
             # bottom-right corner, like the Meet popup above. Firefox and Zen
             # title it "Picture-in-Picture", Helium and Ardia (Chromium)
