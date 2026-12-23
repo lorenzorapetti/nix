@@ -454,14 +454,16 @@
               default_maximize = true;
             }
             # Same as Hyprland's quick-terminal rule; Luciole, Noctalia's
-            # settings and 1Password float the same way. Anchored so Luciole's file picker
-            # (dev.noctalia.luciole-chooser) isn't matched.
+            # settings, 1Password and Ardia's peek window float the same way.
+            # Anchored so Luciole's file picker (dev.noctalia.luciole-chooser)
+            # isn't matched.
             {
               match.app_id = [
                 "^${lib.escapeRegex osConfig.defaultTerminal.quickTerminalAppId}$"
                 "^dev\\.noctalia\\.luciole$"
                 "^dev\\.noctalia\\.Noctalia$"
                 "^com\\.onepassword\\.OnePassword$"
+                "^ardia-little$"
               ];
               default_floating = true;
               default_floating_size = {
