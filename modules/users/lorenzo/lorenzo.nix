@@ -55,6 +55,17 @@ in {
       grafana_mcp_token.owner = "lorenzo";
     };
 
+    # devenv (den.aspects.shell) bundles a Nix 2.35 fork that doesn't build
+    # against the libgit2 2.0 nixComponents_git moved to. Drop once
+    # https://github.com/NixOS/nixpkgs/pull/607650 reaches nixos-unstable.
+    host-config.nixos.nixpkgs.overlays = [
+      (_final: prev: {
+        devenv = prev.devenv.override {
+          nixVersions = prev.nixVersions // {nixComponents_git = prev.nixVersions.nixComponents_2_35;};
+        };
+      })
+    ];
+
     homeManager = {
       home.file.".face.icon".source = ./.face.icon;
       home.file."profile.png".source = ./.face.icon;
