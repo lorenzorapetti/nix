@@ -148,6 +148,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # The 1.1 preview, for the desktops (den.aspects.rex); nyx stays on `rex`.
+    rex-preview = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # No `inputs.nixpkgs.follows`: builds come from rex-rune.cachix.org, and
     # overriding nixpkgs would turn them into local Zig builds.
     rex-rune.url = "github:shuv1337/rex-rune";

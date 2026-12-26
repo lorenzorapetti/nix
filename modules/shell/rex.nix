@@ -15,7 +15,7 @@
       pkgs,
       ...
     }: {
-      imports = [inputs.rex.homeModules.default];
+      imports = [inputs.rex-preview.homeModules.default];
 
       home.packages = [
         inputs'.rex-rune.packages.rex-rune

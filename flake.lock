@@ -847,6 +847,23 @@
         "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
       }
     },
+    "rex-preview": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798065474,
+        "narHash": "sha256-mJdTPiEArASip9q7YkH3/cNtzQUdn/zAWI/bGW0VjRg=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.4.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
     "rex-rune": {
       "inputs": {
         "nixpkgs": "nixpkgs_9",
@@ -894,6 +911,7 @@
         "noctalia-plugins": "noctalia-plugins",
         "nvim-nix": "nvim-nix",
         "rex": "rex",
+        "rex-preview": "rex-preview",
         "rex-rune": "rex-rune",
         "rust-overlay": "rust-overlay_3",
         "sops-nix": "sops-nix",
