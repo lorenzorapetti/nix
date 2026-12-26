@@ -51,45 +51,76 @@ popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
 popup("tuicr_popup", "tuicr Popup", { "tuicr" })
 popup("moira_popup", "moira Popup", { "moira", "dashboard" })
 
--- Rex's file browser beside the focused pane, in the focused terminal's
--- directory, or the home directory when it has none. When the tab already
--- has a file browser, close that instead.
-rex.action{
-  name = "toggle_file_browser",
-  title = "Toggle File Browser",
-  description = "Open the file browser in a split on the right, in the focused terminal's directory, or close the tab's file browser.",
-  run = function(ctx, args)
-    local view, view_err = rex.session.view{}
-    if view_err ~= nil then error(view_err, 0) end
-    for _, window in ipairs(view.windows or {}) do
-      local here, browser = false, nil
-      for _, layer in ipairs(window.layers or {}) do
-        for _, block in ipairs(layer.blocks or {}) do
-          if block.block_id == ctx.block_id then here = true end
-          if block.flavor == "com.superlogical.fs.browser" then browser = browser or block.block_id end
+-- Rex's file browser, in the focused terminal's directory, or the home
+-- directory when it has none. When a file browser has focus, or the tab
+-- already has one opened the same way (split or popup), close that instead.
+local function toggle_file_browser(name, title, description, floating, open)
+  rex.action{
+    name = name,
+    title = title,
+    description = description,
+    run = function(ctx, args)
+      local view, view_err = rex.session.view{}
+      if view_err ~= nil then error(view_err, 0) end
+      for _, window in ipairs(view.windows or {}) do
+        local here, browser = false, nil
+        for _, layer in ipairs(window.layers or {}) do
+          for _, block in ipairs(layer.blocks or {}) do
+            local focused = block.block_id == ctx.block_id
+            if focused then here = true end
+            if block.flavor == "com.superlogical.fs.browser" then
+              if focused then
+                browser = block.block_id
+              elseif (layer.kind ~= "tiled") == floating then
+                browser = browser or block.block_id
+              end
+            end
+          end
+        end
+        if here and browser ~= nil then
+          local _, close_err = rex.call("block.close", { session_id = ctx.session_id, block_id = browser })
+          if close_err ~= nil then error(close_err, 0) end
+          return
         end
       end
-      if here and browser ~= nil then
-        local _, close_err = rex.call("block.close", { session_id = ctx.session_id, block_id = browser })
-        if close_err ~= nil then error(close_err, 0) end
-        return
-      end
-    end
 
-    local split, err = rex.session.new_split{
+      local opened, err = open(rex.layout.block{
+        flavor = "com.superlogical.fs.browser",
+        options = { working_dir = focused_cwd(ctx) },
+      })
+      if err ~= nil then error(err, 0) end
+      return opened
+    end,
+  }
+end
+toggle_file_browser(
+  "toggle_file_browser",
+  "Toggle File Browser",
+  "Open the file browser in a split on the right, or close the one in this tab.",
+  false,
+  function(layout)
+    return rex.session.new_split{
       direction = "horizontal",
       side = "after",
       ratio = 0.7, -- the existing pane's share
       focus = true,
-      layout = rex.layout.block{
-        flavor = "com.superlogical.fs.browser",
-        options = { working_dir = focused_cwd(ctx) },
-      },
+      layout = layout,
     }
-    if err ~= nil then error(err, 0) end
-    return split
-  end,
-}
+  end
+)
+toggle_file_browser(
+  "file_browser_popup",
+  "File Browser Popup",
+  "Open the file browser in a floating pane, or close the one in this tab.",
+  true,
+  function(layout)
+    return rex.session.new_layer{
+      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      focus = true,
+      layout = layout,
+    }
+  end
+)
 
 -- Open a project: pick a session on this host or any other host
 -- Rex Rune is connected to, or one of this machine's zoxide folders.
