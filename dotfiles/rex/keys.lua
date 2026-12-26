@@ -1,10 +1,10 @@
 -- Rex keybinds. Custom actions bound here are defined in actions.lua,
 -- which init.lua loads first. `rex keymap` shows what's bound.
 
--- ctrl+b is the prefix. k switches session (below), so up is the arrow or
--- alt+k.
+-- ctrl+b is the prefix.
 rex.bind("ctrl+b>h", "pane.focus.left")
 rex.bind("ctrl+b>j", "pane.focus.down")
+rex.bind("ctrl+b>k", "pane.focus.up")
 rex.bind("ctrl+b>l", "pane.focus.right")
 rex.bind("ctrl+b>left", "pane.focus.left")
 rex.bind("ctrl+b>down", "pane.focus.down")
@@ -38,6 +38,7 @@ rex.bind("ctrl+b>s", "pane.split.down")
 rex.bind("ctrl+b>x", "close_pane_or_session")
 
 rex.bind("ctrl+b>b", "client.sidebar.toggle")
+rex.bind("ctrl+b>e", "toggle_file_browser")
 rex.bind("ctrl+b>t", "client.tab.new")
 rex.bind("ctrl+b>n", "session.new")
 rex.bind("ctrl+b>p", "client.palette.toggle")
@@ -53,7 +54,7 @@ rex.bind("ctrl+b>a", "client.activity")
 -- hosts, as with ctrl+o and ctrl+i in Vim.
 rex.bind("ctrl+b>o", "client.history.back")
 rex.bind("ctrl+b>i", "client.history.forward")
-rex.bind("ctrl+b>k", "session.switch")
+rex.bind("ctrl+b>enter", "session.switch")
 rex.bind("ctrl+b>tab", "session.next")
 rex.bind("ctrl+b>shift+tab", "session.previous")
 
