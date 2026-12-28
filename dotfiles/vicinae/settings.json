@@ -10,6 +10,9 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
+   "global_shortcuts": {
+      "toggle": ""
+   },
    "launcher_window": {
       "rounding": 12,
       "opacity": 1,
@@ -29,6 +32,30 @@
          "preferences": {
             "homeManagerOptionsUrl": "https://home-manager-options.extranix.com/data/options-master.json",
             "searchUrl": "https://search.nixos.org/backend/latest-48-nixos-unstable/_search"
+         }
+      },
+      "applications": {
+         "preferences": {
+            "defaultAction": "focus",
+            "launchPrefix": "runapp",
+            "paths": []
+         },
+         "entrypoints": {
+            "btop": {
+               "enabled": false
+            },
+            "gvim": {
+               "enabled": false
+            },
+            "hyprmoncfg": {
+               "enabled": false
+            },
+            "imv": {
+               "enabled": false
+            },
+            "uuctl": {
+               "enabled": false
+            }
          }
       }
    }

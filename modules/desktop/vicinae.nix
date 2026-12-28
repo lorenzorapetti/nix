@@ -15,7 +15,8 @@
       imports = [inputs.vicinae.homeManagerModules.default];
 
       # Gives each app Vicinae launches its own systemd unit instead of running
-      # it inside vicinae.service. Used through Vicinae's launchPrefix setting.
+      # it inside vicinae.service. Used through launchPrefix in
+      # dotfiles/vicinae/settings.json.
       home.packages = [pkgs.runapp];
 
       programs.vicinae = {
@@ -37,7 +38,8 @@
         ];
       };
 
-      home.file.".vicinae/settings.json".source =
+      # Vicinae saves GUI changes through the symlink, into the repo.
+      xdg.configFile."vicinae/settings.json".source =
         config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/vicinae/settings.json";
     };
   };
