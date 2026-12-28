@@ -267,6 +267,8 @@
         {
           "submap[${name}],Escape" = "submap reset";
           "submap[${name}],Caps_Lock" = "submap reset";
+        }
+        // lib.optionalAttrs (name == "screenshot") {
           # Stays in the Submap, so its Popup can be captured.
           "submap[${name}],Print" = "spawn noctalia msg screenshot-region";
         }
