@@ -25,6 +25,10 @@ in {
         foliate
 
         streamcontroller
+
+        # nixpkgs names it proton-vpn but its Python metadata says
+        # proton-vpn-gtk-app, which fails the metadata check.
+        (proton-vpn.overrideAttrs {dontCheckPythonMetadata = true;})
       ];
 
       programs.obs-studio.enable = true;
@@ -38,6 +42,18 @@ in {
           }
         ];
         allowedUDPPortRanges = allowedTCPPortRanges;
+
+        # Proton VPN's forwarded port changes between connections, so allow the
+        # high ports on its interface for incoming BitTorrent peers
+        interfaces.proton0 = rec {
+          allowedTCPPortRanges = [
+            {
+              from = 32768;
+              to = 65535;
+            }
+          ];
+          allowedUDPPortRanges = allowedTCPPortRanges;
+        };
       };
     };
 
