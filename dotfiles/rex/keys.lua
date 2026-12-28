@@ -71,7 +71,7 @@ rex.bind("alt+]", "client.tab.next")
 rex.bind("ctrl+b>g>g", "lazygit_popup")
 rex.bind("ctrl+b>g>r", "tuicr_popup")
 rex.bind("ctrl+b>g>d", "gh_dash_popup")
-rex.bind("ctrl+b>g>w", "moira_popup")
+rex.bind("ctrl+b>g>w", "moira_dashboard", { place = "popup" })
 rex.bind("ctrl+b>g>f", "file_browser_popup")
 
 -- Custom actions from actions.lua, and moira's.

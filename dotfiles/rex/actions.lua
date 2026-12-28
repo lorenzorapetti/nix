@@ -49,7 +49,6 @@ end
 popup("lazygit_popup", "Lazygit Popup", { "lazygit" })
 popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
 popup("tuicr_popup", "tuicr Popup", { "tuicr" })
-popup("moira_popup", "moira Popup", { "moira", "dashboard" })
 
 -- Rex's file browser, in the focused terminal's directory, or the home
 -- directory when it has none. When a file browser has focus, or the tab
