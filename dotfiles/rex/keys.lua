@@ -56,6 +56,8 @@ rex.bind("ctrl+b>a", "client.activity")
 -- hosts, as with ctrl+o and ctrl+i in Vim.
 rex.bind("ctrl+b>o", "client.history.back")
 rex.bind("ctrl+b>i", "client.history.forward")
+-- Back and forth between the last two tabs, in any session.
+rex.bind("alt+`", "last_tab")
 rex.bind("ctrl+b>enter", "session.switch")
 rex.bind("ctrl+b>tab", "session.next")
 rex.bind("ctrl+b>shift+tab", "session.previous")

@@ -564,6 +564,40 @@ rex.action{
   end,
 }
 
+-- Go back and forth between the two most recently focused tabs, in any
+-- session, like alt+tab. The client's own client.focus_history.reverse
+-- keeps stepping further back on each press; without a cursor the
+-- server starts from the current focus, so a second press returns here.
+rex.action{
+  name = "last_tab",
+  title = "Last Tab",
+  description = "Switch between the two most recently focused tabs, in any session.",
+  run = function(ctx, args)
+    if ctx.block_id == nil then error("No pane has focus.", 0) end
+    local view, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+    local here
+    for _, window in ipairs(view.windows or {}) do
+      for _, layer in ipairs(window.layers or {}) do
+        for _, block in ipairs(layer.blocks or {}) do
+          if block.block_id == ctx.block_id then here = window.window_id end
+        end
+      end
+    end
+    if here == nil then error("The focused pane isn't in a tab.", 0) end
+
+    -- Put this tab in the history, in case the client showed it without
+    -- focusing it, so the next press can come back.
+    local _, focus_err = rex.session.focus_block{ block_id = ctx.block_id }
+    if focus_err ~= nil then error(focus_err, 0) end
+
+    local last, last_err = rex.call("server.focus_history.reverse", { not_window_id = here })
+    if last_err ~= nil then error(last_err, 0) end
+    if not last.reversed then return end
+    rex.client.queue("session.select", { session_id = last.session_id, window_id = last.window_id })
+  end,
+}
+
 -- URLs and paths in the focused terminal's recent output, in a picker. A
 -- URL opens through Rex Rune, in the browser of the machine it runs on. A
 -- path opens with xdg-open on the server, which is this machine for a local
