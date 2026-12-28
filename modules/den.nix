@@ -66,7 +66,7 @@
             "https://vicinae.cachix.org"
             "https://cache.lantian.pub/lantian"
             "https://nix-community.cachix.org"
-            "https://cache.home.lorenzolab.com/main"
+            "https://cache.home.lorenzolab.com/main?priority=10"
             "https://syzygy.cachix.org"
             "https://cache.numtide.com"
             "https://noctalia.cachix.org"
