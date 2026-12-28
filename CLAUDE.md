@@ -12,7 +12,6 @@ Hosts (each under `modules/hosts/<name>/`):
 - `hades` — Framework laptop (Intel Core Ultra Series 3), Umbriel desktop.
 - `zagreus` — Beelink SER8 (AMD), Umbriel desktop.
 - `nyx` — homelab server: Traefik, Technitium DNS, Attic cache.
-- `nixvm` — test VM, Hyprland desktop.
 
 Read these before making structural decisions — don't guess at conventions:
 
@@ -50,8 +49,7 @@ except ones prefixed with `_`. This means:
   or split without changing behavior.
 - Files prefixed `_` are skipped by `import-tree` — use that prefix for plain files
   that are `imports`-ed manually from elsewhere rather than auto-loaded, e.g.
-  `modules/hosts/nixvm/_hardware-configuration.nix` or the shared AppImage wrapper
-  `modules/_lib/appimage.nix`.
+  the shared AppImage wrapper `modules/_lib/appimage.nix`.
 
 ### Dendritic rules to follow
 

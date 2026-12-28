@@ -66,7 +66,7 @@ in {
         echo "Building $(git rev-parse HEAD) with updated flake.lock"
 
         hosts=$(nix eval --json ".#nixosConfigurations" \
-          --apply 'c: builtins.filter (h: h != "nixvm") (builtins.attrNames c)' | jq -r '.[]')
+          --apply builtins.attrNames | jq -r '.[]')
 
         failed=0
         for h in $hosts; do
