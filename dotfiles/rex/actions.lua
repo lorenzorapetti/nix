@@ -50,10 +50,9 @@ popup("lazygit_popup", "Lazygit Popup", { "lazygit" })
 popup("gh_dash_popup", "gh dash Popup", { "gh", "dash" })
 popup("tuicr_popup", "tuicr Popup", { "tuicr" })
 
--- Rex's file browser, in the focused terminal's directory, or the home
--- directory when it has none. When a file browser has focus, or the tab
--- already has one opened the same way (split or popup), close that instead.
-local function toggle_file_browser(name, title, description, floating, open)
+-- Open a block of the given flavor. When one has focus, or the tab already
+-- has one opened the same way (split or popup), close that instead.
+local function toggle_block(name, title, description, flavor, options, floating, open)
   rex.action{
     name = name,
     title = title,
@@ -62,40 +61,43 @@ local function toggle_file_browser(name, title, description, floating, open)
       local view, view_err = rex.session.view{}
       if view_err ~= nil then error(view_err, 0) end
       for _, window in ipairs(view.windows or {}) do
-        local here, browser = false, nil
+        local here, existing = false, nil
         for _, layer in ipairs(window.layers or {}) do
           for _, block in ipairs(layer.blocks or {}) do
             local focused = block.block_id == ctx.block_id
             if focused then here = true end
-            if block.flavor == "com.superlogical.fs.browser" then
+            if block.flavor == flavor then
               if focused then
-                browser = block.block_id
+                existing = block.block_id
               elseif (layer.kind ~= "tiled") == floating then
-                browser = browser or block.block_id
+                existing = existing or block.block_id
               end
             end
           end
         end
-        if here and browser ~= nil then
-          local _, close_err = rex.call("block.close", { session_id = ctx.session_id, block_id = browser })
+        if here and existing ~= nil then
+          local _, close_err = rex.call("block.close", { session_id = ctx.session_id, block_id = existing })
           if close_err ~= nil then error(close_err, 0) end
           return
         end
       end
 
-      local opened, err = open(rex.layout.block{
-        flavor = "com.superlogical.fs.browser",
-        options = { working_dir = focused_cwd(ctx) },
-      })
+      local opened, err = open(rex.layout.block{ flavor = flavor, options = options(ctx) })
       if err ~= nil then error(err, 0) end
       return opened
     end,
   }
 end
-toggle_file_browser(
+
+-- Rex's file browser, in the focused terminal's directory, or the home
+-- directory when it has none.
+local function browser_options(ctx) return { working_dir = focused_cwd(ctx) } end
+toggle_block(
   "toggle_file_browser",
   "Toggle File Browser",
   "Open the file browser in a split on the right, or close the one in this tab.",
+  "com.superlogical.fs.browser",
+  browser_options,
   false,
   function(layout)
     return rex.session.new_split{
@@ -107,14 +109,34 @@ toggle_file_browser(
     }
   end
 )
-toggle_file_browser(
+toggle_block(
   "file_browser_popup",
   "File Browser Popup",
   "Open the file browser in a floating pane, or close the one in this tab.",
+  "com.superlogical.fs.browser",
+  browser_options,
   true,
   function(layout)
     return rex.session.new_layer{
       bounds = { 0.05, 0.05, 0.9, 0.9 },
+      focus = true,
+      layout = layout,
+    }
+  end
+)
+
+-- The keybind cheatsheet from cheatsheet.lua. It asks the client that
+-- opened it for the titles of the client's own actions.
+toggle_block(
+  "keybinds_popup",
+  "Keybind Cheatsheet",
+  "List every keybind in a floating pane, or close the one in this tab.",
+  "dev.lorenzo.cheatsheet.keybinds",
+  function(ctx) return { client_id = ctx.client_id } end,
+  true,
+  function(layout)
+    return rex.session.new_layer{
+      bounds = { 0.2, 0.1, 0.6, 0.8 },
       focus = true,
       layout = layout,
     }

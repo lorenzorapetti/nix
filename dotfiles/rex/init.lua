@@ -4,3 +4,6 @@ require("actions")
 require("moira").setup{}
 require("keys")
 require("settings")
+
+-- The keybind cheatsheet block, which keybinds_popup opens.
+rex.plugin{ name = "cheatsheet", module = "cheatsheet" }
