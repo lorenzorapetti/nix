@@ -297,7 +297,13 @@
           allowTailnetMembers = true;
         };
       };
-      systemd.user.services.rex.Install.WantedBy = lib.mkForce [];
+      systemd.user.services.rex = {
+        Install.WantedBy = lib.mkForce [];
+        # Everything run in Rex shares this cgroup. Past the limit the kernel
+        # slows it down and reclaims its own memory, so a runaway command
+        # doesn't push the rest of the desktop into swap.
+        Service.MemoryHigh = "16G";
+      };
 
       # Same unit `rex server install` writes (rex embeds it as units/rex.socket).
       systemd.user.sockets.rex = {
