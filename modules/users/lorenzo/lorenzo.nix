@@ -51,6 +51,14 @@ in {
         key = "";
       };
 
+      # Atuin's sync encryption key, read by den.aspects.shell.
+      atuin-key = {
+        sopsFile = ../../secrets/atuin.key;
+        owner = "lorenzo";
+        format = "binary";
+        key = "";
+      };
+
       # Grafana service account token for the grafana MCP server, read by den.aspects.ai.
       grafana_mcp_token.owner = "lorenzo";
     };
