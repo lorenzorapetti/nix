@@ -15,6 +15,24 @@
     nixos = {
       imports = [inputs.umbriel.nixosModules.default];
       programs.umbriel.enable = true;
+
+      # Keep the compositor's memory in RAM when something else fills it, so
+      # the screen doesn't freeze while its pages are read back from swap. A
+      # cgroup is only protected as far as its parents are, hence the same
+      # value on every level from user.slice down.
+      systemd = let
+        MemoryLow = "1G";
+      in {
+        slices.user.sliceConfig = {inherit MemoryLow;};
+        # Drop-in for every user-<uid>.slice.
+        slices."user-" = {
+          overrideStrategy = "asDropin";
+          sliceConfig = {inherit MemoryLow;};
+        };
+        services."user@".serviceConfig = {inherit MemoryLow;};
+        user.slices.session.sliceConfig = {inherit MemoryLow;};
+        user.services.umbriel.serviceConfig = {inherit MemoryLow;};
+      };
     };
 
     homeManager = {
