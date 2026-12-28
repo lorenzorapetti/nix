@@ -16,7 +16,6 @@
 
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
-        runapp
         hyprmoncfg
       ];
 
@@ -33,16 +32,6 @@
       ...
     }: {
       home.sessionVariables = {
-        QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
-        ELECTRON_OZONE_PLATFORM_HINT = "auto";
-
-        # Toolkit backends per https://wiki.hypr.land/configuring/core/environment-variables/#gui-toolkits-backend
-        GDK_BACKEND = "wayland,x11,*";
-        QT_QPA_PLATFORM = "wayland;xcb";
-        CLUTTER_BACKEND = "wayland";
-        # SDL_VIDEODRIVER=wayland is intentionally unset: games bundling older
-        # SDL2 versions break with it, and modern SDL picks Wayland on its own.
-
         UWSM_MANAGED = "1";
 
         # Hyprland 0.57 gains realtime scheduling via rtkit, which imposes a

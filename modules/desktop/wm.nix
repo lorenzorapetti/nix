@@ -25,5 +25,19 @@
         grim
       ];
     };
+
+    homeManager = {
+      home.sessionVariables = {
+        QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+        ELECTRON_OZONE_PLATFORM_HINT = "auto";
+
+        # Toolkit backends per https://wiki.hypr.land/configuring/core/environment-variables/#gui-toolkits-backend
+        GDK_BACKEND = "wayland,x11,*";
+        QT_QPA_PLATFORM = "wayland;xcb";
+        CLUTTER_BACKEND = "wayland";
+        # SDL_VIDEODRIVER=wayland is intentionally unset: games bundling older
+        # SDL2 versions break with it, and modern SDL picks Wayland on its own.
+      };
+    };
   };
 }

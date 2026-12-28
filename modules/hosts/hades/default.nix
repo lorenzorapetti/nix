@@ -9,7 +9,6 @@
     includes = with den.aspects; [
       lorenzo.host-config
       workstation
-      desktop.umbriel
     ];
 
     nixos = {

@@ -1,5 +1,5 @@
 {den, ...}: {
-  # What every desktop host shares: the full Hyprland desktop plus
+  # What every desktop host shares: the full Umbriel desktop plus
   # development and work tools. Host files include this and keep only what
   # differs about their hardware.
   den.aspects.workstation = {
@@ -11,7 +11,7 @@
       theming.catppuccin
       desktop
       desktop.bluetooth
-      desktop.hyprland
+      desktop.umbriel
       desktop.gaming
       desktop.messaging
       desktop.work

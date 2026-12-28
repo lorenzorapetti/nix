@@ -9,8 +9,8 @@ single flake using the **dendritic pattern**, implemented with the **den framewo
 
 Hosts (each under `modules/hosts/<name>/`):
 
-- `hades` — Framework laptop (Intel Core Ultra Series 3), Hyprland desktop.
-- `zagreus` — Beelink SER8 (AMD), Hyprland desktop.
+- `hades` — Framework laptop (Intel Core Ultra Series 3), Umbriel desktop.
+- `zagreus` — Beelink SER8 (AMD), Umbriel desktop.
 - `nyx` — homelab server: Traefik, Technitium DNS, Attic cache.
 - `nixvm` — test VM, Hyprland desktop.
 

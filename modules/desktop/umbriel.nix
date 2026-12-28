@@ -3,13 +3,17 @@
   inputs,
   ...
 }: {
-  # Umbriel, Noctalia's wlroots compositor, available as a session next to
-  # Hyprland. The flake's modules replace the nixpkgs one and default the
-  # package to the flake build (cached on noctalia.cachix.org).
+  # Umbriel, Noctalia's wlroots compositor. The flake's modules replace the
+  # nixpkgs one and default the package to the flake build (cached on
+  # noctalia.cachix.org).
   den.aspects.desktop.umbriel = {
     includes = with den.aspects; [
-      desktop.vicinae
+      desktop
+      desktop.wm
+      desktop.base-applications
+      desktop.wm-applications
       desktop.wm-which-key
+      desktop.noctalia
     ];
 
     nixos = {
