@@ -97,7 +97,8 @@ in {
         for h in $hosts; do
           results+=("../result-$h")
         done
-        attic push --jobs 2 local:main "''${results[@]}"
+        # Without the filter flag, paths signed by cache.nixos.org are skipped.
+        attic push --jobs 2 --ignore-upstream-cache-filter local:main "''${results[@]}"
       '';
     };
 
