@@ -143,6 +143,24 @@ toggle_block(
   end
 )
 
+-- What's running in Rex on every host, from processes.lua. It switches the
+-- app that opened it to the pane you choose.
+toggle_block(
+  "processes_popup",
+  "Processes",
+  "List what's running in Rex on every host and switch to one, or close the list in this tab.",
+  "dev.lorenzo.processes.list",
+  function(ctx) return { client_id = ctx.client_id } end,
+  true,
+  function(layout)
+    return rex.session.new_layer{
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      focus = true,
+      layout = layout,
+    }
+  end
+)
+
 -- Open a project: pick a session on this host or any other host
 -- Rex Rune is connected to, or one of this machine's zoxide folders.
 -- A folder opens a new session named after it, with a terminal in

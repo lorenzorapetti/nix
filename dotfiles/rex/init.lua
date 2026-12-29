@@ -7,3 +7,6 @@ require("settings")
 
 -- The keybind cheatsheet block, which keybinds_popup opens.
 rex.plugin{ name = "cheatsheet", module = "cheatsheet" }
+
+-- What's running in Rex on every host, which processes_popup opens.
+rex.plugin{ name = "processes", module = "processes" }

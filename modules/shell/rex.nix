@@ -175,7 +175,7 @@
       # switch: run `rex config reload` to load them into a running server.
       # The server holds the keymap and Rex Rune follows it. init.lua only
       # requires the others, which Rex resolves from its config directory.
-      xdg.configFile = lib.genAttrs (map (f: "rex/${f}.lua") ["init" "actions" "cheatsheet" "keys" "settings"]) (
+      xdg.configFile = lib.genAttrs (map (f: "rex/${f}.lua") ["init" "actions" "cheatsheet" "keys" "processes" "settings"]) (
         name: {source = config.lib.file.mkOutOfStoreSymlink "${config.repoPath}/dotfiles/${name}";}
       );
 
