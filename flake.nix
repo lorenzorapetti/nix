@@ -103,7 +103,7 @@
     };
 
     ardia = {
-      url = "github:ardia-browser/ardia";
+      url = "github:ardia-browser/ardia?dir=packaging/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
