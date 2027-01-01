@@ -98,6 +98,11 @@ in {
         for h in $hosts; do
           results+=("../result-$h")
         done
+        # The flake inputs too: Nix looks for locked inputs in the binary caches
+        # before downloading them from GitHub, which takes minutes after each
+        # lock update and shows no progress.
+        inputs=$(nix flake archive --json | jq -r '[.inputs | .. | .path? // empty] | unique[]')
+        mapfile -t -O "''${#results[@]}" results <<< "$inputs"
         # Without the filter flag, paths signed by cache.nixos.org are skipped.
         # A retry only uploads what is still missing.
         attempt=1
