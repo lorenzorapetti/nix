@@ -67,6 +67,15 @@
             "command": "$HOME/agent-memory/hooks/remind.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c '[ -n \"$REX_BLOCK\" ] || exit 0; rex __internal prompt-submit --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionEnd": [
