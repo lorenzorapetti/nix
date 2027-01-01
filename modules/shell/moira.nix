@@ -42,6 +42,7 @@
               kind = "linear";
               token_file = secrets.linear_api_key.path;
               hidden_states = ["Icebox"];
+              waiting_states = ["Ready for QA" "In Testing" "Ready for Production"];
             };
             # The token comes from `gh auth token`.
             github.kind = "github";
