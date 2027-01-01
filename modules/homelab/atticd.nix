@@ -58,6 +58,25 @@
             ensureDBOwnership = true;
           }
         ];
+
+        # The defaults are for a tiny database. Attic's chunk table and its
+        # indexes are ~1GB with random inserts, so a big push wrote 1GB of WAL
+        # every two minutes: checkpoints ran back to back, saturated the SSD and
+        # Attic's 10 pool connections timed out. The push that did this wrote
+        # ~4GB in 15 minutes, so a checkpoint should now only start on the timer.
+        # The price is a longer recovery after a crash.
+        settings = {
+          shared_buffers = "2GB";
+          effective_cache_size = "6GB";
+          max_wal_size = "16GB";
+          min_wal_size = "2GB";
+          checkpoint_timeout = "30min";
+          wal_compression = "lz4";
+
+          # Evidence for the next time something holds a connection too long.
+          log_min_duration_statement = "1s";
+          log_lock_waits = true;
+        };
       };
 
       # The host only has 4 cores and 16GB of RAM shared with the other
