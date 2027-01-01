@@ -91,14 +91,25 @@ in {
           git push origin main
         fi
 
-        # One push for all hosts so shared paths are uploaded once, with few
-        # parallel uploads so the throttled atticd doesn't time out its DB pool.
+        # One push for all hosts so shared paths are uploaded once. One upload at
+        # a time: each handles up to 10 chunks in parallel, and atticd's DB pool
+        # has 10 connections, so more would queue for one and time out.
         results=()
         for h in $hosts; do
           results+=("../result-$h")
         done
         # Without the filter flag, paths signed by cache.nixos.org are skipped.
-        attic push --jobs 2 --ignore-upstream-cache-filter local:main "''${results[@]}"
+        # A retry only uploads what is still missing.
+        attempt=1
+        until attic push --jobs 1 --ignore-upstream-cache-filter local:main "''${results[@]}"; do
+          if [ "$attempt" -ge 3 ]; then
+            echo "Push to attic still failing after $attempt attempts"
+            exit 1
+          fi
+          attempt=$((attempt + 1))
+          echo "Push to attic failed, starting attempt $attempt in 2 minutes"
+          sleep 120
+        done
       '';
     };
 
