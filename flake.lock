@@ -396,11 +396,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1798733688,
-        "narHash": "sha256-jaW21X3zIpdIChnt86rnKa6mmZKCj7JAXkA7/GffOc4=",
+        "lastModified": 1798811582,
+        "narHash": "sha256-32DKbPgSQtpqkbl3llgg57ZtX/8wpJTnxaz8Vpml01g=",
         "owner": "lorenzorapetti",
         "repo": "moira",
-        "rev": "fd1ac3e45bb2f03973b70fe67608d5615b14bcc2",
+        "rev": "c6f562a45c6a2b5409b9d559c986a640802b78de",
         "type": "github"
       },
       "original": {
