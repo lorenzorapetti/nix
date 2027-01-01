@@ -184,6 +184,10 @@ local function scroll(amount)
 end
 local function page(self) return math.max(1, (self.page or 2) - 1) end
 
+local function scroll_method(title, key, amount)
+  return { title = title, keys = key, repeats = true, palette = false, run = scroll(amount) }
+end
+
 rex.block_type{
   name = "dev.lorenzo.cheatsheet.keybinds",
   title = "Keybinds",
@@ -192,16 +196,20 @@ rex.block_type{
   create = function(self)
     self:after(0, load)
   end,
-  repeats = { "up", "down", "pageup", "pagedown" },
-  keys = {
-    esc = function(self) self:close() end,
-    up = scroll(function() return -1 end),
-    down = scroll(function() return 1 end),
-    pageup = scroll(function(self) return -page(self) end),
-    pagedown = scroll(page),
+  methods = {
+    close = { title = "Close", keys = "esc", palette = false, run = function(self) self:close() end },
+    up = scroll_method("Scroll Up", "up", function() return -1 end),
+    down = scroll_method("Scroll Down", "down", function() return 1 end),
+    page_up = scroll_method("Scroll Page Up", "pageup", function(self) return -page(self) end),
+    page_down = scroll_method("Scroll Page Down", "pagedown", page),
   },
+  -- Rex calls this before the methods, and true keeps the key from them. So ?
+  -- goes to the filter, and doesn't open Rex's list of keys.
   key = function(self, ev)
-    if field(self):key(ev) then set_query(self) end
+    if field(self):key(ev) then
+      set_query(self)
+      return true
+    end
   end,
   on = {
     mouse = function(self, ev)

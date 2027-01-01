@@ -262,6 +262,10 @@ local function move(amount)
 end
 local function page(self) return math.max(1, (self.page or 2) - 1) end
 
+local function move_method(title, key, amount)
+  return { title = title, keys = key, repeats = true, palette = false, run = move(amount) }
+end
+
 -- Switches the app that opened this to the chosen pane, and closes this.
 local function go(self)
   local choice = chosen(self, choices(self))
@@ -338,18 +342,22 @@ rex.block_type{
     self:every(TICK, poll)
     self:every(REFRESH, refresh)
   end,
-  repeats = { "up", "down", "pageup", "pagedown" },
-  keys = {
-    esc = function(self) self:close() end,
-    enter = go,
-    ["ctrl+r"] = refresh,
-    up = move(function() return -1 end),
-    down = move(function() return 1 end),
-    pageup = move(function(self) return -page(self) end),
-    pagedown = move(page),
+  methods = {
+    close = { title = "Close", keys = "esc", palette = false, run = function(self) self:close() end },
+    go = { title = "Switch to Process", keys = "enter", run = go },
+    refresh = { title = "Refresh Processes", keys = "ctrl+r", run = refresh },
+    up = move_method("Move Up", "up", function() return -1 end),
+    down = move_method("Move Down", "down", function() return 1 end),
+    page_up = move_method("Move Page Up", "pageup", function(self) return -page(self) end),
+    page_down = move_method("Move Page Down", "pagedown", page),
   },
+  -- Rex calls this before the methods, and true keeps the key from them. So ?
+  -- goes to the filter, and doesn't open Rex's list of keys.
   key = function(self, ev)
-    if field(self):key(ev) then set_query(self) end
+    if field(self):key(ev) then
+      set_query(self)
+      return true
+    end
   end,
   on = {
     mouse = function(self, ev)
