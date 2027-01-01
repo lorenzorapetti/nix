@@ -41,10 +41,10 @@
     };
 
     photocraft = {
-      version = "0.24.6";
+      version = "0.25.0";
       hashes = {
-        x86_64-linux = "sha256-mXFV5sDu7IS5ABH10uQJQU1zC55i3BeyA/+xjty4mfo=";
-        aarch64-linux = "sha256-igYDPQrzs0FVZbBbT6pTGzhjAdw0VOubaOc4Jfkh+EA=";
+        x86_64-linux = "sha256-DfdbeNolKy8YTRQNKu8bnDkjMBBdIpbDmIn6uwZj09s=";
+        aarch64-linux = "sha256-CE9yKX9bXepfVWQvBkBkLuygQvdqfjNBwgDbm4a15tw=";
       };
       description = "Open-source, clean-room reimplementation of Adobe Photoshop built in Rust";
       # Upstream's .desktop also claims common image formats (png, jpeg,
@@ -59,10 +59,10 @@
     };
 
     wordcraft = {
-      version = "0.21.0";
+      version = "0.22.0";
       hashes = {
-        x86_64-linux = "sha256-yu6rLrOOsom1VmcMVl95K62Y/+WH26BF96fCgeEH+GM=";
-        aarch64-linux = "sha256-2N8JA6KKcayCYPcSkImY5W+kvQSHn9tuCrCeY+bd6oA=";
+        x86_64-linux = "sha256-l24q72pzw3KZJ8tRS4KWj/FvFxCTL48t7WzJfTJ33Xs=";
+        aarch64-linux = "sha256-J+nxO7j/A3JfIupUEsTgyFvMhjPrK4MvRDbXeWRvR2U=";
       };
       description = "Open-source, clean-room reimplementation of Microsoft Word built in Rust";
       # Upstream's .desktop also claims text/plain, text/html and
