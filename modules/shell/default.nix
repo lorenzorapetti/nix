@@ -1,10 +1,6 @@
 {
   den.aspects.shell = {
-    homeManager = {
-      config,
-      pkgs,
-      ...
-    }: {
+    homeManager = {config, ...}: {
       home = {
         sessionVariables = {
           EDITOR = "nvim";
@@ -130,15 +126,6 @@
 
         television = {
           enable = true;
-          # Cargo now puts the generated man page under release/. Drop once
-          # https://github.com/NixOS/nixpkgs/pull/607607 reaches nixos-unstable.
-          package = pkgs.television.overrideAttrs (old: {
-            postInstall =
-              builtins.replaceStrings
-              ["/assets/tv.1"]
-              ["/release/assets/tv.1"]
-              old.postInstall;
-          });
           enableFishIntegration = true;
 
           channels = {
