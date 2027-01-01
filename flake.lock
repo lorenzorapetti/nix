@@ -888,11 +888,11 @@
         "zig": "zig"
       },
       "locked": {
-        "lastModified": 1798690539,
-        "narHash": "sha256-fiMXkrv44fmCM1h7rdjie4JQ/NalFWHFXXCVbpFYQQk=",
+        "lastModified": 1798803117,
+        "narHash": "sha256-eCea0KGN0gkyRW7nARgTRa2dsA+VntAkrRHJ7lm9TRY=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "6f0916876cc5a420f4bfb0b7d5227b1e70f50306",
+        "rev": "1a692e6bb31ba28df33b6998faee1c4c60ab5760",
         "type": "github"
       },
       "original": {
