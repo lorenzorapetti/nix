@@ -71,6 +71,7 @@
             "https://cache.numtide.com"
             "https://noctalia.cachix.org"
             "https://rex-rune.cachix.org"
+            "https://voxtype.cachix.org"
           ];
           extra-trusted-public-keys = [
             "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
@@ -81,6 +82,7 @@
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
             "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
+            "voxtype.cachix.org-1:HCgWuyuRjPY4M1bb/gVJn2FLKDxmIfrE0/C4iNbXcMc="
           ];
 
           warn-dirty = false;

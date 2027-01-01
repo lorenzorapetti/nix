@@ -137,10 +137,9 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    voxtype = {
-      url = "github:peteonrails/voxtype";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No `inputs.nixpkgs.follows`: builds come from voxtype.cachix.org, and
+    # overriding nixpkgs would turn them into local Rust builds.
+    voxtype.url = "github:peteonrails/voxtype";
 
     # Prebuilt Rex release binary, with its home-manager module.
     rex = {
